@@ -1,0 +1,43 @@
+﻿@startuml
+
+title ABHOY - DFD Level 0 (Context Diagram)
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ArrowColor #64748B
+skinparam rectangleBorderColor #086B62
+skinparam defaultFontSize 13
+
+rectangle "Guest / Registered User" as User #E8F0FA
+
+rectangle "Administrator" as Admin #FFF3DF
+
+rectangle "Map Service" as Map #F1EBFA
+
+rectangle "Routing Service" as Route #F1EBFA
+
+usecase "0\nABHOY Emergency\nAssistance System" as System #E8F4F0
+
+User -down-> System : Search requests\nLocation input\nInformation reports\nAccount requests
+
+System -up-> User : Emergency information\nService results\nTravel estimates\nAccount responses
+
+Admin -right-> System : Authentication data\nService record updates\nVerification decisions
+
+System -left-> Admin : Authentication responses\nDirectory records\nReports and audit data
+
+System -down-> Map : Map tile requests
+
+Map -up-> System : Map tile data
+
+System -right-> Route : Origin and destination\ncoordinates
+
+Route -left-> System : Road distance\nTravel duration\nRoute geometry
+
+legend bottom
+  DFD Level 0 - Context Diagram
+  External data exchange only.
+  Internal processes and data stores appear in Level 1.
+endlegend
+
+@enduml

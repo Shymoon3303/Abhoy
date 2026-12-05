@@ -1,0 +1,129 @@
+﻿@startuml
+
+title ABHOY - Emergency Assistance User Flow
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam activityBackgroundColor #E8F4F0
+skinparam activityBorderColor #086B62
+skinparam activityDiamondBackgroundColor #FFF3DF
+skinparam activityDiamondBorderColor #B58B45
+skinparam ArrowColor #64748B
+skinparam activityFontSize 13
+
+start
+
+:Open Abhoy;
+:Display Home Page;
+
+note right
+  No mandatory login
+  for emergency assistance.
+end note
+
+if (Internet available?) then (Yes)
+
+    if (Emergency hotline needed?) then (Yes)
+
+        :Display official emergency hotlines;
+        :Select hotline;
+        :Open phone dialer;
+        stop
+
+    else (No)
+
+        :Select Hospital or Ambulance;
+
+        if (GPS permission granted?) then (Yes)
+
+            :Request device location;
+
+            if (Valid location received?) then (Yes)
+                :Use device coordinates;
+            else (No)
+                :Select location manually;
+            endif
+
+        else (No)
+
+            :Select location manually;
+
+        endif
+
+        :Search approved service directory;
+
+        if (Service records found?) then (Yes)
+
+            :Display service list;
+
+            if (Map service available?) then (Yes)
+                :Display interactive map;
+            else (No)
+                :Continue with lightweight list;
+            endif
+
+            :Select service provider;
+            :Display contact and verification details;
+
+            if (Routing service available?) then (Yes)
+                :Display road distance and
+                estimated travel time;
+            else (No)
+                :Display travel time unavailable;
+            endif
+
+            note right
+              Travel estimate is not a
+              guaranteed ambulance arrival time.
+            end note
+
+            if (Selected action?) then (Call)
+
+                :Open phone dialer;
+
+            elseif (View route) then
+
+                :Display route if available;
+
+            else (Share location)
+
+                :Review selected location;
+                if (User confirms sharing?) then (Yes)
+                    :Open sharing interface;
+                else (No)
+                    :Cancel sharing;
+                endif
+
+            endif
+
+        else (No)
+
+            :Display no results found;
+            :Suggest another area or
+            official emergency hotlines;
+
+        endif
+
+    endif
+
+else (No)
+
+    if (Cached information available?) then (Yes)
+
+        :Display offline emergency directory;
+        :Show last update time;
+        :Allow viewing cached information;
+        :Allow calling approved public numbers;
+
+    else (No)
+
+        :Display offline information unavailable;
+        :Prompt user to reconnect;
+
+    endif
+
+endif
+
+stop
+
+@enduml

@@ -124,10 +124,10 @@ the development process.
 - [x] Project Charter
 - [x] Development Log
 - [x] Initial README
-- [ ] GitHub repository setup
-- [ ] Problem research and validation
-- [ ] Requirements analysis
-- [ ] System architecture
+- [x] GitHub repository setup
+- [ ] Problem research and validation (primary validation pending)
+- [x] Requirements analysis
+- [x] System architecture
 - [ ] Database design
 - [ ] UI/UX design
 - [ ] Frontend development
@@ -188,3 +188,23 @@ information more accessible in Bangladesh.
 - [User Research Plan](docs/research/05-user-research-plan.md)
 
 Primary user validation is pending.
+
+## Requirements and System Design
+
+- [Software Requirements Specification](docs/03-software-requirements.md)
+- [System Design Document](docs/04-system-design.md)
+
+### System Design Diagrams
+
+- [Use Case Diagram](docs/diagrams/01-use-case-diagram.png)
+- [User Flow Diagram](docs/diagrams/02-user-flow-diagram.png)
+- [System Architecture](docs/diagrams/03-system-architecture.png)
+- [DFD Level 0](docs/diagrams/04-dfd-level-0.png)
+- [DFD Level 1](docs/diagrams/05-dfd-level-1.png)
+- [Sequence Diagram](docs/diagrams/06-sequence-diagram.png)
+- [Class Diagram](docs/diagrams/07-class-diagram.png)
+
+All diagrams are preliminary design artifacts.
+Application functionality is not yet implemented.
+
+

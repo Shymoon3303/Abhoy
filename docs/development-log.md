@@ -122,3 +122,36 @@ Problem Research and Validation.
 
 Software Requirements Specification (SRS).
 
+
+## Day 01 - Requirements and System Design Update
+
+### Completed Tasks
+
+- Prepared Software Requirements Specification.
+- Defined 22 functional requirements.
+- Defined 12 non-functional requirements.
+- Defined 12 business rules.
+- Defined preliminary acceptance criteria.
+- Selected three-tier modular monolith architecture.
+- Created Use Case Diagram.
+- Created User Flow Diagram.
+- Created System Architecture Diagram.
+- Created DFD Level 0.
+- Created DFD Level 1.
+- Created Sequence Diagram.
+- Created Domain Class Diagram.
+- Maintained editable PlantUML source files.
+- Prepared initial System Design Document.
+
+### Pending Tasks
+
+- Primary user validation.
+- Individual service provider verification.
+- UML and DFD refinements.
+- Database design.
+- Requirements traceability matrix.
+
+### Next Milestone
+
+Database Design and Entity Relationship Diagram.
+

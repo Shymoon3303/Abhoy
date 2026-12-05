@@ -1,0 +1,122 @@
+﻿@startuml
+
+title ABHOY - Emergency Service Discovery Sequence
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam ArrowColor #64748B
+skinparam sequenceLifeLineBorderColor #086B62
+skinparam sequenceParticipantBorderColor #086B62
+skinparam sequenceParticipantBackgroundColor #E8F4F0
+skinparam sequenceGroupBackgroundColor #F8FAFC
+skinparam defaultFontSize 13
+
+autonumber
+
+actor "User" as User
+
+participant "React Frontend" as UI
+
+participant "Geolocation API" as GPS
+
+participant "Express REST API" as API
+
+database "PostgreSQL" as DB
+
+participant "OSRM Routing Service" as OSRM
+
+User -> UI : Open Abhoy
+
+UI --> User : Display emergency homepage
+
+User -> UI : Select hospital or ambulance
+
+UI --> User : Request location consent
+
+alt Location permission granted
+
+    User -> UI : Allow location access
+
+    UI -> GPS : Request device coordinates
+
+    alt Valid location received
+
+        GPS --> UI : Latitude and longitude
+
+    else Location unavailable
+
+        GPS --> UI : Location error
+
+        UI --> User : Request manual location
+
+        User -> UI : Select area
+
+    end
+
+else Location permission denied
+
+    User -> UI : Deny permission
+
+    UI --> User : Show manual location selection
+
+    User -> UI : Select area
+
+end
+
+UI -> API : Search service directory
+
+activate API
+
+API -> API : Validate search parameters
+
+API -> DB : Query approved service records
+
+DB --> API : Matching records
+
+alt Service records found
+
+    API --> UI : Provider information
+
+    UI --> User : Display service directory
+
+    User -> UI : Select service provider
+
+    UI -> API : Request road distance and travel time
+
+    API -> OSRM : Origin and destination coordinates
+
+    alt Routing successful
+
+        OSRM --> API : Distance, duration and geometry
+
+        API --> UI : Routing information
+
+        UI --> User : Display route and estimated travel time
+
+    else Routing unavailable
+
+        OSRM --> API : Routing error
+
+        API --> UI : Travel time unavailable
+
+        UI --> User : Display directory without ETA
+
+    end
+
+else No matching records
+
+    API --> UI : Empty result set
+
+    UI --> User : Suggest another area or hotline
+
+end
+
+deactivate API
+
+note over UI,API
+  No mandatory login for emergency discovery.
+  Precise location is not persisted by default.
+  Travel estimates are not guaranteed arrival times.
+end note
+
+@enduml

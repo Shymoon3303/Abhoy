@@ -1,0 +1,193 @@
+﻿@startuml
+
+title ABHOY - Domain Class Diagram (Version 1.0)
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam classBorderColor #086B62
+skinparam ArrowColor #64748B
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 50
+
+package "User Management" #E8F0FA {
+
+    class User {
+        - userId: UUID
+        - fullName: String
+        - email: String
+        - passwordHash: String
+        - preferredLanguage: String
+        - theme: String
+        - createdAt: DateTime
+        + register()
+        + login()
+        + logout()
+        + updatePreferences()
+    }
+
+    class Administrator {
+        + manageServiceRecords()
+        + verifyInformation()
+        + publishRecord()
+        + reviewReports()
+        + viewAuditLogs()
+    }
+
+    class EmergencyContact {
+        - contactId: UUID
+        - contactName: String
+        - phoneNumber: String
+        - relationship: String
+        + updateContact()
+        + deleteContact()
+    }
+}
+
+package "Emergency Service Directory" #E8F4F0 {
+
+    abstract class ServiceProvider {
+        - providerId: UUID
+        - nameBn: String
+        - nameEn: String
+        - publicPhone: String
+        - address: String
+        - sourceUrl: String
+        - verificationStatus: VerificationStatus
+        - lastVerifiedAt: DateTime
+        - isDemo: Boolean
+        - isPublished: Boolean
+        + getDetails()
+        + updateInformation()
+        + getVerificationStatus()
+    }
+
+    class Hospital {
+        - facilityCode: String
+        - hospitalType: String
+        - emergencyDepartment: String
+        - ambulanceService: String
+        + getHospitalDetails()
+    }
+
+    class AmbulanceProvider {
+        - serviceArea: String
+        - ambulanceType: String
+        - serviceCapabilities: String
+        + getAmbulanceDetails()
+    }
+
+    class EmergencyHotline {
+        - hotlineId: UUID
+        - serviceNameBn: String
+        - serviceNameEn: String
+        - phoneNumber: String
+        - sourceUrl: String
+        - lastVerifiedAt: DateTime
+        + getHotlineDetails()
+    }
+
+    enum VerificationStatus {
+        VERIFIED
+        PENDING_VERIFICATION
+        NEEDS_REVERIFICATION
+    }
+}
+
+package "Location and Routing" #F1EBFA {
+
+    class Location {
+        - latitude: Decimal
+        - longitude: Decimal
+        - district: String
+        - area: String
+        + validateCoordinates()
+    }
+
+    class RouteEstimate {
+        - distanceKm: Decimal
+        - durationMinutes: Decimal
+        - calculatedAt: DateTime
+        + getDistance()
+        + getEstimatedDuration()
+    }
+
+    class RoutingService {
+        + calculateRoute(origin, destination)
+        + handleRoutingFailure()
+    }
+}
+
+package "Verification and Administration" #FFF3DF {
+
+    class VerificationRecord {
+        - verificationId: UUID
+        - verifiedAt: DateTime
+        - sourceUrl: String
+        - verificationNotes: String
+        - status: VerificationStatus
+        + recordVerification()
+    }
+
+    class InformationReport {
+        - reportId: UUID
+        - description: String
+        - status: String
+        - submittedAt: DateTime
+        + submitReport()
+        + updateStatus()
+    }
+
+    class AuditLog {
+        - logId: UUID
+        - action: String
+        - entityType: String
+        - entityId: UUID
+        - timestamp: DateTime
+        + recordAction()
+    }
+}
+
+User <|-- Administrator
+
+ServiceProvider <|-- Hospital
+ServiceProvider <|-- AmbulanceProvider
+
+User "1" *-- "0..*" EmergencyContact
+
+ServiceProvider "1" -- "1" Location
+
+ServiceProvider "1" -- "0..*" VerificationRecord
+
+ServiceProvider "1" -- "0..*" InformationReport
+
+User "0..1" -- "0..*" InformationReport : submits
+
+Administrator "1" -- "0..*" VerificationRecord : verifies
+
+Administrator "1" -- "0..*" AuditLog : generates
+
+Administrator ..> ServiceProvider : manages
+
+Administrator ..> EmergencyHotline : manages
+
+Administrator ..> InformationReport : reviews
+
+ServiceProvider ..> VerificationStatus
+
+VerificationRecord ..> VerificationStatus
+
+RoutingService ..> Location : uses
+
+RoutingService ..> RouteEstimate : creates
+
+legend bottom
+  Proposed domain model - Version 1.0
+  Guest access does not require a stored user account.
+  Account and emergency contact features are optional scope.
+  Precise user locations are not persisted by default.
+  Route estimates do not guarantee ambulance arrival.
+endlegend
+
+@enduml

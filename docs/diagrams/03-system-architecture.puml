@@ -1,0 +1,84 @@
+﻿@startuml
+
+title ABHOY - System Architecture (Version 1.0)
+
+top to bottom direction
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam ArrowColor #64748B
+skinparam roundcorner 10
+
+package "Client Layer" #E8F0FA {
+    actor "End User" as User
+    actor "Administrator" as Admin
+    component "Browser / Installed PWA" as Browser
+}
+
+package "Presentation Layer" #E8F4F0 {
+    component "React User Interface" as React
+    component "Leaflet Map" as Leaflet
+    component "Geolocation API" as GPS
+    component "Service Worker" as SW
+    database "Public Offline Cache" as Cache
+}
+
+package "Application Layer - Node.js / Express" #FFF3DF {
+    component "REST API Routes" as API
+    component "Authentication and Authorization" as Auth
+    component "Input Validation" as Validation
+    component "Business Logic" as Logic
+    component "Directory Service" as Directory
+    component "Verification Service" as Verify
+    component "Routing Integration" as Route
+    component "Report Management" as Reports
+}
+
+package "Data Layer" #F1EBFA {
+    database "PostgreSQL Database" as DB
+}
+
+cloud "External Services" {
+    component "OpenStreetMap Tile Service" as OSM
+    component "OSRM Routing Service" as OSRM
+}
+
+User --> Browser
+Admin --> Browser
+Browser --> React
+
+React --> Leaflet
+React --> GPS : Explicit consent
+React --> SW
+SW --> Cache : Approved public data
+
+React --> API : HTTPS / REST / JSON
+
+API --> Validation
+Validation --> Auth
+Validation --> Logic : Public endpoints
+Auth --> Logic : Protected endpoints
+
+Logic --> Directory
+Logic --> Verify
+Logic --> Route
+Logic --> Reports
+
+Directory --> DB
+Verify --> DB
+Reports --> DB
+Auth --> DB
+
+Leaflet --> OSM : Map tiles
+Route --> OSRM : Routing request
+
+legend bottom
+  Proposed modular monolith architecture.
+  External routing requires connectivity.
+  Offline cache stores approved public information only.
+  Precise user location is not persisted by default.
+  Live ambulance dispatch is outside Version 1.0.
+endlegend
+
+@enduml

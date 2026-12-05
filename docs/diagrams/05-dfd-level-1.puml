@@ -1,0 +1,118 @@
+﻿@startuml
+
+title ABHOY - Data Flow Diagram (Level 1)
+
+left to right direction
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam linetype polyline
+skinparam ArrowColor #64748B
+skinparam nodesep 35
+skinparam ranksep 55
+skinparam defaultFontSize 12
+
+rectangle "Guest / Registered User" as User #E8F0FA
+rectangle "Administrator" as Admin #FFF3DF
+rectangle "Map Service" as Map #F1EBFA
+rectangle "Routing Service" as Route #F1EBFA
+
+package "ABHOY - Internal Processes" {
+
+    usecase "1.0\nEmergency Hotline\nManagement" as P1 #E8F4F0
+    usecase "2.0\nLocation and Service\nDiscovery" as P2 #E8F4F0
+    usecase "3.0\nMap and Routing\nManagement" as P3 #E8F4F0
+    usecase "4.0\nAuthentication and\nAccount Management" as P4 #E8F4F0
+    usecase "5.0\nService Data\nAdministration" as P5 #E8F4F0
+    usecase "6.0\nInformation Report\nManagement" as P6 #E8F4F0
+    usecase "7.0\nOffline Information\nManagement" as P7 #E8F4F0
+}
+
+package "Logical Data Stores - PostgreSQL" #F1EBFA {
+
+    database "D1 - Emergency Hotlines" as D1
+    database "D2 - Hospital Records" as D2
+    database "D3 - Ambulance Records" as D3
+    database "D4 - User Accounts" as D4
+    database "D5 - Emergency Contacts" as D5
+    database "D6 - Information Reports" as D6
+    database "D7 - Audit Logs" as D7
+}
+
+database "D8 - Public Offline Cache" as D8 #E8F0FA
+
+User --> P1 : Hotline request
+P1 --> User : Hotline information
+D1 --> P1 : Approved hotline records
+
+User --> P2 : Location and search query
+D2 --> P2 : Hospital information
+D3 --> P2 : Ambulance information
+P2 --> User : Service results
+
+User --> P3 : Route request
+P2 --> P3 : Selected service coordinates
+
+P3 --> Map : Tile request
+Map --> P3 : Map tiles
+
+P3 --> Route : Route coordinates
+Route --> P3 : Distance, duration, geometry
+P3 --> User : Map and travel estimates
+
+User --> P4 : Account and contact requests
+Admin --> P4 : Authentication data
+
+P4 --> User : Account responses
+P4 --> Admin : Authentication response
+
+P4 --> D4 : Account updates
+D4 --> P4 : Account records
+
+P4 --> D5 : Contact updates
+D5 --> P4 : Saved contacts
+
+P4 --> P5 : Authorized admin identity
+P4 --> P6 : Authorized admin identity
+
+Admin --> P5 : Record updates and decisions
+
+P5 --> D1 : Hotline updates
+P5 --> D2 : Hospital updates
+P5 --> D3 : Ambulance updates
+
+D1 --> P5 : Hotline records
+D2 --> P5 : Hospital records
+D3 --> P5 : Ambulance records
+
+P5 --> D7 : Administrative audit events
+D7 --> P5 : Audit records
+P5 --> Admin : Records and audit data
+
+User --> P6 : Incorrect information report
+P6 --> D6 : Store report
+D6 --> P6 : Report records
+
+Admin --> P6 : Review decisions
+P6 --> Admin : Report details
+P6 --> P5 : Reverification request
+
+D1 --> P7 : Approved public hotlines
+D2 --> P7 : Approved public hospital data
+D3 --> P7 : Approved public ambulance data
+
+P7 --> D8 : Cache public information
+D8 --> P7 : Cached information
+
+User --> P7 : Offline information request
+P7 --> User : Cached information and update date
+
+legend bottom
+  DFD Level 1 - Proposed Logical Data Flow
+  Administrative changes require authorization.
+  Offline cache contains approved public information only.
+  Precise user locations are not persisted by default.
+  Travel estimates do not guarantee ambulance arrival.
+endlegend
+
+@enduml
