@@ -1,0 +1,90 @@
+﻿# ABHOY - Development Log
+
+This document tracks the development progress, technical
+decisions, challenges, solutions, and testing activities
+of the Abhoy project.
+
+---
+
+## Day 01 - December 5, 2026
+
+### Phase
+Project Initiation and Documentation
+
+### Completed Tasks
+
+- Selected a real-life emergency assistance problem.
+- Finalized the project name: Abhoy.
+- Established the initial brand identity and tagline.
+- Created the local project directory.
+- Organized the professional folder structure.
+- Created Git ignore rules for security and privacy.
+- Prepared the initial Project Charter.
+- Defined the initial project scope.
+
+### Technical Decisions
+
+- Adopted an iterative and incremental development approach.
+- Selected a proposed React, Node.js, Express.js,
+  and PostgreSQL technology stack.
+- Prioritized mobile-first and responsive design.
+- Included Bengali and English language support.
+- Included PWA and offline functionality in Version 1.0.
+- Included estimated road travel time in Version 1.0.
+- Adopted documentation-first development.
+- Prioritized security, privacy, accessibility, and usability.
+
+### Challenges and Constraints
+
+- Limited development budget.
+- Limited development time during midterm examinations.
+- Availability of verified emergency service information.
+- Dependence on external mapping and routing services.
+- Need for reliable provider integration.
+
+### Solutions and Strategies
+
+- Use free and open-source development resources.
+- Limit daily development time during examinations.
+- Develop the application incrementally.
+- Use clearly labeled synthetic data during development.
+- Verify service information before public release.
+- Maintain documentation and version control from day one.
+
+### Testing and Verification
+
+- Local directory creation: PASSED
+- Folder structure verification: PASSED
+- Git ignore file creation: COMPLETED
+- Project Charter creation: COMPLETED
+
+### Next Tasks
+
+- Create the initial README.
+- Initialize the Git repository.
+- Create the remote GitHub repository.
+- Complete the first commit and push.
+- Begin problem research and validation.
+
+### Current Status
+
+Project foundation in progress.
+Application development has not started.
+
+---
+
+### Day 01 - Repository Setup Update
+
+- Created the initial README.md.
+- Initialized the local Git repository.
+- Configured the main branch.
+- Added .gitkeep files to preserve the folder structure.
+- Verified files using Git dry-run.
+- Created the remote GitHub repository.
+
+Repository:
+https://github.com/Shymoon3303/Abhoy
+
+Next milestone:
+Problem Research and Validation.
+
