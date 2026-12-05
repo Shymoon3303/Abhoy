@@ -1,4 +1,4 @@
-﻿# অভয় | Abhoy
+# অভয় | Abhoy
 
 ### বিপদে, আপনার পাশে।
 
@@ -73,7 +73,7 @@ Abhoy aims to address these challenges.
 | Maps | Leaflet, OpenStreetMap |
 | Routing | OSRM or equivalent |
 | PWA | Service Worker, Web App Manifest |
-| Testing | Vitest, Supertest |
+| Testing | PostgreSQL SQL tests; Vitest and Supertest planned |
 | Version Control | Git, GitHub |
 
 ## Design Philosophy
@@ -112,6 +112,7 @@ Abhoy prioritizes:
 
 - [Project Charter](docs/01-project-charter.md)
 - [Development Log](docs/development-log.md)
+- [Master Project Context](docs/PROJECT_CONTEXT.md)
 
 Additional documentation will be added throughout
 the development process.
@@ -128,7 +129,7 @@ the development process.
 - [ ] Problem research and validation (primary validation pending)
 - [x] Requirements analysis
 - [x] System architecture
-- [ ] Database design
+- [x] Development database design and validation
 - [ ] UI/UX design
 - [ ] Frontend development
 - [ ] Backend development
@@ -168,11 +169,11 @@ GitHub: https://github.com/Shymoon3303
 
 ## Project Status
 
-Version 0.1.0 - Project Initiation
+Version 0.1.0 - Development Database Milestone
 
 Started: December 5, 2026
 
-Application development has not started yet.
+Development database implementation and regression testing are complete. Frontend and backend application development have not started.
 
 ---
 
@@ -226,11 +227,61 @@ Database Engine: PostgreSQL
 - [x] Preliminary normalization
 - [x] Entity Relationship Diagram
 - [x] Initial SQL migration
-- [ ] Advanced constraints and indexes
-- [ ] Database configuration
-- [ ] Migration execution
-- [ ] Synthetic dataset
-- [ ] Database testing
+- [x] Advanced constraints and indexes
+- [x] Database configuration
+- [x] Migration execution
+- [x] Synthetic dataset
+- [x] Database testing
 
-The database schema is currently untested.
+### Database Implementation Summary
+
+| Component | Verified Result |
+|---|---:|
+| Relational tables | 13 |
+| SQL migrations | 9 |
+| Additional indexes | 18 |
+| Custom functions | 16 |
+| Custom triggers | 22 |
+| Public directory views | 3 |
+| Development-only views | 2 |
+| Synthetic hospitals | 20 |
+| Synthetic ambulance providers | 10 |
+| Automated test suites | 7 |
+| Automated test cases | 58 |
+
+### Database Testing and Recovery
+
+- All 58 automated database tests passed.
+- PostgreSQL backup and same-server restoration succeeded.
+- All 58 tests passed again against the restored database.
+- Public and synthetic directory access are separated.
+- All synthetic providers remain unpublished.
+- No dialable synthetic provider phone numbers are stored.
+- Bangla Unicode storage has been validated.
+
+### Database Resources
+
+- [SQL Migrations](database/migrations/)
+- [Synthetic Dataset](database/seeds/)
+- [Development Access Configuration](database/dev/)
+- [Automated Database Tests](tests/database/)
+- [Database Initialization Screenshot](docs/screenshots/01-database-initialization.png)
+
+### Current Limitations
+
+The database is validated for local development, not
+production operation.
+
+Full concurrency safety, authenticated administrative
+write workflows, verification freshness policies,
+fresh-server recovery and production security remain
+pending.
+
+No real emergency service records have been published.
+The synthetic dataset must never be used for actual
+emergency assistance.
+
+### Next Milestone
+
+Phase 06 - Mobile-first UI/UX Design.
 

@@ -1,16 +1,16 @@
-﻿# ABHOY - Database Design
+# ABHOY - Database Design
 
-Document Version: 0.1 Draft
+Document Version: 0.2 - Development Baseline
 Date: December 5, 2026
 Database Engine: PostgreSQL
-Status: Initial database planning
+Status: Implemented and validated for local development
 
 ## 1. Objective
 
 Design a normalized, secure, maintainable,
 and extensible relational database for Abhoy.
 
-## 2. Proposed Database Tables
+## 2. Implemented Database Tables
 
 1. users
 2. emergency_contacts
@@ -22,8 +22,9 @@ and extensible relational database for Abhoy.
 8. provider_ambulance_types
 9. emergency_hotlines
 10. verification_records
-11. information_reports
-12. audit_logs
+11. hotline_verification_records
+12. information_reports
+13. audit_logs
 
 ## 3. Design Principles
 
@@ -48,6 +49,10 @@ and extensible relational database for Abhoy.
 - Ambulance providers may support multiple ambulance types.
 - Providers may have multiple verification records.
 - Providers may receive multiple information reports.
+- Emergency hotlines may have multiple verification records.
+- Emergency hotlines may receive multiple information reports.
+- Each information report references exactly one provider or hotline.
+- Each provider must have exactly one matching subtype.
 - Administrators may generate multiple audit records.
 
 ## 5. Privacy Boundaries
@@ -61,25 +66,26 @@ in browser cache rather than personal data tables.
 Medical histories will not be collected
 in Version 1.0.
 
-## 6. Pending Design Tasks
+## 6. Design Validation Status
 
-- Finalize entities and attributes.
-- Define primary and foreign keys.
-- Define data types and constraints.
-- Finalize hotline verification relationships.
-- Finalize information reporting relationships.
-- Validate database normalization.
-- Create Entity Relationship Diagram.
-- Prepare PostgreSQL schema and migrations.
-- Prepare synthetic test data.
-- Test database integrity.
+- Entities, attributes and relational keys implemented.
+- Provider and hotline verification relationships implemented.
+- Information reporting relationships implemented.
+- Initial ERD and data dictionary prepared.
+- PostgreSQL migrations executed.
+- Synthetic dataset generated and tested.
+- Formal normalization and diagram refinement remain pending.
 
 ## 7. Current Status
 
-Initial database planning completed.
+The development database implementation is complete.
 
-Database installation, schema implementation,
-and database testing are pending.
+All seven automated SQL test suites passed, including
+58 unique test cases.
+
+The same test suites passed after backup restoration.
+
+This does not establish production readiness.
 
 ## 8. Database Design Progress
 
@@ -101,18 +107,94 @@ Date: December 5, 2026
 - docs/diagrams/08-entity-relationship-diagram.png
 - database/migrations/001_initial_schema.sql
 
-## 10. Pending Implementation
+## 10. Implemented Migrations
 
-- PostgreSQL installation and configuration.
-- Database creation and migration execution.
-- Provider subtype consistency enforcement.
-- Database indexing.
-- Automatic timestamp triggers.
-- Case-insensitive email uniqueness.
-- Verification history synchronization.
-- Synthetic dataset generation.
-- Database integrity and security testing.
+| Migration | Purpose |
+|---|---|
+| 001 | Initial relational schema |
+| 002 | Advanced constraints, indexes and timestamps |
+| 003 | Provider subtype integrity |
+| 004 | Verification history integrity |
+| 005 | Publication integrity |
+| 006 | Information report lifecycle |
+| 007 | Verified information protection |
+| 008 | Restricted application permissions |
+| 009 | Additional safety hardening |
 
-The initial SQL migration has been prepared but
-has not been executed or tested.
+## 11. Database Access Architecture
 
+### abhoy_owner
+
+Non-login database and schema ownership role.
+
+### abhoy_app
+
+Restricted read access to approved public directory views:
+
+- public.public_hospital_directory
+- public.public_ambulance_directory
+- public.public_hotline_directory
+
+Direct protected-table access and application writes
+are not granted.
+
+### abhoy_demo_reader
+
+Restricted read access to:
+
+- demo.hospital_directory
+- demo.ambulance_directory
+
+The development reader cannot access protected user
+data. The public application role cannot access the
+demo schema.
+
+Administrative writes require a separately designed
+authenticated backend authorization mechanism.
+
+## 12. Synthetic Dataset
+
+| Component | Records |
+|---|---:|
+| Locations | 10 |
+| Hospitals | 20 |
+| Ambulance providers | 10 |
+| Common provider records | 30 |
+| Ambulance categories | 3 |
+| Provider-category associations | 10 |
+
+All provider records are synthetic, unpublished and
+pending verification. Coordinates and capabilities
+are for development simulation only.
+
+No synthetic hotline records are persisted.
+
+## 13. Validation Results
+
+- 13 relational tables.
+- 18 additional indexes.
+- 16 custom functions.
+- 22 custom triggers.
+- Five directory views.
+- Seven automated SQL test suites.
+- 58 passing unique test cases.
+- Successful backup and same-server restoration.
+- All 58 tests passed on the restored database.
+
+## 14. Outstanding Engineering Work
+
+- Resolve possible transient verification-state manipulation
+  under deferred verification constraints before granting
+  administrative write access.
+- Validate concurrent verification and shared-table changes.
+- Define transaction isolation, lock ordering and retry policies.
+- Implement authenticated administrator authorization.
+- Define verification freshness and publication review policies.
+- Complete deletion and audit policy validation.
+- Refine ERD readability and formal normalization analysis.
+- Verify database recovery on a fresh server.
+- Validate production credentials, infrastructure and permissions.
+
+The database must not support operational emergency
+publication until these safety requirements and the
+relevant application-level requirements are satisfied.

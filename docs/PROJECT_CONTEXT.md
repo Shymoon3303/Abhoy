@@ -1,6 +1,6 @@
 # ABHOY (অভয়) — Master Project Context
 
-**Living handover document | Revision 1.0 | 2026-12-05 | Day 01**
+**Living handover document | Revision 1.1 | 2026-12-05 | Day 01**
 
 ## 1. How to use this document
 
@@ -91,7 +91,7 @@ Live traffic ETA, facility availability, partnerships, analytics and nationwide 
 | Location | Browser Geolocation API |
 | Sharing | Web Share API with fallback to be designed |
 | PWA | vite-plugin-pwa, Web App Manifest, Service Worker, Cache Storage |
-| Testing | Vitest, Supertest; database integration tests to be designed |
+| Testing | Vitest and Supertest planned; 58 SQL database tests implemented |
 | Diagrams | PlantUML editable `.puml` sources plus rendered images |
 | Version control | Git, GitHub, Conventional Commits |
 
@@ -137,7 +137,9 @@ Abhoy/
   assets/branding/
   backend/
   database/
-    migrations/001_initial_schema.sql
+    migrations/ (001-009)
+    seeds/001_demo_dataset.sql
+    dev/001_demo_access.sql
   docs/
     01-project-charter.md
     03-software-requirements.md
@@ -173,7 +175,7 @@ Empty folders contain `.gitkeep` as needed. Confirm exact filenames and file for
 
 ## 11. Database design baseline
 
-PostgreSQL relational schema, UUID identifiers (`gen_random_uuid()`), `TIMESTAMPTZ`, foreign keys, nullable booleans for unknown hospital capabilities, 3NF target with intentional verification-status/history redundancy. Current migration: `database/migrations/001_initial_schema.sql`, written but never executed or tested as of Day 01.
+PostgreSQL relational schema, UUID identifiers (`gen_random_uuid()`), `TIMESTAMPTZ`, foreign keys, nullable booleans for unknown hospital capabilities, 3NF target with intentional verification-status/history redundancy. Migrations 001-009 executed and validated on December 5, 2026.
 
 | Table | Main relationships and purpose |
 |---|---|
@@ -193,7 +195,81 @@ PostgreSQL relational schema, UUID identifiers (`gen_random_uuid()`), `TIMESTAMP
 
 Initial SQL already contains basic PK/FK, role/type/status checks, coordinate checks, report target XOR check, composite PK, basic publication checks and selected deletion policies. Operational provider publication requires non-demo, VERIFIED, source and last verification date. Development demo directory must be isolated from operational publication. No separate tables for user GPS, route estimates or browser cache.
 
-Pending schema work: exactly one matching provider subtype, case-insensitive email uniqueness, indexes, automatic updated_at triggers, verification history synchronization, reviewer/admin authorization checks, deletion/audit policy validation, stronger validation and synthetic dataset safety. Review actual SQL before writing the next migration; do not claim these constraints are implemented yet. Test valid and invalid cases against real PostgreSQL. Keep credentials out of repository. Do not invent a database password, port, installed version or installation location.
+### Implemented database environment
+
+- PostgreSQL 19.0 installed and operational.
+- Installation: C:\Program Files\PostgreSQL\19.
+- Data directory: D:\Abhoy-PostgreSQL\data.
+- Development database: abhoy_dev.
+- Server and client encoding: UTF8.
+- Local port: 5432.
+- Windows service: postgresql-x64-19.
+- pgAdmin 4 configured.
+- No database passwords stored in the repository.
+
+### Implemented database objects
+
+- 13 relational tables.
+- 9 executed SQL migrations.
+- 18 additional indexes.
+- 16 custom functions.
+- 22 custom triggers.
+- 3 public directory views.
+- 2 development-only directory views.
+- Case-insensitive email uniqueness.
+- Automatic updated_at timestamps.
+- Provider subtype integrity.
+- Verification history synchronization and protection.
+- Publication integrity constraints.
+- Information report lifecycle validation.
+- Verified information protection.
+- Immutable provider demo identity.
+
+### Database roles
+
+- abhoy_owner: non-login database and schema owner.
+- abhoy_app: restricted public directory reader.
+- abhoy_demo_reader: restricted synthetic directory reader.
+- Application roles cannot directly access protected base tables.
+- Administrative writes and authentication require future backend implementation.
+- Database role passwords are configured locally.
+
+### Synthetic development dataset
+
+- 10 sample locations across Dhaka.
+- 20 synthetic hospitals.
+- 10 synthetic ambulance providers.
+- 3 synthetic ambulance categories.
+- 10 provider-category associations.
+- 83 persistent rows across the six populated tables.
+- All 30 providers are demo records and unpublished.
+- Provider names are available in Bangla and English.
+- No dialable provider phone numbers.
+- No synthetic hotline records persisted.
+- Public directory counts are zero.
+- Demo directories return 20 hospitals and 10 ambulance providers.
+- Demo views expose calling_enabled as false.
+
+### Verified database testing
+
+- Seven automated SQL test suites.
+- 58 unique test cases passed on the development database.
+- All 58 tests passed again after restoration.
+- Test fixtures are rolled back.
+- Unicode storage and bilingual dataset validated.
+- Windows console rendering artifacts observed; stored English data and pgAdmin sample display verified.
+- Basic concurrency test update and rollback confirmed; lock timeout evidence incomplete.
+
+### Outstanding database safety work
+
+- Resolve possible transient verification-status manipulation under deferred constraints before enabling administrative writes.
+- Validate concurrent verification and shared-table modifications.
+- Define transaction isolation, locking and retry policies.
+- Implement authenticated administrator authorization and restricted write workflows.
+- Implement verification freshness and publication review policies.
+- Complete auditing and deletion policy validation.
+- Keep demo data isolated from all operational services.
+- Do not treat this development milestone as production readiness.
 
 ## 12. System design artifacts and known refinements
 
@@ -214,37 +290,82 @@ Day 01 verified Git output:
 - First commit: `91200ac` (project foundation).
 - Requirements/system design commit: `dd332a7`.
 - Database design commit: `823236f` (latest confirmed commit before creation of this context file).
-- Last confirmed `git status`: main up to date with origin/main; working tree clean.
+- Morning checkpoint: main was clean and synchronized. Session 02 contains new uncommitted database files and documentation updates.
 - User confirmed completing the backup instructions: `D:\Abhoy-Backups\Abhoy-Day01-2026-12-05.bundle`, created using `git bundle create ... --all`, and annotated `day01-foundation` tag pushed to origin. Exact backup verification/tag command outputs were not supplied; recheck when needed. Bundle was planned before tag and before this context-file commit, so it may not contain either.
 - Local bundle covers committed Git history, not ignored/untracked files or PostgreSQL runtime data. Copy important backups to a separate device or secure cloud location. A same-drive copy is not protection from drive failure.
-- Future PostgreSQL data backup: `pg_dump` and restore testing after database exists. Never commit sensitive dumps or environment secrets.
+- Database backup completed on December 5, 2026:
+
+- Archive: D:\Abhoy-Backups\Database\abhoy_dev_day01_2026-12-05.backup.
+- Format: PostgreSQL custom archive, gzip compression.
+- Size: 78,223 bytes.
+- Archive TOC: 149 entries.
+- SHA256 checksum saved in a separate .sha256 file.
+- Restored successfully into abhoy_restore_test.
+- Recovered 13 tables, 5 views and all 30 demo providers.
+- All seven restored database test suites passed.
+- Application and demo reader connection permissions revoked on the restore database.
+- Fresh-server recovery and cluster role reconstruction remain untested.
+- Backup remains on the same physical-drive failure domain.
+
+Latest verified repository baseline before the Session 02 commit: 09aa368. Final Session 02 commit, push, milestone tag and Git bundle verification are pending.
+
+Never commit database dumps, role passwords or environment secrets.
 
 Use `git status`, review `git diff --cached`, commit and push at meaningful milestones. Conventional commit prefixes: `chore:`, `docs:`, `feat:`, `fix:`, `test:`, `refactor:`, `style:`, `perf:`. Avoid destructive Git commands without clear need and approval.
 
 ## 14. Current status and exact next action
 
-Day 01 completed preliminary milestones 1–4: project initiation, research/feasibility, SRS draft, initial system architecture/UML. Phase 05 database design is in progress: ERD, data dictionary and migration source prepared. Four of fourteen preliminary roadmap milestones are complete (not 28.6% of application implementation). No frontend/backend implementation, live database, verified dataset or application testing yet.
+Date: December 5, 2026.
+Day 01, Session 02.
 
-**Next session: Day 02. First check actual local environment and Git status, then PostgreSQL installation/configuration.** Previous roadmap used Step 59 for this task, but backup and context creation subsequently reused step numbers. To avoid ambiguity, refer to the task name or resume at Step 61 after context creation.
+Initial milestones 1-4 have been completed at draft/foundation level. Phase 05 development database implementation and automated regression validation have been completed.
 
-Ordered next tasks:
-1. Verify `D:\Abhoy`, Git status and whether PostgreSQL/psql is already installed; inspect versions before deciding installation method.
-2. Install/configure PostgreSQL if necessary; use official supported distribution and free tooling. Keep setup lightweight.
-3. Create isolated Abhoy development database and appropriate database roles; keep credentials local and untracked.
-4. Inspect and execute `001_initial_schema.sql` with stop-on-error behavior; verify 13 tables and constraints. Check file encoding/BOM compatibility if necessary.
-5. Prepare and test subsequent migration(s) for advanced constraints, indexes, timestamps, uniqueness and consistency.
-6. Prepare clearly labeled synthetic seed data; keep demo calls disabled.
-7. Test referential integrity, constraints, authorization-related behavior and backups. Record actual outputs.
-8. Update data dictionary, database design, SRS/traceability as necessary, log and README; commit and push.
-9. Begin UI/UX design after database validation, with explicit attention to visual quality, bilingual mobile-first usability and emergency accessibility.
+Final documentation, repository synchronization and the checkpoint backup must be verified before closing Phase 05.
 
+### Application implementation status
+
+- Frontend: not implemented.
+- Backend REST API: not implemented.
+- UI/UX design: pending.
+- Maps, routing and GPS integration: pending.
+- Authentication and administrative workflows: pending.
+- PWA and offline functionality: pending.
+- Real emergency directory: not populated.
+- Primary user research: pending.
+- Production deployment: not started.
+
+### Exact next development task
+
+After confirming the Phase 05 Git checkpoint and backup:
+
+Begin Phase 06 - UI/UX Design.
+
+Step 100: Review the approved requirements, branding direction and existing user-flow diagrams. Define the initial mobile-first information architecture and screen inventory before creating wireframes.
+
+Planned Phase 06 work:
+
+1. Define screen inventory and navigation.
+2. Establish accessible bilingual design tokens.
+3. Prepare low-fidelity mobile wireframes.
+4. Design the emergency-oriented home screen.
+5. Design hospital and ambulance discovery screens.
+6. Design map and service detail interfaces.
+7. Design loading, empty, offline and error states.
+8. Review emergency usability and accessibility.
+9. Prepare desktop layouts and reusable components.
+
+No frontend or backend feature should be marked implemented merely because a design exists.
+
+Before enabling administrative database writes, resolve the outstanding database safety items in Section 11.
+
+Academic commitments remain the priority. Respect the two-hour daily project limit during the examination period.
 ## 15. Overall roadmap
 
 1. Project initiation and GitHub setup — initial complete.
 2. Preliminary research and feasibility — initial complete; actual user/provider validation pending.
 3. SRS — draft complete; traceability and feedback pending.
 4. System architecture and UML — initial complete; refinements pending.
-5. Database design and validation — in progress.
+5. Database design and validation — development implementation and tests complete; final checkpoint pending.
 6. UI/UX design — pending.
 7. Frontend development — pending.
 8. Backend/REST API — pending.
