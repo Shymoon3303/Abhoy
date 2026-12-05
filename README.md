@@ -178,3 +178,13 @@ Application development has not started yet.
 
 Built with the vision of making emergency assistance
 information more accessible in Bangladesh.
+
+## Preliminary Research Documents
+
+- [Problem Research](docs/research/01-problem-research.md)
+- [Competitor Analysis](docs/research/02-competitor-analysis.md)
+- [Technical Feasibility](docs/research/03-technical-feasibility.md)
+- [Data Source Strategy](docs/research/04-data-source-strategy.md)
+- [User Research Plan](docs/research/05-user-research-plan.md)
+
+Primary user validation is pending.
