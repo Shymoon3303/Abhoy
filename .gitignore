@@ -63,3 +63,11 @@ local-data/
 # Testing artifacts
 test-results/
 playwright-report/
+
+# PostgreSQL backup protection
+*.backup
+*.sql.gz
+*.bundle
+*.sha256
+.pgpass
+pgpass.conf

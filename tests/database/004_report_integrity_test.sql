@@ -1,4 +1,4 @@
-﻿-- ABHOY - Information Report Integrity Test Suite
+-- ABHOY - Information Report Integrity Test Suite
 -- Tests: TC-DB-21 through TC-DB-30
 -- Synthetic data only. All changes are rolled back.
 
@@ -404,4 +404,3 @@ ROLLBACK;
 SELECT COUNT(*) AS remaining_test_locations
 FROM locations
 WHERE area = 'Report Test Area';
-

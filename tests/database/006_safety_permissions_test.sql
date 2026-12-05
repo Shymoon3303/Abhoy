@@ -1,4 +1,4 @@
-﻿-- ABHOY - Safety and Permission Test Suite
+-- ABHOY - Safety and Permission Test Suite
 -- Tests: TC-DB-41 through TC-DB-48
 
 \set ON_ERROR_STOP on
@@ -311,4 +311,3 @@ ROLLBACK;
 SELECT COUNT(*) AS remaining_test_locations
 FROM locations
 WHERE area = 'Safety Test Area';
-

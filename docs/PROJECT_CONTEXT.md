@@ -1,6 +1,6 @@
 # ABHOY (অভয়) — Master Project Context
 
-**Living handover document | Revision 1.1 | 2026-12-05 | Day 01**
+**Living handover document | Revision 1.2 | 2026-12-05 | Day 01**
 
 ## 1. How to use this document
 
@@ -307,7 +307,7 @@ Day 01 verified Git output:
 - Fresh-server recovery and cluster role reconstruction remain untested.
 - Backup remains on the same physical-drive failure domain.
 
-Latest verified repository baseline before the Session 02 commit: 09aa368. Final Session 02 commit, push, milestone tag and Git bundle verification are pending.
+Latest verified repository baseline before the Session 02 commit: 09aa368. Database milestone commit 5a9ac3b and tag phase05-database-validated were successfully pushed to GitHub. Final Git bundle verification remains pending.
 
 Never commit database dumps, role passwords or environment secrets.
 
@@ -320,7 +320,7 @@ Day 01, Session 02.
 
 Initial milestones 1-4 have been completed at draft/foundation level. Phase 05 development database implementation and automated regression validation have been completed.
 
-Final documentation, repository synchronization and the checkpoint backup must be verified before closing Phase 05.
+Documentation and repository synchronization are complete. Final Git bundle verification is the remaining closure task.
 
 ### Application implementation status
 
@@ -365,7 +365,7 @@ Academic commitments remain the priority. Respect the two-hour daily project lim
 2. Preliminary research and feasibility — initial complete; actual user/provider validation pending.
 3. SRS — draft complete; traceability and feedback pending.
 4. System architecture and UML — initial complete; refinements pending.
-5. Database design and validation — development implementation and tests complete; final checkpoint pending.
+5. Database design and validation — development milestone complete; production hardening remains pending.
 6. UI/UX design — pending.
 7. Frontend development — pending.
 8. Backend/REST API — pending.

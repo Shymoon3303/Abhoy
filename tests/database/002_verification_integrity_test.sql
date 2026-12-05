@@ -1,4 +1,4 @@
-﻿-- ABHOY - Verification Integrity Test Suite
+-- ABHOY - Verification Integrity Test Suite
 -- Tests: TC-DB-06 through TC-DB-13
 -- Synthetic data only. All changes are rolled back.
 
@@ -367,6 +367,3 @@ ROLLBACK;
 SELECT COUNT(*) AS remaining_test_locations
 FROM locations
 WHERE area = 'Verification Test Area';
-
-
-

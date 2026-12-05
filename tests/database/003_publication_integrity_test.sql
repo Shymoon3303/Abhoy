@@ -1,4 +1,4 @@
-﻿-- ABHOY - Publication Integrity Test Suite
+-- ABHOY - Publication Integrity Test Suite
 -- Tests: TC-DB-14 through TC-DB-20
 -- Synthetic transaction-only data.
 
@@ -279,5 +279,3 @@ ROLLBACK;
 SELECT COUNT(*) AS remaining_test_locations
 FROM locations
 WHERE area = 'Publication Test Area';
-
-

@@ -1,4 +1,4 @@
-﻿-- ABHOY - Provider Integrity Test Suite
+-- ABHOY - Provider Integrity Test Suite
 -- Tests: TC-DB-01 through TC-DB-05
 -- All records are synthetic and rolled back.
 
@@ -217,4 +217,3 @@ ROLLBACK;
 SELECT COUNT(*) AS remaining_test_locations
 FROM locations
 WHERE area = 'Automated Test Area';
-

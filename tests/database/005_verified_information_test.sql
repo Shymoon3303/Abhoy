@@ -1,4 +1,4 @@
-﻿-- ABHOY - Verified Information Protection Test Suite
+-- ABHOY - Verified Information Protection Test Suite
 -- Tests: TC-DB-31 through TC-DB-40
 -- Synthetic data only. All changes are rolled back.
 
@@ -465,4 +465,3 @@ ROLLBACK;
 SELECT COUNT(*) AS remaining_test_locations
 FROM locations
 WHERE area = 'Protection Test Area';
-

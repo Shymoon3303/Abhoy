@@ -1,4 +1,4 @@
-﻿-- ABHOY - General Database and Dataset Test Suite
+-- ABHOY - General Database and Dataset Test Suite
 -- Tests: TC-DB-49 through TC-DB-58
 -- All temporary test changes are rolled back.
 
@@ -328,4 +328,3 @@ ROLLBACK;
 SELECT COUNT(*) AS remaining_demo_providers
 FROM service_providers
 WHERE is_demo = TRUE;
-
