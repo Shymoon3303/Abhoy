@@ -1,0 +1,196 @@
+﻿@startuml
+
+title ABHOY - Entity Relationship Diagram (Version 1.0)
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam linetype ortho
+skinparam roundcorner 8
+skinparam nodesep 45
+skinparam ranksep 60
+skinparam ArrowColor #64748B
+skinparam classAttributeIconSize 0
+
+package "User Management" #E8F0FA {
+
+    entity "users" as Users {
+        * user_id : UUID <<PK>>
+        --
+        full_name : VARCHAR(100)
+        email : VARCHAR(254) <<UQ>>
+        password_hash : TEXT
+        role : VARCHAR(20)
+        preferred_language : VARCHAR(5)
+        theme : VARCHAR(10)
+        is_active : BOOLEAN
+        created_at : TIMESTAMPTZ
+        updated_at : TIMESTAMPTZ
+    }
+
+    entity "emergency_contacts" as Contacts {
+        * contact_id : UUID <<PK>>
+        --
+        * user_id : UUID <<FK>>
+        contact_name : VARCHAR(100)
+        phone_number : VARCHAR(30)
+        relationship : VARCHAR(50)
+        created_at : TIMESTAMPTZ
+    }
+}
+
+package "Emergency Service Directory" #E8F4F0 {
+
+    entity "locations" as Locations {
+        * location_id : UUID <<PK>>
+        --
+        district : VARCHAR(100)
+        area : VARCHAR(100)
+        latitude : DECIMAL(9,6)
+        longitude : DECIMAL(9,6)
+    }
+
+    entity "service_providers" as Providers {
+        * provider_id : UUID <<PK>>
+        --
+        * location_id : UUID <<FK>>
+        provider_type : VARCHAR(20)
+        name_bn : VARCHAR(200)
+        name_en : VARCHAR(200)
+        address : TEXT
+        public_phone : VARCHAR(30)
+        source_url : TEXT
+        verification_status : VARCHAR(30)
+        last_verified_at : TIMESTAMPTZ
+        is_demo : BOOLEAN
+        is_published : BOOLEAN
+        created_at : TIMESTAMPTZ
+        updated_at : TIMESTAMPTZ
+    }
+
+    entity "hospitals" as Hospitals {
+        * provider_id : UUID <<PK, FK>>
+        --
+        facility_code : VARCHAR(50) <<UQ>>
+        hospital_type : VARCHAR(50)
+        emergency_department : BOOLEAN
+        ambulance_service : BOOLEAN
+    }
+
+    entity "ambulance_providers" as Ambulances {
+        * provider_id : UUID <<PK, FK>>
+        --
+        service_area : TEXT
+        service_capabilities : TEXT
+    }
+
+    entity "ambulance_types" as Types {
+        * type_id : UUID <<PK>>
+        --
+        type_name : VARCHAR(100) <<UQ>>
+        description : TEXT
+    }
+
+    entity "provider_ambulance_types" as Mapping {
+        * provider_id : UUID <<PK, FK>>
+        * type_id : UUID <<PK, FK>>
+    }
+
+    entity "emergency_hotlines" as Hotlines {
+        * hotline_id : UUID <<PK>>
+        --
+        service_name_bn : VARCHAR(150)
+        service_name_en : VARCHAR(150)
+        phone_number : VARCHAR(30)
+        source_url : TEXT
+        verification_status : VARCHAR(30)
+        last_verified_at : TIMESTAMPTZ
+        is_published : BOOLEAN
+    }
+}
+
+package "Verification and Administration" #FFF3DF {
+
+    entity "verification_records" as Verification {
+        * verification_id : UUID <<PK>>
+        --
+        * provider_id : UUID <<FK>>
+        * verified_by : UUID <<FK>>
+        source_url : TEXT
+        verification_notes : TEXT
+        status : VARCHAR(30)
+        verified_at : TIMESTAMPTZ
+    }
+
+    entity "hotline_verification_records" as HotlineVerification {
+        * verification_id : UUID <<PK>>
+        --
+        * hotline_id : UUID <<FK>>
+        * verified_by : UUID <<FK>>
+        source_url : TEXT
+        verification_notes : TEXT
+        status : VARCHAR(30)
+        verified_at : TIMESTAMPTZ
+    }
+
+    entity "information_reports" as Reports {
+        * report_id : UUID <<PK>>
+        --
+        provider_id : UUID <<FK>>
+        hotline_id : UUID <<FK>>
+        submitted_by : UUID <<FK>>
+        description : TEXT
+        status : VARCHAR(20)
+        submitted_at : TIMESTAMPTZ
+        reviewed_by : UUID <<FK>>
+        reviewed_at : TIMESTAMPTZ
+    }
+
+    entity "audit_logs" as Audit {
+        * log_id : UUID <<PK>>
+        --
+        * actor_id : UUID <<FK>>
+        action : VARCHAR(100)
+        entity_type : VARCHAR(50)
+        entity_id : UUID
+        created_at : TIMESTAMPTZ
+    }
+}
+
+Users ||--o{ Contacts
+
+Locations ||--o{ Providers
+
+Providers ||--o| Hospitals
+Providers ||--o| Ambulances
+
+Ambulances ||--o{ Mapping
+Types ||--o{ Mapping
+
+Providers ||--o{ Verification
+Hotlines ||--o{ HotlineVerification
+
+Users ||--o{ Verification : verified_by
+Users ||--o{ HotlineVerification : verified_by
+
+Providers |o--o{ Reports
+Hotlines |o--o{ Reports
+
+Users |o--o{ Reports : submitted_by
+Users |o--o{ Reports : reviewed_by
+
+Users ||--o{ Audit : actor_id
+
+legend bottom
+  PK = Primary Key
+  FK = Foreign Key
+  UQ = Unique Constraint
+
+  Each report references exactly one provider or hotline.
+  Each provider must have exactly one matching subtype.
+  Administrative roles are enforced by the backend.
+  Audit entity_id is a polymorphic reference.
+  Precise user GPS locations are not persisted by default.
+  Preliminary relational design - 13 tables.
+endlegend
+
+@enduml

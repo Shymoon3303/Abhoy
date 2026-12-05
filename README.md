@@ -208,3 +208,29 @@ All diagrams are preliminary design artifacts.
 Application functionality is not yet implemented.
 
 
+
+## Database Design
+
+Database Engine: PostgreSQL
+
+- [Database Design Document](docs/05-database-design.md)
+- [Data Dictionary](docs/database/01-data-dictionary.md)
+- [Entity Relationship Diagram](docs/diagrams/08-entity-relationship-diagram.png)
+- [Initial SQL Migration](database/migrations/001_initial_schema.sql)
+
+### Database Development Status
+
+- [x] Entity identification
+- [x] Data dictionary
+- [x] Primary and foreign key planning
+- [x] Preliminary normalization
+- [x] Entity Relationship Diagram
+- [x] Initial SQL migration
+- [ ] Advanced constraints and indexes
+- [ ] Database configuration
+- [ ] Migration execution
+- [ ] Synthetic dataset
+- [ ] Database testing
+
+The database schema is currently untested.
+
