@@ -1,0 +1,117 @@
+# Abhoy Backend
+
+Express REST API foundation for the Abhoy emergency assistance platform. Development checkpoint: `44fd897`, December 11, 2026. Application package version: 0.1.0.
+
+## Prerequisites
+
+Verified local environment: Windows PowerShell 5.1, Node.js v26.15.0, npm 11.21.3 and PostgreSQL 19.0. PostgreSQL must already contain the development database, migrations and restricted roles described in the [project context](../docs/PROJECT_CONTEXT.md). Fresh-machine database provisioning is not yet a verified one-command process.
+
+## Local setup
+
+From the repository root on the reviewed backend branch:
+
+```powershell
+cd backend
+npm.cmd ci
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+code .env
+```
+
+Set your own restricted account password in `.env`. Never commit or share the file. Do not use `postgres` or the database owner as the application account.
+
+| Setting | Local development value |
+|---|---|
+| NODE_ENV | development |
+| PORT | 5000 |
+| DATA_MODE | public (default) or demo |
+| DB_HOST | localhost |
+| DB_PORT | 5432 |
+| DB_NAME | abhoy_dev |
+| DB_USER | abhoy_app for public; abhoy_demo_reader for demo |
+| DB_PASSWORD | Local secret; required |
+| DB_POOL_MAX | 5 (maximum permitted 10) |
+| DB_CONNECTION_TIMEOUT_MS | 5000 |
+| DB_IDLE_TIMEOUT_MS | 30000 |
+
+Demo mode requires a local database named `abhoy_dev` and is forbidden when NODE_ENV is production. Restart the process after changing mode; use only the matching role and password. Public mode must never fall back to synthetic data.
+
+## Run and verify
+
+```powershell
+npm.cmd run db:check
+npm.cmd start
+```
+
+The server binds to `127.0.0.1:5000` and starts only after database identity verification. In another terminal:
+
+```powershell
+Invoke-WebRequest -Uri http://127.0.0.1:5000/ -UseBasicParsing
+```
+
+Expected HTTP 200 with the Abhoy API name, version and development status. The root endpoint is not a database readiness endpoint. Stop using Ctrl+C; graceful SIGINT shutdown and pool cleanup have been verified locally.
+
+## Commands
+
+| Command | Purpose |
+|---|---|
+| npm.cmd start | Start local server |
+| npm.cmd run dev | Start watch mode |
+| npm.cmd test | Run Vitest and Supertest suite |
+| npm.cmd run test:watch | Watch tests |
+| npm.cmd run db:check | Verify configured database identity |
+| npm.cmd run db:check-demo | Run demo isolation checks in demo mode |
+| npm.cmd run db:check-public | Run public isolation checks in public mode |
+
+The demo isolation script expects the current seed dataset (20 hospitals and 10 ambulance providers). The public script reports counts without requiring zero. Both are read-only verification scripts.
+
+## Structure
+
+```text
+backend/
+├── .env.example
+├── package.json
+├── package-lock.json
+├── src/
+│   ├── app.js
+│   ├── server.js
+│   └── config/
+│       ├── env.js
+│       └── database.js
+├── scripts/
+│   ├── check-database.js
+│   ├── check-demo-isolation.js
+│   └── check-public-isolation.js
+└── tests/
+    ├── app.test.js
+    ├── rate-limit.test.js
+    └── env.test.js
+```
+
+Additional controller, route, service, repository, middleware, validator and utility folders are intended for later implementation; empty folders may not appear in Git.
+
+## API status
+
+| Endpoint | Status |
+|---|---|
+| GET / | Implemented and tested |
+| GET /api/health | Next task (B10) |
+| GET /api/hospitals | Proposed |
+| GET /api/hospitals/:id | Proposed |
+| GET /api/ambulances | Proposed |
+| GET /api/ambulances/:id | Proposed |
+| GET /api/hotlines | Proposed |
+| GET /api/locations | Proposed |
+
+See the [REST API contract v0.1](../docs/api/01-api-contract.md), pending frontend review. Administrative endpoints and GPS-based discovery are outside the current milestone.
+
+## Security and testing
+
+The development server uses Helmet, explicit localhost frontend CORS origins, a 16 KB JSON body limit, controlled JSON errors and an in-memory rate limiter of 120 requests per IP per minute. CORS is not authentication. PostgreSQL connections use restricted reader roles, validated environment settings, connection and query timeouts, and identity verification.
+
+Latest verified results: 22 automated backend tests passed (9 foundation and 13 environment tests); 7 demo and 9 public isolation checks passed separately. npm audit reported zero vulnerabilities at installation, not a permanent security guarantee.
+
+Production TLS, outage/recovery testing, distributed rate limiting as needed, authenticated administrative writes, concurrency hardening and frontend calling enforcement remain pending. No real emergency records are published; demo data must never trigger calls.
+
+## Next task
+
+Implement and test GET /api/health with safe metadata and controlled HTTP 503 responses, then proceed to directory endpoints. Maintain the [development log](../docs/development-log.md) and [project context](../docs/PROJECT_CONTEXT.md) at each checkpoint.

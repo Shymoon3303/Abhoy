@@ -1,6 +1,6 @@
 # ABHOY (অভয়) — Master Project Context
 
-**Living team handover document | Revision 1.7 | 2026-12-11**
+**Living team handover document | Revision 1.8 | 2026-12-11**
 
 ## 1. How to use this document
 
@@ -119,7 +119,7 @@ Live traffic ETA, facility availability, partnerships, analytics and nationwide 
 | Location | Browser Geolocation API |
 | Sharing | Web Share API with fallback to be designed |
 | PWA | vite-plugin-pwa, Web App Manifest, Service Worker, Cache Storage |
-| Testing | Vitest and Supertest planned; 58 SQL database tests implemented |
+| Testing | Vitest and Supertest implemented; 22 backend tests and 58 historical SQL tests passed |
 | Diagrams | PlantUML editable `.puml` sources plus rendered images |
 | Version control | Git, GitHub, Conventional Commits |
 
@@ -342,7 +342,7 @@ Use `git status`, review `git diff --cached`, commit and push at meaningful mile
 
 ## 14. Current status and exact next action
 
-Status updated: December 10, 2026.
+Status updated: December 11, 2026.
 
 ### Member 1 - Backend Development
 
@@ -382,7 +382,7 @@ According to the December 10 handover report:
 - Basic routing and language switching implemented.
 - Final homepage and functional service pages remain pending.
 - Frontend implementation requires repository and build verification.
-- Last observed remote frontend commit: d68ea76.
+- Last observed remote frontend commit: fce3d9c (homepage and location selection; source and build verification pending).
 
 ### Shared Design Direction
 
@@ -407,13 +407,27 @@ Final design review and accessibility validation remain pending.
 ### Application Status
 
 - Development database: implemented and validated.
-- Frontend: initial implementation reported.
-- Backend REST API: pending.
+- Frontend: homepage and location selection commit observed; functional verification pending.
+- Backend foundation and PostgreSQL connectivity implemented; health and directory APIs pending.
 - Authentication and authorization: pending.
 - Location and routing integration: pending.
 - Administrative workflows: pending.
 - PWA and offline functionality: pending.
 - Production deployment: pending.
+
+
+### Documentation and Backup Checkpoint
+
+- Root README updated with current project status.
+- Backend-specific README created with setup and testing instructions.
+- Both team members' roles and contributions documented.
+- All 33 relative README links verified.
+- Incorrect use case diagram link corrected.
+- GitHub Markdown rendering verification remains pending.
+- Previous backend checkpoint: 44fd897.
+- Day 02 Git bundle created and verified.
+- Final bundle refresh required after documentation commit.
+- Independent bundle restoration and off-device backup remain pending.
 
 ### Exact Next Development Task
 
