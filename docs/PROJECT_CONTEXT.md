@@ -1,6 +1,6 @@
 # ABHOY (অভয়) — Master Project Context
 
-**Living team handover document | Revision 1.3 (proposed) | 2026-12-10**
+**Living team handover document | Revision 1.5 | 2026-12-10**
 
 ## 1. How to use this document
 
@@ -154,7 +154,7 @@ Potential sources: Bangladesh Police hotline page, DGHS Facility Registry, offic
 
 Verification statuses: `VERIFIED`, `PENDING_VERIFICATION`, `NEEDS_REVERIFICATION`. Keep verification distinct from availability. Collect source and date, cross-check, review, publish approved records, periodically reverify. Proposed pilot: 20 synthetic hospitals, 10 synthetic ambulance providers, and separately verified official hotline information; counts can be adjusted.
 
-Primary research plan: anonymous voluntary adult survey, exploratory convenience sample of 20–30 respondents, initial Dhaka focus, no names/email/phone/medical histories/precise locations. Aggregate findings only. Questionnaire prepared; no responses collected or analyzed yet. User validation remains pending.
+Primary research plan: anonymous voluntary adult survey, exploratory convenience sample of 20–30 respondents, initial Dhaka focus, no names/email/phone/medical histories/precise locations. Aggregate findings only. Questionnaire prepared. Twelve initial responses were collected on December 5-6, 2026. Preliminary analysis indicates positive interest, but the sample is small and limited to respondents aged 18-25. Further data collection and formal requirements validation remain pending.
 
 ## 10. Repository structure and documentation index
 
@@ -334,7 +334,7 @@ Day 01 verified Git output:
 - Fresh-server recovery and cluster role reconstruction remain untested.
 - Backup remains on the same physical-drive failure domain.
 
-Latest verified repository baseline before the Session 02 commit: 09aa368. Database milestone commit 5a9ac3b and tag phase05-database-validated were successfully pushed to GitHub. Final Git bundle verification remains pending.
+Latest verified repository baseline before the Session 02 commit: 09aa368. Database milestone commit 5a9ac3b and tag phase05-database-validated were successfully pushed to GitHub. Final Git bundle was successfully verified on December 5, 2026. It contains complete Git history through commit 6077181 and both milestone tags. A SHA256 checksum was saved.
 
 Never commit database dumps, role passwords or environment secrets.
 
@@ -343,57 +343,87 @@ Use `git status`, review `git diff --cached`, commit and push at meaningful mile
 ## 14. Current status and exact next action
 
 Status updated: December 10, 2026.
-Database milestone recorded on December 5, 2026; Member 2 onboarding verified in the December 9 session.
 
-Initial milestones 1-4 have been completed at draft/foundation level. Phase 05 development database implementation and automated regression validation have been completed.
+### Member 1 - Backend Development
 
-Phase 05 documentation and repository synchronization were completed. Final Git bundle verification remains unconfirmed in the available records; verify before closing the backup checkpoint.
+- Phase 05 development database milestone completed.
+- All 58 SQL database tests previously passed.
+- Database backup and restoration verified.
+- Local main synchronized with the reviewed team changes.
+- Backend development branch: feature/backend.
+- Remote backend branch established.
+- Verified starting commit: 1ef86dd.
+- Node.js v26.15.0 installed and tested.
+- npm v11.21.3 verified.
+- API contract draft v0.1 created at docs/api/01-api-contract.md.
+- API contract review by Member 2 is pending.
+- Backend implementation has not started.
 
-### Member 2 onboarding — Task 1
+### Member 2 - Frontend Development
 
-- Git and GitHub repository access: confirmed.
-- Repository cloned and opened in VS Code: confirmed.
-- Local repository and origin verified: confirmed.
-- `feature/frontend` created and pushed to GitHub: confirmed.
-- Project context, charter, software requirements, system design and database design review: completion not yet confirmed.
-- Review the use case, user flow, system architecture and sequence diagrams before completing Task 1.
-- No frontend implementation or pull request is required for this onboarding task.
+According to the December 10 handover report:
 
-### Application implementation status
+- Initial UI/UX planning and design system completed.
+- Initial homepage prototype completed and reviewed.
+- React and Vite development environment established.
+- Common layout and reusable components implemented.
+- Basic routing and language switching implemented.
+- Final homepage and functional service pages remain pending.
+- Frontend implementation requires repository and build verification.
+- Last observed remote frontend commit: d68ea76.
 
-- Frontend: not implemented.
-- Backend REST API: not implemented.
-- UI/UX design: pending.
-- Maps, routing and GPS integration: pending.
-- Authentication and administrative workflows: pending.
+### Shared Design Direction
+
+Member 2's reported design system:
+
+- Primary: Ocean Blue #075985.
+- Accent: Cyan #0891B2.
+- Emergency: #C5283D.
+- Background: Ice White #F5FAFF.
+- Typography: Inter and Noto Sans Bengali.
+- Icons: Lucide React.
+- Mobile-first and WCAG 2.2 AA design target.
+
+Final design review and accessibility validation remain pending.
+
+### Research Status
+
+- Twelve preliminary survey responses collected.
+- Further demographic coverage and formal analysis pending.
+- Real emergency provider verification remains pending.
+
+### Application Status
+
+- Development database: implemented and validated.
+- Frontend: initial implementation reported.
+- Backend REST API: pending.
+- Authentication and authorization: pending.
+- Location and routing integration: pending.
+- Administrative workflows: pending.
 - PWA and offline functionality: pending.
-- Real emergency directory: not populated.
-- Primary user research: pending.
-- Production deployment: not started.
+- Production deployment: pending.
 
-### Exact next development task
+### Exact Next Development Task
 
-Confirm the Phase 05 Git checkpoint and backup. Member 2 should finish Task 1 (documentation and diagram review) and then begin Task 2 (UI/UX planning) with Member 1.
+Member 1 - Step B06: Backend Architecture Setup.
 
-Begin Phase 06 - UI/UX Design.
+Review the existing public and demo database views.
+Define the endpoints, JSON response structures, query
+parameters, pagination rules, errors and safety boundaries
+required for frontend integration.
 
-Step 100: Review the approved requirements, branding direction and existing user-flow diagrams. Define the initial mobile-first information architecture and screen inventory before creating wireframes.
+Share the proposed contract with Member 2 for review
+before implementing the public directory APIs.
 
-Planned Phase 06 work:
+### Safety Requirements
 
-1. Define screen inventory and navigation.
-2. Establish accessible bilingual design tokens.
-3. Prepare low-fidelity mobile wireframes.
-4. Design the emergency-oriented home screen.
-5. Design hospital and ambulance discovery screens.
-6. Design map and service detail interfaces.
-7. Design loading, empty, offline and error states.
-8. Review emergency usability and accessibility.
-9. Prepare desktop layouts and reusable components.
-
-No frontend or backend feature should be marked implemented merely because a design exists.
-
-Before enabling administrative database writes, resolve the outstanding database safety items in Section 11.
+- Use restricted database reader roles.
+- Never use the PostgreSQL superuser as the application account.
+- Keep public and synthetic development data isolated.
+- Keep emergency calling disabled for synthetic records.
+- Do not persist or log precise user GPS coordinates by default.
+- Resolve known database integrity and concurrency issues
+  before enabling administrative write access.
 
 ## 15. Overall roadmap
 
@@ -402,9 +432,9 @@ Before enabling administrative database writes, resolve the outstanding database
 3. SRS — draft complete; traceability and feedback pending.
 4. System architecture and UML — initial complete; refinements pending.
 5. Database design and validation — development milestone complete; production hardening remains pending.
-6. UI/UX design — team onboarding and requirements review underway; design deliverables pending.
-7. Frontend development — pending.
-8. Backend/REST API — pending.
+6. UI/UX design — initial design reported complete; final review pending.
+7. Frontend development — initial implementation reported; repository verification pending.
+8. Backend/REST API — development environment ready; API implementation pending.
 9. Location, map and ETA integration — pending.
 10. PWA and offline functionality — pending.
 11. Security and privacy implementation — pending.
