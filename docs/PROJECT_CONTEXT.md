@@ -1,36 +1,64 @@
 # ABHOY (অভয়) — Master Project Context
 
-**Living handover document | Revision 1.2 | 2026-12-05 | Day 01**
+**Living team handover document | Revision 1.3 (proposed) | 2026-12-10**
 
 ## 1. How to use this document
 
-Read this document and the latest development log before resuming work. Treat the actual repository, migration files, verified command output and approved requirements as the source of truth. This document summarizes the conversation and is not a substitute for inspecting relevant source files. Do not silently overwrite earlier decisions or repeat completed steps. If this document conflicts with newer repository evidence, reconcile and update it. Never treat a planned feature, diagram, unexecuted migration or preliminary research as a tested implementation.
+Read this document and the latest development log before resuming work. Treat the actual repository, migration files, verified command output and approved requirements as the source of truth. This document summarizes project decisions and is not a substitute for inspecting relevant source files. Do not silently overwrite earlier decisions or repeat completed steps. If this document conflicts with newer repository evidence, reconcile and update it. Never treat a planned feature, diagram, unexecuted migration or preliminary research as a tested implementation.
 
 ## 2. Project identity and objective
 
 - Name: Abhoy (অভয়).
 - Bangla tagline: বিপদে, আপনার পাশে।
 - English tagline: Connecting People to Emergency Assistance.
-- Developer: Md. Tayamul Islam Shymoon, CSE undergraduate, Southeast University, Bangladesh.
 - Start date: December 5, 2026.
 - Initial geographic scope: Dhaka, Bangladesh; potential future nationwide expansion.
 - Objective: build an accessible, mobile-first emergency assistance information platform combining service discovery, communication, location and route information, and offline access to essential public information.
-- Project type: solo full-stack web application and installable PWA, academic/portfolio prototype, with a possible future operational service.
+- Project type: collaborative full-stack web application and installable PWA, academic/portfolio prototype, with a possible future operational service.
 - Product positioning: more than an ambulance booking application; emphasize accessible information and transparent verification. Market uniqueness and user demand are not yet established.
-- Design quality is a first-class goal alongside functionality. The developer wants a modern, premium-looking, visually appealing, bilingual interface without sacrificing emergency usability.
+- Design quality is a first-class goal alongside functionality. The team aims for a modern, premium-looking, visually appealing, bilingual interface without sacrificing emergency usability.
 
-## 3. Developer environment and working agreement
+### Project team and responsibilities
 
-- Windows, PowerShell, VS Code, Git and GitHub.
-- Laptop: Intel Core i3-1215U, 8 GB RAM.
-- Local project root: `D:\Abhoy`.
+#### Member 1 — Md. Tayamul Islam Shymoon
+
+CSE undergraduate, Southeast University, Bangladesh.
+
+**Role: Project Lead & Backend Developer**
+
+- Project planning, technical leadership and milestone coordination.
+- System architecture, database design and implementation.
+- Backend development and REST API design.
+- Security, authorization and data integrity.
+- System integration, backend testing and deployment coordination.
+- Review frontend integration and maintain technical documentation.
+
+#### Member 2 — Ayman Nehar Siddiqa Sayma
+
+CSE undergraduate, Southeast University, Bangladesh.
+
+**Role: Concept Planner, UI/UX Designer & Frontend Developer**
+
+- Project concept development and planning.
+- User experience research, user journeys and information architecture.
+- UI/UX design, wireframes, design system and prototyping.
+- Frontend development, reusable components and responsive bilingual interfaces.
+- Frontend API integration in coordination with Member 1.
+- Accessibility, frontend testing and design documentation.
+
+Both members collaborate on product decisions, requirements review, emergency usability, quality assurance and milestone reviews. Responsibilities describe ownership and planned work, not completed implementation.
+
+## 3. Development environment and team working agreement
+
+- Windows, PowerShell, VS Code, Git and GitHub are the established development tools. Local paths and hardware may differ between members; use repository-relative paths in shared instructions.
 - Repository: https://github.com/Shymoon3303/Abhoy (initially private; current visibility not independently checked).
-- Default branch: `main`; remote: `origin`.
-- Free development resources preferred; avoid unnecessary virtual machines, Docker, Kubernetes and microservices at this stage.
-- Guide the developer in easy Bangla/Banglish, one manageable step at a time. Write code, technical documentation and commit messages in professional English.
-- Give complete PowerShell commands, exact paths, expected outputs and verification instructions. Explain what each major step accomplishes and why. Wait for the developer's confirmation/output before marking work complete or moving to the next step.
+- Default branch: `main`; remote: `origin`. Member 2's frontend branch: `feature/frontend`.
+- Use free development resources where feasible; avoid unnecessary virtual machines, Docker, Kubernetes and microservices at this stage.
+- Maintain reviewed, stable code on `main`. Use dedicated feature branches for development; coordinate changes to shared files and review pull requests before merging.
+- Keep technical documentation, code identifiers and commit messages in professional English.
+- Provide reproducible setup and verification instructions with expected outcomes. Mark work complete only when supported by evidence.
 - Maintain documentation and GitHub continuously rather than creating them retrospectively.
-- Midterm exams: December 7–19, 2026. Study takes priority; project work limited to at most two hours per day during the exam period. Follow any session-specific stop time given by the developer.
+- Keep credentials, local configuration, private information and personal schedules outside shared project documentation.
 
 ## 4. Product scope and priorities
 
@@ -198,8 +226,7 @@ Initial SQL already contains basic PK/FK, role/type/status checks, coordinate ch
 ### Implemented database environment
 
 - PostgreSQL 19.0 installed and operational.
-- Installation: C:\Program Files\PostgreSQL\19.
-- Data directory: D:\Abhoy-PostgreSQL\data.
+- Installation and data paths are machine-specific and should be recorded in local setup notes.
 - Development database: abhoy_dev.
 - Server and client encoding: UTF8.
 - Local port: 5432.
@@ -290,12 +317,12 @@ Day 01 verified Git output:
 - First commit: `91200ac` (project foundation).
 - Requirements/system design commit: `dd332a7`.
 - Database design commit: `823236f` (latest confirmed commit before creation of this context file).
-- Morning checkpoint: main was clean and synchronized. Session 02 contains new uncommitted database files and documentation updates.
-- User confirmed completing the backup instructions: `D:\Abhoy-Backups\Abhoy-Day01-2026-12-05.bundle`, created using `git bundle create ... --all`, and annotated `day01-foundation` tag pushed to origin. Exact backup verification/tag command outputs were not supplied; recheck when needed. Bundle was planned before tag and before this context-file commit, so it may not contain either.
+- Morning checkpoint: main was clean and synchronized before Session 02 database implementation.
+- User confirmed completing the backup instructions: `Abhoy-Day01-2026-12-05.bundle` (stored outside the repository), created using `git bundle create ... --all`, and annotated `day01-foundation` tag pushed to origin. Exact backup verification/tag command outputs were not supplied; recheck when needed. Bundle was planned before tag and before this context-file commit, so it may not contain either.
 - Local bundle covers committed Git history, not ignored/untracked files or PostgreSQL runtime data. Copy important backups to a separate device or secure cloud location. A same-drive copy is not protection from drive failure.
 - Database backup completed on December 5, 2026:
 
-- Archive: D:\Abhoy-Backups\Database\abhoy_dev_day01_2026-12-05.backup.
+- Archive: `abhoy_dev_day01_2026-12-05.backup` (stored outside the repository).
 - Format: PostgreSQL custom archive, gzip compression.
 - Size: 78,223 bytes.
 - Archive TOC: 149 entries.
@@ -315,12 +342,22 @@ Use `git status`, review `git diff --cached`, commit and push at meaningful mile
 
 ## 14. Current status and exact next action
 
-Date: December 5, 2026.
-Day 01, Session 02.
+Status updated: December 10, 2026.
+Database milestone recorded on December 5, 2026; Member 2 onboarding verified in the December 9 session.
 
 Initial milestones 1-4 have been completed at draft/foundation level. Phase 05 development database implementation and automated regression validation have been completed.
 
-Documentation and repository synchronization are complete. Final Git bundle verification is the remaining closure task.
+Phase 05 documentation and repository synchronization were completed. Final Git bundle verification remains unconfirmed in the available records; verify before closing the backup checkpoint.
+
+### Member 2 onboarding — Task 1
+
+- Git and GitHub repository access: confirmed.
+- Repository cloned and opened in VS Code: confirmed.
+- Local repository and origin verified: confirmed.
+- `feature/frontend` created and pushed to GitHub: confirmed.
+- Project context, charter, software requirements, system design and database design review: completion not yet confirmed.
+- Review the use case, user flow, system architecture and sequence diagrams before completing Task 1.
+- No frontend implementation or pull request is required for this onboarding task.
 
 ### Application implementation status
 
@@ -336,7 +373,7 @@ Documentation and repository synchronization are complete. Final Git bundle veri
 
 ### Exact next development task
 
-After confirming the Phase 05 Git checkpoint and backup:
+Confirm the Phase 05 Git checkpoint and backup. Member 2 should finish Task 1 (documentation and diagram review) and then begin Task 2 (UI/UX planning) with Member 1.
 
 Begin Phase 06 - UI/UX Design.
 
@@ -358,7 +395,6 @@ No frontend or backend feature should be marked implemented merely because a des
 
 Before enabling administrative database writes, resolve the outstanding database safety items in Section 11.
 
-Academic commitments remain the priority. Respect the two-hour daily project limit during the examination period.
 ## 15. Overall roadmap
 
 1. Project initiation and GitHub setup — initial complete.
@@ -366,7 +402,7 @@ Academic commitments remain the priority. Respect the two-hour daily project lim
 3. SRS — draft complete; traceability and feedback pending.
 4. System architecture and UML — initial complete; refinements pending.
 5. Database design and validation — development milestone complete; production hardening remains pending.
-6. UI/UX design — pending.
+6. UI/UX design — team onboarding and requirements review underway; design deliverables pending.
 7. Frontend development — pending.
 8. Backend/REST API — pending.
 9. Location, map and ETA integration — pending.
@@ -380,4 +416,4 @@ Academic commitments remain the priority. Respect the two-hour daily project lim
 
 At the end of each session update this file with the date, completed tasks, verified evidence, files changed, latest checkpoint commit, backup status, decisions, blockers, unfinished tests and exact next task. Update the development log with chronological history and README with truthful public status. Keep this context concise enough to read in a fresh chat while linking detailed source documents. A context commit cannot contain its own final hash in advance; record the preceding verified checkpoint and use `git log -1` for the actual current commit.
 
-When starting a new chat, attach the latest context and development log, plus relevant source files. Private GitHub links alone do not guarantee repository access. Use an authorized connected repository tool if available, or upload a sanitized archive of tracked source files when broader inspection is needed. Do not upload secrets, ignored private data or credentials. A ChatGPT Project can help organize related chats and files, but does not guarantee perfect recall.
+For team handovers and reviews, share the latest context, development log and relevant source files through authorized channels. Private repository links require appropriate access. Share only sanitized files and never disclose secrets, ignored private data or credentials.
