@@ -1,6 +1,6 @@
 # ABHOY — REST API Contract
 
-**Version:** 0.1 | **Date:** 2026-12-10 | **Status:** Draft for team review  
+**Version:** 0.1 | **Date:** 2026-12-10 | **Status:** Draft for team review
 **Owner:** Member 1 — Backend Development | **Reviewer:** Member 2 — Frontend Development
 
 ## 1. Purpose

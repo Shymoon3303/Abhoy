@@ -1,6 +1,6 @@
 # ABHOY (অভয়) — Master Project Context
 
-**Living team handover document | Revision 1.5 | 2026-12-10**
+**Living team handover document | Revision 1.6 | 2026-12-11**
 
 ## 1. How to use this document
 
@@ -357,7 +357,12 @@ Status updated: December 10, 2026.
 - npm v11.21.3 verified.
 - API contract draft v0.1 created at docs/api/01-api-contract.md.
 - API contract review by Member 2 is pending.
-- Backend implementation has not started.
+- Backend foundation implemented using Express.
+- Runtime and testing dependencies installed.
+- Local HTTP server verified on 127.0.0.1:5000.
+- Security middleware configured and tested.
+- All nine automated backend foundation tests passed.
+- PostgreSQL connectivity and directory APIs remain pending.
 
 ### Member 2 - Frontend Development
 
@@ -405,15 +410,13 @@ Final design review and accessibility validation remain pending.
 
 ### Exact Next Development Task
 
-Member 1 - Step B06: Backend Architecture Setup.
+Member 1 - Step B09: PostgreSQL Connectivity.
 
-Review the existing public and demo database views.
-Define the endpoints, JSON response structures, query
-parameters, pagination rules, errors and safety boundaries
-required for frontend integration.
+Configure validated environment variables and restricted
+database connection pools. Verify public and demo reader
+roles independently. Do not use administrative credentials.
 
-Share the proposed contract with Member 2 for review
-before implementing the public directory APIs.
+Database health API implementation will follow in Step B10.
 
 ### Safety Requirements
 
