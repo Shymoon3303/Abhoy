@@ -1,0 +1,66 @@
+.emergency-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+
+  padding: var(--space-lg);
+
+  background: #FFF1F2;
+  border: 1px solid #FECDD3;
+  border-radius: var(--radius-lg);
+  color: #9F1239;
+}
+
+.emergency-banner__info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.emergency-banner__info > svg {
+  flex-shrink: 0;
+}
+
+.emergency-banner h2 {
+  font-size: var(--text-base);
+  font-weight: var(--weight-bold);
+}
+
+.emergency-banner p {
+  margin-top: var(--space-xs);
+  font-size: var(--text-sm);
+}
+
+.emergency-banner .btn {
+  flex-shrink: 0;
+}
+
+.emergency-banner .btn:disabled {
+  background: var(--color-emergency);
+  color: white;
+  opacity: 0.85;
+}
+
+@media (max-width: 480px) {
+  .emergency-banner {
+    padding: var(--space-md);
+    gap: var(--space-sm);
+  }
+
+  .emergency-banner__info {
+    gap: var(--space-sm);
+  }
+
+  .emergency-banner__info > svg {
+    width: 22px;
+  }
+
+  .emergency-banner h2 {
+    font-size: var(--text-sm);
+  }
+
+  .emergency-banner p {
+    font-size: var(--text-xs);
+  }
+}
