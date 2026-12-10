@@ -1,6 +1,6 @@
 # ABHOY (অভয়) — Master Project Context
 
-**Living team handover document | Revision 1.6 | 2026-12-11**
+**Living team handover document | Revision 1.7 | 2026-12-11**
 
 ## 1. How to use this document
 
@@ -361,8 +361,15 @@ Status updated: December 10, 2026.
 - Runtime and testing dependencies installed.
 - Local HTTP server verified on 127.0.0.1:5000.
 - Security middleware configured and tested.
-- All nine automated backend foundation tests passed.
-- PostgreSQL connectivity and directory APIs remain pending.
+- All 22 automated backend foundation and environment tests passed.
+- Validated environment configuration implemented.
+- PostgreSQL connection pool implemented.
+- Node.js connectivity verified for both restricted database roles.
+- Demo isolation checks: 7/7 passed.
+- Public isolation checks: 9/9 passed.
+- Database-aware Express startup verified.
+- Graceful shutdown and connection cleanup verified.
+- Database health endpoint and directory APIs remain pending.
 
 ### Member 2 - Frontend Development
 
@@ -410,13 +417,17 @@ Final design review and accessibility validation remain pending.
 
 ### Exact Next Development Task
 
-Member 1 - Step B09: PostgreSQL Connectivity.
+Member 1 - Step B10: Database Health API.
 
-Configure validated environment variables and restricted
-database connection pools. Verify public and demo reader
-roles independently. Do not use administrative credentials.
+Implement GET /api/health using the existing
+PostgreSQL connection pool.
 
-Database health API implementation will follow in Step B10.
+Verify successful database connectivity, controlled
+HTTP 503 responses during database failure, safe
+response metadata and automated endpoint tests.
+
+Continue with directory APIs after health
+endpoint verification.
 
 ### Safety Requirements
 

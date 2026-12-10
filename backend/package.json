@@ -7,7 +7,10 @@
     "test": "vitest run",
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "db:check": "node scripts/check-database.js",
+    "db:check-demo": "node scripts/check-demo-isolation.js",
+    "db:check-public": "node scripts/check-public-isolation.js"
   },
   "keywords": [],
   "author": "",

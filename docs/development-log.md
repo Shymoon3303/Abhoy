@@ -452,3 +452,68 @@ Step B09 - PostgreSQL Connectivity.
 Implement secure environment configuration and
 restricted database access. Keep demo and public
 data isolated.
+
+
+## December 11, 2026 - Database Connectivity Milestone
+
+### Completed Work
+
+- Verified PostgreSQL 19.0 service and port 5432.
+- Verified both restricted database reader accounts.
+- Created private local environment configuration.
+- Created a shareable .env.example template.
+- Verified Git protection for the local .env file.
+- Implemented Zod environment validation.
+- Enforced database role and data mode compatibility.
+- Restricted demo configuration to local development.
+- Implemented PostgreSQL connection pooling.
+- Configured connection, idle and query timeouts.
+- Implemented database identity verification.
+- Created reusable database connectivity scripts.
+- Verified Node.js connectivity in demo and public modes.
+- Integrated PostgreSQL with Express server startup.
+- Implemented graceful shutdown and pool cleanup.
+
+### Verification Results
+
+- Backend foundation tests: 9 passed.
+- Environment validation tests: 13 passed.
+- Total automated backend tests: 22 passed.
+- Demo isolation checks: 7/7 passed.
+- Public isolation checks: 9/9 passed.
+- Demo hospital records accessible: 20.
+- Demo ambulance records accessible: 10.
+- Published public directory records: 0.
+- Protected database access denied as tested.
+- Provider write privileges denied as tested.
+- Integrated Express startup successful.
+- SIGINT graceful shutdown successful.
+- Latest automated test duration: 1.31 seconds.
+
+### Resolved Issue
+
+The initial demo isolation script could not resolve
+a protected table name because the demo reader lacks
+public schema access.
+
+The permission verification query was corrected to
+use PostgreSQL object identifiers.
+
+No database permissions were expanded.
+
+### Known Limitations
+
+- Database health endpoint is not implemented.
+- Directory API endpoints are not implemented.
+- Database outage and recovery testing remain pending.
+- Production TLS and deployment hardening remain pending.
+- Frontend calling restrictions require verification.
+- API contract review by Member 2 remains pending.
+- Real emergency provider information remains unverified.
+
+### Next Development Task
+
+Step B10 - Database Health API.
+
+Implement and test GET /api/health using the
+existing restricted PostgreSQL connection pool.
