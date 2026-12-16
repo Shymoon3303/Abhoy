@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { summarizeDemoResponse, loadAdminPreview } from '../src/utils/adminPreview.mjs';
+const row = {id:'a',name_en:'Demo',area:'Mirpur',is_demo:true,calling_enabled:false,public_phone:null,verification_status:'PENDING_VERIFICATION'};
+const response = (rows=[row],total=rows.length) => ({success:true,data:rows,meta:{data_mode:'demo',pagination:{total}}});
+test('provider count uses directory pagination and omits phone fields',()=>{const result=summarizeDemoResponse(response([row],8),'hospitals');assert.equal(result.total,8);assert.equal(result.rows.length,1);assert.equal('public_phone' in result.rows[0],false);});
+test('empty demo hotline is a real zero',()=>assert.equal(summarizeDemoResponse(response([]),'hotlines').total,0));
+test('non-demo envelope rejected',()=>assert.throws(()=>summarizeDemoResponse({...response(),meta:{data_mode:'public'}},'hospitals')));
+test('non-demo and callable rows rejected',()=>{for(const r of [{...row,is_demo:false},{...row,calling_enabled:true}]) assert.throws(()=>summarizeDemoResponse(response([r]),'hospitals'));});
+test('invalid provider total rejected',()=>assert.throws(()=>summarizeDemoResponse(response([row],0),'hospitals')));
+test('failed or missing service not shown as zero; others still resolve',async()=>{const r=await loadAdminPreview({getHospitals:async()=>response([row],8),getAmbulances:async()=>{throw Error('offline')}});assert.equal(r.hospitals.total,8);assert.equal(r.ambulances.total,null);assert.equal(r.hotlines.status,'error');});
+test('provider limit and sort passed, hotline has no query parameters',async()=>{const r=await loadAdminPreview({getHospitals:async p=>{assert.deepEqual(p,{page:1,limit:5,sort:'name_asc'});return response();},getAmbulances:async()=>response(),getHotlines:async(...a)=>{assert.equal(a.length,0);return response([]);}});assert.equal(r.hospitals.status,'ready');assert.equal(r.hotlines.total,0);});

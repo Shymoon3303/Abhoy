@@ -7,6 +7,7 @@ import {
 } from "react-router-dom";
 
 import PublicLayout from "./layouts/PublicLayout";
+import AdminWorkspace from "./layouts/AdminWorkspace.jsx";
 import HomePage from "./pages/public/HomePage";
 import HospitalPage from "./pages/public/HospitalPage";
 import HospitalDetailsPage from "./pages/public/HospitalDetailsPage";
@@ -65,6 +66,8 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {/* ABHOY_ADMIN_PREVIEW */}
+        {import.meta.env.DEV && <Route path="/admin/*" element={<AdminWorkspace language={language} onLanguageChange={setLanguage} />} />}
 
         <Route
           element={

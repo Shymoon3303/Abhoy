@@ -1,0 +1,15 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {exampleAudit,filterAudit,auditTypes,auditOutcomes} from '../src/utils/adminAudit.mjs';
+test('synthetic audit identifiers are unique and labelled',()=>{assert.equal(new Set(exampleAudit.map(x=>x.id)).size,4);assert.ok(exampleAudit.every(x=>x.id.startsWith('AUD-EX-')));});
+test('all fixture types and outcomes recognized',()=>assert.ok(exampleAudit.every(x=>auditTypes.includes(x.type)&&auditOutcomes.includes(x.outcome))));
+test('newest first by default',()=>assert.equal(filterAudit(exampleAudit)[0].id,'AUD-EX-004'));
+test('oldest first',()=>assert.equal(filterAudit(exampleAudit,{order:'oldest'})[0].id,'AUD-EX-001'));
+test('combined type and outcome',()=>assert.equal(filterAudit(exampleAudit,{type:'access',outcome:'denied'}).length,1));
+test('case insensitive target search',()=>assert.equal(filterAudit(exampleAudit,{q:' demo hospital 01 '}).length,1));
+test('Bengali event search',()=>assert.equal(filterAudit(exampleAudit,{q:'নিষ্পত্তি'}).length,1));
+test('empty matches',()=>assert.deepEqual(filterAudit(exampleAudit,{type:'access',outcome:'success'}),[]));
+test('sorting does not mutate source',()=>{const before=JSON.stringify(exampleAudit);filterAudit(exampleAudit);assert.equal(JSON.stringify(exampleAudit),before);});
+test('access preview has disabled credential inputs and no form or credential transport',()=>{const source=readFileSync(new URL('../src/pages/admin/AdminAccess.jsx',import.meta.url),'utf8');assert.equal((source.match(/<input[^>]+disabled\s*\/>/g)||[]).length,2);assert.match(source,/<fieldset disabled/);assert.doesNotMatch(source,/<form\b|onSubmit\s*=|onChange\s*=|fetch\s*\(|localStorage\.|sessionStorage\./);});
+test('workspace routes retain prior sections and connect new preview pages',()=>{const source=readFileSync(new URL('../src/layouts/AdminWorkspace.jsx',import.meta.url),'utf8');for(const name of ['AdminDashboard','AdminDirectory','AdminVerification','AdminReports','AdminAudit','AdminAccess'])assert.match(source,new RegExp('<'+name+'\\b'));assert.match(source,/item\.path==='activity'\?<AdminAudit/);assert.match(source,/item\.path==='login'\?<AdminAccess/);});

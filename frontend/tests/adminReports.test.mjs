@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {exampleReports,summarizeReports,filterReports,reportCategories,reportStatuses} from '../src/utils/adminReports.mjs';
+test('example identifiers unique and explicitly synthetic',()=>{assert.equal(new Set(exampleReports.map(r=>r.id)).size,4);assert.ok(exampleReports.every(r=>r.id.startsWith('EX-')));});
+test('example counts',()=>assert.deepEqual(summarizeReports(exampleReports),{open:2,in_review:1,resolved:1}));
+test('empty counts',()=>assert.deepEqual(summarizeReports([]),{open:0,in_review:0,resolved:0}));
+test('unknown status not counted',()=>assert.deepEqual(summarizeReports([{status:'unexpected'}]),{open:0,in_review:0,resolved:0}));
+test('case insensitive ID search',()=>assert.equal(filterReports(exampleReports,{q:' ex-001 '}).length,1));
+test('Bengali description search',()=>assert.equal(filterReports(exampleReports,{q:'অসম্পূর্ণ'}).length,1));
+test('combined filters',()=>assert.deepEqual(filterReports(exampleReports,{kind:'hospitals',status:'open',category:'address'}).map(r=>r.id),['EX-003']));
+test('no matching hotline examples',()=>assert.deepEqual(filterReports(exampleReports,{kind:'hotlines'}),[]));
+test('filter does not mutate fixtures',()=>{const before=JSON.stringify(exampleReports);filterReports(exampleReports,{status:'resolved'});assert.equal(JSON.stringify(exampleReports),before);});
+test('all example statuses and categories recognized',()=>assert.ok(exampleReports.every(r=>reportStatuses.includes(r.status)&&reportCategories.includes(r.category))));
