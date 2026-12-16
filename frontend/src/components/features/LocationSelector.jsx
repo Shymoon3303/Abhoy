@@ -8,11 +8,13 @@ import {
   LoaderCircle,
 } from "lucide-react";
 
-import Button from "../ui/button";
+import Button from "../ui/Button";
+import useDirectoryArea from "../../hooks/useDirectoryArea.js";
+import { confirmDirectoryArea } from "../../utils/directoryLocation.js";
 import "./LocationSelector.css";
 
 // Development dataset; verify coverage and IDs before production.
-const dhakaAreas = [
+export const dhakaAreas = [
 
   // Mirpur Zone
   { en: "Mirpur", bn: "মিরপুর" },
@@ -77,6 +79,7 @@ const dhakaAreas = [
 
   // Badda and Bashundhara Zone
   { en: "Badda", bn: "বাড্ডা" },
+  { en: "Shahjadpur", bn: "শাহজাদপুর" },
   { en: "North Badda", bn: "উত্তর বাড্ডা" },
   { en: "Middle Badda", bn: "মধ্য বাড্ডা" },
   { en: "South Badda", bn: "দক্ষিণ বাড্ডা" },
@@ -209,21 +212,29 @@ function normalizeSearch(value) {
 
 export default function LocationSelector({
   language = "en",
+  location = null,
   onLocationChange,
+  mapActive = false,
+  loading = false,
+  setLoading,
 }) {
   const isBangla = language === "bn";
+  const { locations, locationsReady, locationError, match } = useDirectoryArea(location);
 
   const [manualOpen, setManualOpen] = useState(false);
   const [selectedArea, setSelectedArea] = useState("");
   const [areaSearch, setAreaSearch] = useState("");
-  const [location, setLocation] = useState(null);
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
   const requestId = useRef(0);
   const lookupController = useRef(null);
 
   useEffect(() => {
+    // Remove keys introduced by the incompatible replacement; do not restore GPS from storage.
+    try {
+      localStorage.removeItem("abhoy:selected-location");
+      localStorage.removeItem("abhoy:selected-area");
+    } catch { /* Storage may be blocked; location remains in memory. */ }
     return () => {
       requestId.current++;
       lookupController.current?.abort();
@@ -252,9 +263,11 @@ export default function LocationSelector({
     }
 
     // Browser permission alone does not explain third-party sharing.
-    const consent = window.confirm(isBangla
+    const consent = window.confirm((isBangla
       ? "এলাকার নাম জানতে আপনার বর্তমান লোকেশনের কোঅর্ডিনেট ও আইপি ঠিকানা BigDataCloud-এর কাছে পাঠানো হবে। তারা এই তথ্য তাদের লোকেশন সেবা উন্নত করতে ব্যবহার করতে পারে। সম্মতি দিচ্ছেন? না দিলে ম্যানুয়ালি এলাকা নির্বাচন করুন।"
-      : "To find your area name, your current location coordinates and IP address will be shared with BigDataCloud, which may use them to improve its location services. Do you agree? You can select your area manually instead.");
+      : "To find your area name, your current location coordinates and IP address will be shared with BigDataCloud, which may use them to improve its location services. Do you agree? You can select your area manually instead.") + (mapActive
+      ? (isBangla ? " ম্যাপে জিপিএস অবস্থান দেখালে OpenStreetMap আপনার আইপি ও অবস্থানের কাছাকাছি দেখা অঞ্চল পাবে।" : " Centering the map on GPS also shares your IP and viewed map regions with OpenStreetMap.")
+      : ""));
 
     if (!consent) {
       setManualOpen(true);
@@ -267,7 +280,6 @@ export default function LocationSelector({
     setError("");
     setManualOpen(false);
     setLoading(true);
-    setLocation(null);
     onLocationChange?.(null);
 
     navigator.geolocation.getCurrentPosition(
@@ -283,7 +295,8 @@ export default function LocationSelector({
           const params = new URLSearchParams({
             latitude: String(latitude),
             longitude: String(longitude),
-            localityLanguage: language === "bn" ? "bn" : "en",
+            // Directory area identifiers use English names in v0.1.
+            localityLanguage: "en",
           });
           const response = await fetch(
             `https://api.bigdatacloud.net/data/reverse-geocode-client?${params}`,
@@ -310,10 +323,13 @@ export default function LocationSelector({
             countryCode: data.countryCode || "",
             label,
           };
-          setLocation(newLocation);
           onLocationChange?.(newLocation);
         } catch {
           if (currentRequest !== requestId.current) return;
+          // Retain the detected point in memory even when address lookup fails.
+          // With no returned locality, directory matching cannot authorize a filter.
+          onLocationChange?.({ type: "gps", latitude, longitude, accuracy,
+            locality: "", city: "", countryCode: "", label: "" });
           setError("addressLookup");
           setManualOpen(true);
         } finally {
@@ -342,22 +358,26 @@ export default function LocationSelector({
     cancelLocationRequest();
     setLoading(false);
     setError("");
+    setSelectedArea("");
+    setAreaSearch("");
     setManualOpen((previous) => !previous);
   }
 
-  function handleManualLocation() {
-    if (!selectedArea) {
+  function handleManualLocation(area = selectedArea) {
+    if (!area) {
       setError("selectArea");
       return;
     }
 
+    cancelLocationRequest();
+    setLoading(false);
     const newLocation = {
       type: "manual",
       city: "Dhaka",
-      area: selectedArea,
+      district: "Dhaka",
+      area,
     };
 
-    setLocation(newLocation);
     setManualOpen(false);
     setError("");
 
@@ -368,7 +388,6 @@ export default function LocationSelector({
 
   function clearLocation() {
     cancelLocationRequest();
-    setLocation(null);
     setSelectedArea("");
     setAreaSearch("");
     setManualOpen(false);
@@ -409,6 +428,14 @@ export default function LocationSelector({
   const areaName = dhakaAreas.find(
     (area) => area.en === location?.area
   );
+
+  const gpsAreaName = dhakaAreas.find(
+    (area) => area.en.toLowerCase() === location?.locality?.toLowerCase()
+  );
+  const gpsLabel = location?.type === "gps" && isBangla &&
+    location.countryCode?.toUpperCase() === "BD" && location.city?.toLowerCase() === "dhaka" && gpsAreaName
+    ? `${gpsAreaName.bn}, ঢাকা, বাংলাদেশ`
+    : location?.label || (isBangla ? "বর্তমান অবস্থান — এলাকা অজানা" : "Current position — area unknown");
 
   return (
     <section
@@ -506,8 +533,10 @@ export default function LocationSelector({
             value={selectedArea}
             disabled={filteredAreas.length === 0}
             onChange={(event) => {
-              setSelectedArea(event.target.value);
+              const nextArea = event.target.value;
+              setSelectedArea(nextArea);
               setError("");
+              if (nextArea) handleManualLocation(nextArea);
             }}
           >
             <option value="">
@@ -524,17 +553,6 @@ export default function LocationSelector({
           </select>
         </div>
 
-        <Button
-          variant="primary"
-          fullWidth
-          icon={CheckCircle}
-          disabled={!selectedArea}
-          onClick={handleManualLocation}
-        >
-          {isBangla
-            ? "লোকেশন নিশ্চিত করুন"
-            : "Confirm Location"}
-        </Button>
       </div>
 
       {/* Error Message */}
@@ -561,11 +579,19 @@ export default function LocationSelector({
 
             <span style={{ overflowWrap: "anywhere" }}>
               {location.type === "gps"
-                ? location.label
+                ? gpsLabel
+                : location.type === "map"
+                  ? (isBangla ? "নির্বাচিত ম্যাপ পিন" : "Selected map pin")
                 : isBangla
-                  ? `${areaName?.bn}, ঢাকা`
+                  ? `${areaName?.bn || location.area}, ঢাকা`
                   : `${location.area}, Dhaka`}
             </span>
+
+            {location.type === "map" && (
+              <span style={{ fontSize: "var(--text-xs)" }}>
+                {isBangla ? "ম্যাপ পিন নির্বাচিত। এলাকার নাম পাওয়া যায়নি।" : "Map pin selected. Area name unavailable."}
+              </span>
+            )}
 
             {location.type === "gps" && (
               <span style={{ fontSize: "var(--text-xs)" }}>
@@ -584,6 +610,41 @@ export default function LocationSelector({
             {isBangla ? "সরান" : "Clear"}
           </button>
         </div>
+      )}
+
+      {/* Confirm the exact supported area for directory filtering. */}
+      {location?.type === "gps" && locationsReady && !locationError && (
+        <div style={{ marginTop: 10 }}>
+          {match.status === "gps_candidate" ? (
+            <Button
+              variant="primary"
+              fullWidth
+              icon={CheckCircle}
+              onClick={() => onLocationChange?.(confirmDirectoryArea(location, locations))}
+            >
+              {isBangla
+                ? `এলাকা নিশ্চিত করুন: ${gpsAreaName?.bn || match.candidateArea}`
+                : `Confirm area: ${match.candidateArea}`}
+            </Button>
+          ) : match.status === "matched" ? (
+            <p className="location-privacy" role="status">
+              {isBangla
+                ? "এলাকা নিশ্চিত হয়েছে। ফলাফল এলাকাভিত্তিক, দূরত্বভিত্তিক নয়।"
+                : "Area confirmed. Directory results are area-based, not distance-based."}
+            </p>
+          ) : (
+            <p className="location-privacy" role="status">
+              {isBangla
+                ? "এই এলাকার সঠিক মিল নেই। তালিকা থেকে এলাকা বেছে নিন।"
+                : "No exact supported area match. Select an area manually."}
+            </p>
+          )}
+        </div>
+      )}
+      {location?.type === "gps" && locationError && (
+        <p className="location-privacy" role="status">
+          {isBangla ? "এলাকার তালিকা পাওয়া যায়নি।" : "Supported area list is unavailable."}
+        </p>
       )}
 
       {/* Privacy Information */}

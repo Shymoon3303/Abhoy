@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link, useOutletContext } from "react-router-dom";
 
 import {
@@ -15,9 +16,11 @@ import {
 
 import EmergencyBanner from "../../components/common/EmergencyBanner";
 import HeroIllustration from "../../components/features/HeroIllustration";
-import LocationSelector from "../../components/features/LocationSelector";
+import LocationSelector, { dhakaAreas } from "../../components/features/LocationSelector";
+import MapLocationPicker from "../../components/features/MapLocationPicker.jsx";
 
 import "./HomePage.css";
+import "./HomeLocationMap.css";
 
 
 /* Service Information */
@@ -141,7 +144,8 @@ const safetyFeatures = [
 /* Homepage Component */
 
 export default function HomePage() {
-  const { language } = useOutletContext();
+  const { language, selectedLocation, setSelectedLocation, mapConsent, setMapConsent } = useOutletContext();
+  const [gpsBusy, setGpsBusy] = useState(false);
 
   const isBangla = language === "bn";
   const lang = isBangla ? "bn" : "en";
@@ -206,18 +210,37 @@ export default function HomePage() {
             </span>
           </div>
 
-          <LocationSelector language={language} />
+          <LocationSelector
+            language={language}
+            location={selectedLocation}
+            onLocationChange={setSelectedLocation}
+            mapActive={import.meta.env.DEV && mapConsent === true}
+            loading={gpsBusy}
+            setLoading={setGpsBusy}
+          />
 
           <p className="hero-demo-note">
             {isBangla
-              ? "বর্তমানে লোকেশন নির্বাচন পরীক্ষামূলক। লোকেশনভিত্তিক সেবা অনুসন্ধান এখনো চালু হয়নি।"
-              : "Location selection is available for testing. Location-based service discovery is not yet connected."}
+              ? "নিশ্চিত করা সমর্থিত এলাকা দিয়ে পরীক্ষামূলক তালিকা ফিল্টার করা হয়। দূরত্বভিত্তিক অনুসন্ধান এখনো চালু হয়নি।"
+              : "Confirmed supported areas filter the demo directories. Distance-based discovery is not connected."}
           </p>
 
         </div>
 
         <div className="home-hero__visual">
-          <HeroIllustration />
+          {import.meta.env.DEV ? (
+            <MapLocationPicker
+              language={language}
+              areas={dhakaAreas}
+              location={selectedLocation}
+              consent={mapConsent === true}
+              onConsentChange={setMapConsent}
+              busy={gpsBusy}
+              onConfirm={setSelectedLocation}
+            >
+              <HeroIllustration />
+            </MapLocationPicker>
+          ) : <HeroIllustration />}
         </div>
 
       </section>

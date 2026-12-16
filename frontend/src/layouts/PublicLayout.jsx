@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Outlet } from "react-router-dom";
 
 import Header from "../components/layout/Header";
@@ -11,6 +12,12 @@ export default function PublicLayout({
   onLanguageChange,
 }) {
   const isBangla = language === "bn";
+
+  // Session-only location: never persist or log precise coordinates.
+  const [selectedLocation, setSelectedLocation] = useState(null);
+  // Development map opens by default with a visible privacy notice.
+  // User can pause the map; never persist this preference or GPS.
+  const [mapConsent, setMapConsent] = useState(true);
 
   return (
     <div className="public-layout">
@@ -34,7 +41,7 @@ export default function PublicLayout({
         className="public-main"
         tabIndex={-1}
       >
-        <Outlet context={{ language }} />
+        <Outlet context={{ language, selectedLocation, setSelectedLocation, mapConsent, setMapConsent }} />
       </main>
 
       <Footer language={language} />

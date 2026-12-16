@@ -8,8 +8,11 @@ import {
 
 import PublicLayout from "./layouts/PublicLayout";
 import HomePage from "./pages/public/HomePage";
-
-
+import HospitalPage from "./pages/public/HospitalPage";
+import HospitalDetailsPage from "./pages/public/HospitalDetailsPage";
+import AmbulancePage from "./pages/public/AmbulancePage";
+import AmbulanceDetailsPage from "./pages/public/AmbulanceDetailsPage";
+import HotlinePage from "./pages/public/HotlinePage";
 /* Temporary Page Component */
 
 function ComingSoon({ en, bn }) {
@@ -77,35 +80,11 @@ export default function App() {
             element={<HomePage />}
           />
 
-          <Route
-            path="hospitals"
-            element={
-              <ComingSoon
-                en="Hospitals"
-                bn="হাসপাতাল"
-              />
-            }
-          />
-
-          <Route
-            path="ambulances"
-            element={
-              <ComingSoon
-                en="Ambulances"
-                bn="অ্যাম্বুলেন্স"
-              />
-            }
-          />
-
-          <Route
-            path="hotlines"
-            element={
-              <ComingSoon
-                en="Emergency Hotlines"
-                bn="জরুরি হটলাইন"
-              />
-            }
-          />
+          <Route path="hospitals" element={<HospitalPage />} />
+          <Route path="hospitals/:id" element={<HospitalDetailsPage />} />
+          <Route path="ambulances" element={<AmbulancePage />} />
+          <Route path="ambulances/:id" element={<AmbulanceDetailsPage />} />
+          <Route path="hotlines" element={<HotlinePage />} />
 
           <Route
             path="*"
