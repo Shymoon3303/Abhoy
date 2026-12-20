@@ -10,7 +10,7 @@ import {
 
 import Button from "../ui/Button";
 import useDirectoryArea from "../../hooks/useDirectoryArea.js";
-import { confirmDirectoryArea } from "../../utils/directoryLocation.js";
+import { confirmDirectoryArea, dismissGpsArea } from "../../utils/directoryLocation.js";
 import "./LocationSelector.css";
 
 // Development dataset; verify coverage and IDs before production.
@@ -548,6 +548,12 @@ export default function LocationSelector({
             {filteredAreas.map((area) => (
               <option key={area.en} value={area.en}>
                 {isBangla ? area.bn : area.en}
+                {locationsReady && !locationError &&
+                  !locations.some(
+                    item => item.district.toLowerCase() === "dhaka" &&
+                      item.area.toLowerCase() === area.en.toLowerCase()
+                  ) &&
+                  (isBangla ? " (ডেমো তালিকার বাইরে)" : " (Outside demo directory)")}
               </option>
             ))}
           </select>
@@ -635,8 +641,8 @@ export default function LocationSelector({
           ) : (
             <p className="location-privacy" role="status">
               {isBangla
-                ? "এই এলাকার সঠিক মিল নেই। তালিকা থেকে এলাকা বেছে নিন।"
-                : "No exact supported area match. Select an area manually."}
+                ? "GPS অবস্থান সংরক্ষিত আছে। সব এলাকা দেখুন অথবা ম্যানুয়ালি এলাকা বেছে নিন।"
+                : "GPS position retained. Browse all areas or select an area manually."}
             </p>
           )}
         </div>
@@ -645,6 +651,21 @@ export default function LocationSelector({
         <p className="location-privacy" role="status">
           {isBangla ? "এলাকার তালিকা পাওয়া যায়নি।" : "Supported area list is unavailable."}
         </p>
+      )}
+
+      {location?.type === "gps" && location.label && (
+        <div style={{ marginTop: 10 }}>
+          <Button
+            variant="outline"
+            fullWidth
+            icon={LocateFixed}
+            onClick={() => onLocationChange?.(dismissGpsArea(location))}
+          >
+            {isBangla
+              ? "এলাকা ভুল - শুধু GPS রাখুন"
+              : "Incorrect area - keep GPS only"}
+          </Button>
+        </div>
       )}
 
       {/* Privacy Information */}

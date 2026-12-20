@@ -41,3 +41,15 @@ export function confirmDirectoryArea(location, supportedLocations) {
   if (match.status !== "gps_candidate") return location;
   return { ...location, confirmedDirectoryArea: match.candidateArea };
 }
+
+// Reject an inaccurate locality without discarding GPS coordinates.
+export function dismissGpsArea(location) {
+  if (location?.type !== "gps") return location;
+
+  return {
+    ...location,
+    locality: "",
+    label: "",
+    confirmedDirectoryArea: null,
+  };
+}

@@ -1,7 +1,7 @@
 # ABHOY — PWA recovery and responsive map (P2)
 
-**Date:** 2026-12-20  
-**Owner:** Member 2 — Frontend Development  
+**Date:** 2026-12-20
+**Owner:** Member 2 — Frontend Development
 **Status:** Source update and isolated tests prepared; local project build and browser acceptance tests pending.
 
 ## Implemented

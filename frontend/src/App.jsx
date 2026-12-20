@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy } from "react";
 import {
   BrowserRouter,
   Routes,
@@ -8,12 +8,12 @@ import {
 
 import PublicLayout from "./layouts/PublicLayout";
 import AdminWorkspace from "./layouts/AdminWorkspace.jsx";
-import HomePage from "./pages/public/HomePage";
-import HospitalPage from "./pages/public/HospitalPage";
-import HospitalDetailsPage from "./pages/public/HospitalDetailsPage";
-import AmbulancePage from "./pages/public/AmbulancePage";
-import AmbulanceDetailsPage from "./pages/public/AmbulanceDetailsPage";
-import HotlinePage from "./pages/public/HotlinePage";
+const HomePage = lazy(() => import("./pages/public/HomePage.jsx"));
+const HospitalPage = lazy(() => import("./pages/public/HospitalPage.jsx"));
+const HospitalDetailsPage = lazy(() => import("./pages/public/HospitalDetailsPage.jsx"));
+const AmbulancePage = lazy(() => import("./pages/public/AmbulancePage.jsx"));
+const AmbulanceDetailsPage = lazy(() => import("./pages/public/AmbulanceDetailsPage.jsx"));
+const HotlinePage = lazy(() => import("./pages/public/HotlinePage.jsx"));
 /* Temporary Page Component */
 
 function ComingSoon({ en, bn }) {

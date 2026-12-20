@@ -16,11 +16,12 @@ import {
   getHospitalById,
 } from "../../services/directoryService.js";
 
+import RouteEstimate from "../../components/features/RouteEstimate.jsx";
 import "./HospitalPage.css";
 
 export default function HospitalDetailsPage() {
   const { id } = useParams();
-  const { language } = useOutletContext();
+  const { language, selectedLocation } = useOutletContext();
 
   const isBangla = language === "bn";
 
@@ -252,6 +253,13 @@ export default function HospitalDetailsPage() {
   </Link>
 </div>
           </article>
+
+          <RouteEstimate
+            location={selectedLocation}
+            providerType="hospital"
+            providerId={hospital.id}
+            language={language}
+          />
         </>
       )}
     </section>

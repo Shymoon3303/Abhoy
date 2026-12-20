@@ -1,5 +1,5 @@
 import { Phone, ShieldAlert } from "lucide-react";
-import Button from "../ui/button";
+import Button from "../ui/Button";
 import "./EmergencyBanner.css";
 
 export default function EmergencyBanner({

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import { Outlet } from "react-router-dom";
 
 import Header from "../components/layout/Header";
@@ -41,7 +41,13 @@ export default function PublicLayout({
         className="public-main"
         tabIndex={-1}
       >
-        <Outlet context={{ language, selectedLocation, setSelectedLocation, mapConsent, setMapConsent }} />
+        <Suspense fallback={
+          <div className="container" role="status" style={{ padding: "48px 24px" }}>
+            {isBangla ? "পেজ লোড হচ্ছে..." : "Loading page..."}
+          </div>
+        }>
+          <Outlet context={{ language, selectedLocation, setSelectedLocation, mapConsent, setMapConsent }} />
+        </Suspense>
       </main>
 
       <Footer language={language} />

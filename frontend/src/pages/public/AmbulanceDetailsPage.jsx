@@ -17,11 +17,12 @@ import {
   getAmbulanceById,
 } from "../../services/directoryService.js";
 
+import RouteEstimate from "../../components/features/RouteEstimate.jsx";
 import "./HospitalPage.css";
 
 export default function AmbulanceDetailsPage() {
   const { id } = useParams();
-  const { language } = useOutletContext();
+  const { language, selectedLocation } = useOutletContext();
 
   const isBangla = language === "bn";
   const t = (en, bn) => (isBangla ? bn : en);
@@ -301,6 +302,13 @@ export default function AmbulanceDetailsPage() {
             </button>
 
           </article>
+
+          <RouteEstimate
+            location={selectedLocation}
+            providerType="ambulance"
+            providerId={ambulance.id}
+            language={language}
+          />
         </>
       )}
     </section>
