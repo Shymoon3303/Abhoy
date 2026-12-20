@@ -1,6 +1,6 @@
 # ABHOY (অভয়) — Master Project Context
 
-**Living team handover document | Revision 2.0 | 2026-12-20**
+**Living team handover document | Revision 2.1 | 2026-12-20**
 
 ## 1. How to use this document
 
@@ -119,7 +119,7 @@ Live traffic ETA, facility availability, partnerships, analytics and nationwide 
 | Location | Browser Geolocation API |
 | Sharing | Web Share API with fallback to be designed |
 | PWA | vite-plugin-pwa, Web App Manifest, Service Worker, Cache Storage |
-| Testing | Vitest and Supertest implemented; 55 backend tests and 58 historical SQL tests passed |
+| Testing | Vitest and Supertest implemented; 69 backend tests and 58 historical SQL tests passed |
 | Diagrams | PlantUML editable `.puml` sources plus rendered images |
 | Version control | Git, GitHub, Conventional Commits |
 
@@ -379,14 +379,23 @@ Status updated: December 20, 2026.
 - Shared directory validation implemented with Zod.
 - Hospital repository, service, controller and routes implemented.
 - Hospital list and detail endpoints tested.
-- Total automated backend tests: 55 passed, 0 failed.
+- B11 automated backend checkpoint: 55 passed, 0 failed.
 - Hospital repository live verification: 8/8 passed.
 - Hospital public-mode integration: 6/6 passed.
 - Live hospital database outage returned controlled HTTP 503.
 - Both hospital endpoints recovered to HTTP 200.
 - All 20 synthetic hospitals remain isolated from public access.
 - Public directory remains empty.
-- Ambulance, hotline and location APIs remain pending.
+- B12 ambulance directory API implemented and verified.
+- Shared directory validator reused.
+- Ambulance list and details endpoints implemented.
+- All 10 synthetic ambulance providers accessible in demo mode.
+- Total automated backend tests: 69 passed, 0 failed.
+- Public ambulance integration: 5/5 passed.
+- Real database outage returned HTTP 503.
+- Both ambulance endpoints recovered to HTTP 200.
+- Demo calling remains disabled.
+- Hotline and supported location APIs remain pending.
 
 ### Member 2 - Frontend Development
 
@@ -425,7 +434,7 @@ Final design review and accessibility validation remain pending.
 
 - Development database: implemented and validated.
 - Frontend: homepage and location selection commit observed; functional verification pending.
-- Backend foundation, PostgreSQL connectivity, health API and hospital directory API implemented and tested; remaining directory APIs pending.
+- Backend foundation, PostgreSQL connectivity, health API, hospital API and ambulance API implemented and tested; hotline and location APIs pending.
 - Authentication and authorization: pending.
 - Location and routing integration: pending.
 - Administrative workflows: pending.
@@ -441,25 +450,22 @@ Final design review and accessibility validation remain pending.
 - All 33 relative README links verified.
 - Incorrect use case diagram link corrected.
 - GitHub Markdown rendering verification remains pending.
-- Previous verified backend checkpoint: 94fed29 (B10).
+- Previous verified backend checkpoint: 1494bf0 (B11).
 - Day 02 Git bundle created and verified.
 - Day 02 final Git bundle was verified on December 11, 2026. A new bundle is required after the current development session.
 - Independent bundle restoration and off-device backup remain pending.
 
 ### Exact Next Development Task
 
-Member 1 - Step B12: Ambulance Directory API.
+Member 1 - Steps B13 and B14: Hotline and Supported Locations APIs.
 
-Review the restricted ambulance directory views.
-Reuse the shared Zod directory validation.
-Implement ambulance repository, service, controller,
-list and detail routes.
-
-Verify parameterized SQL, response mapping,
-pagination, filtering, demo/public isolation,
-controlled errors and disabled demo calling.
-
-Continue with hotline and supported location APIs.
+Review the public hotline directory view.
+Return no synthetic hotline numbers in demo mode.
+Expose only directory-supported locations through
+the restricted hospital and ambulance views.
+Verify mode isolation and controlled error responses.
+Proceed to frontend integration after all seven
+initial REST endpoints are verified.
 
 ### Safety Requirements
 

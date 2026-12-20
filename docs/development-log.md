@@ -649,3 +649,40 @@ pagination and consistent response mapping.
 ### Next Development Task
 
 B12 - Ambulance Directory API.
+
+
+## December 20, 2026 - Ambulance Directory API Milestone
+
+### Completed Work
+
+- Reviewed restricted demo and public ambulance views.
+- Reused the shared directory validator.
+- Implemented ambulance repository, service and controller.
+- Implemented ambulance list and details routes.
+- Preserved search, filtering, sorting and pagination.
+- Added 14 automated ambulance API tests.
+- Preserved nullable fields and disabled demo calling.
+
+### Verification Results
+
+- Automated backend tests: 69 passed, 0 failed.
+- Automated test suites: 7 passed.
+- Latest automated test duration: 1.63 seconds.
+- Synthetic ambulance providers retrieved: 10.
+- Public ambulance integration: 5/5 passed.
+- Public directory records: 0.
+- Database outage: HTTP 503 for both ambulance endpoints.
+- Database recovery: HTTP 200 for both ambulance endpoints.
+- PostgreSQL service restored successfully.
+
+### Known Limitations
+
+- Non-empty public responses tested using synthetic fixtures.
+- Live outage testing conducted in demo mode.
+- Hospital and ambulance modules retain some duplicated logic.
+- Live availability, dispatch and booking are not implemented.
+- Frontend integration and production review remain pending.
+
+### Next Development Task
+
+B13 and B14 - Hotline and Supported Locations APIs.
