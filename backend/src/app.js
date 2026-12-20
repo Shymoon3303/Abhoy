@@ -2,6 +2,7 @@ import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
 import { rateLimit } from 'express-rate-limit';
+import { getDatabaseHealth } from './controllers/health.controller.js';
 
 const app = express();
 
@@ -37,6 +38,8 @@ app.use(
         }
     })
 );
+
+app.get('/api/health', getDatabaseHealth);
 
 app.get('/', (req, res) => {
     res.status(200).json({

@@ -1,6 +1,6 @@
 # ABHOY (অভয়) — Master Project Context
 
-**Living team handover document | Revision 1.8 | 2026-12-11**
+**Living team handover document | Revision 1.9 | 2026-12-20**
 
 ## 1. How to use this document
 
@@ -119,7 +119,7 @@ Live traffic ETA, facility availability, partnerships, analytics and nationwide 
 | Location | Browser Geolocation API |
 | Sharing | Web Share API with fallback to be designed |
 | PWA | vite-plugin-pwa, Web App Manifest, Service Worker, Cache Storage |
-| Testing | Vitest and Supertest implemented; 22 backend tests and 58 historical SQL tests passed |
+| Testing | Vitest and Supertest implemented; 29 backend tests and 58 historical SQL tests passed |
 | Diagrams | PlantUML editable `.puml` sources plus rendered images |
 | Version control | Git, GitHub, Conventional Commits |
 
@@ -342,7 +342,7 @@ Use `git status`, review `git diff --cached`, commit and push at meaningful mile
 
 ## 14. Current status and exact next action
 
-Status updated: December 11, 2026.
+Status updated: December 20, 2026.
 
 ### Member 1 - Backend Development
 
@@ -369,7 +369,13 @@ Status updated: December 11, 2026.
 - Public isolation checks: 9/9 passed.
 - Database-aware Express startup verified.
 - Graceful shutdown and connection cleanup verified.
-- Database health endpoint and directory APIs remain pending.
+- B10 database health endpoint implemented and tested.
+- Seven new health API tests passed.
+- Total automated backend tests: 29 passed, 0 failed.
+- Live database outage returned controlled HTTP 503.
+- Database service recovery returned HTTP 200.
+- Live outage and recovery verified in demo mode.
+- Hospital, ambulance, hotline and location APIs remain pending.
 
 ### Member 2 - Frontend Development
 
@@ -408,7 +414,7 @@ Final design review and accessibility validation remain pending.
 
 - Development database: implemented and validated.
 - Frontend: homepage and location selection commit observed; functional verification pending.
-- Backend foundation and PostgreSQL connectivity implemented; health and directory APIs pending.
+- Backend foundation, PostgreSQL connectivity and health API implemented and tested; directory APIs pending.
 - Authentication and authorization: pending.
 - Location and routing integration: pending.
 - Administrative workflows: pending.
@@ -424,24 +430,26 @@ Final design review and accessibility validation remain pending.
 - All 33 relative README links verified.
 - Incorrect use case diagram link corrected.
 - GitHub Markdown rendering verification remains pending.
-- Previous backend checkpoint: 44fd897.
+- Previous verified backend checkpoint: 912ec64.
 - Day 02 Git bundle created and verified.
-- Final bundle refresh required after documentation commit.
+- Day 02 final Git bundle was verified on December 11, 2026. A new bundle is required after the B10 checkpoint.
 - Independent bundle restoration and off-device backup remain pending.
 
 ### Exact Next Development Task
 
-Member 1 - Step B10: Database Health API.
+Member 1 - Step B11: Hospital Directory API.
 
-Implement GET /api/health using the existing
-PostgreSQL connection pool.
+Implement hospital list and detail endpoints using
+the existing restricted PostgreSQL directory views.
 
-Verify successful database connectivity, controlled
-HTTP 503 responses during database failure, safe
-response metadata and automated endpoint tests.
+Validate search, filters, sorting, pagination and UUIDs.
+Use parameterized SQL and preserve demo/public isolation.
 
-Continue with directory APIs after health
-endpoint verification.
+Verify response mapping, empty results, invalid requests,
+database failures and disabled demo calling.
+
+Continue with B12 - Ambulance Directory API after
+hospital endpoint verification.
 
 ### Safety Requirements
 

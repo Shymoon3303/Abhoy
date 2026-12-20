@@ -94,7 +94,7 @@ Additional controller, route, service, repository, middleware, validator and uti
 | Endpoint | Status |
 |---|---|
 | GET / | Implemented and tested |
-| GET /api/health | Next task (B10) |
+| GET /api/health | Implemented and tested (B10) |
 | GET /api/hospitals | Proposed |
 | GET /api/hospitals/:id | Proposed |
 | GET /api/ambulances | Proposed |
@@ -108,10 +108,10 @@ See the [REST API contract v0.1](../docs/api/01-api-contract.md), pending fronte
 
 The development server uses Helmet, explicit localhost frontend CORS origins, a 16 KB JSON body limit, controlled JSON errors and an in-memory rate limiter of 120 requests per IP per minute. CORS is not authentication. PostgreSQL connections use restricted reader roles, validated environment settings, connection and query timeouts, and identity verification.
 
-Latest verified results: 22 automated backend tests passed (9 foundation and 13 environment tests); 7 demo and 9 public isolation checks passed separately. npm audit reported zero vulnerabilities at installation, not a permanent security guarantee.
+Latest verified results: 29 automated backend tests passed (9 foundation, 13 environment and 7 health API tests); 7 demo and 9 public isolation checks passed separately. npm audit reported zero vulnerabilities at installation, not a permanent security guarantee.
 
-Production TLS, outage/recovery testing, distributed rate limiting as needed, authenticated administrative writes, concurrency hardening and frontend calling enforcement remain pending. No real emergency records are published; demo data must never trigger calls.
+Production TLS, extended outage and recovery testing, distributed rate limiting as needed, authenticated administrative writes, concurrency hardening and frontend calling enforcement remain pending. No real emergency records are published; demo data must never trigger calls.
 
 ## Next task
 
-Implement and test GET /api/health with safe metadata and controlled HTTP 503 responses, then proceed to directory endpoints. Maintain the [development log](../docs/development-log.md) and [project context](../docs/PROJECT_CONTEXT.md) at each checkpoint.
+Implement B11 - Hospital Directory API using restricted views, validated parameters, pagination and consistent response mapping. Maintain the [development log](../docs/development-log.md) and [project context](../docs/PROJECT_CONTEXT.md) at each checkpoint.

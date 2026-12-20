@@ -70,7 +70,7 @@ An empty directory returns HTTP 200 and an empty array, not an error. Detail and
 }
 ```
 
-Return HTTP 503 when the required database connection is unavailable. Do not disclose internal paths, connection strings or stack traces.
+Return HTTP 503 when the required database connection is unavailable. Do not disclose internal paths, connection strings or stack traces. Reject unsupported query parameters with HTTP 400. Health responses include Cache-Control: no-store.
 
 ## 7. Hospital list
 
@@ -288,8 +288,10 @@ Member 2 can prepare mock service modules following this draft, subject to joint
 
 ## 22. Verified prerequisites and current status
 
-As of December 10, 2026: nine migrations, five directory views with 63 exposed columns in total, 20 demo hospitals, 10 demo ambulance providers, and zero published public directory records were confirmed. Backend application and all proposed endpoints remain unimplemented. Earlier database regression testing passed 58 cases before formatting cleanup. Runtime API tests are still pending.
+As of December 10, 2026: nine migrations, five directory views with 63 exposed columns in total, 20 demo hospitals, 10 demo ambulance providers, and zero published public directory records were confirmed. Backend application and all proposed endpoints remain unimplemented. Earlier database regression testing passed 58 cases before formatting cleanup. Runtime API tests were pending at that checkpoint.
+
+As of December 20, 2026: GET /api/health is implemented. All 29 automated backend tests passed, including seven health API tests. Live demo-mode database outage and recovery tests passed. Directory endpoints and Member 2 contract review remain pending.
 
 ## 23. Next milestone
 
-Review this contract jointly. Initialize Express, configure restricted database connectivity and implement the health endpoint. Record approved contract changes in version control. No operational emergency publication is authorized by this document.
+Review this contract jointly. Continue with hospital directory list and detail endpoints under B11. Record approved contract changes in version control. No operational emergency publication is authorized by this document.
