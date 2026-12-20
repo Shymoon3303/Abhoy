@@ -1,0 +1,42 @@
+/* Shared location status for public directory pages. */
+.directory-location-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border: 1px solid #bae6fd;
+  border-radius: 12px;
+  background: #e0f2fe;
+  color: #0c354b;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.directory-location-notice > svg { flex-shrink: 0; color: #075985; }
+.directory-location-notice > div { min-width: 0; }
+.directory-location-notice p { margin: 0 0 6px; }
+.directory-location-notice a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #075985;
+  text-decoration: underline;
+  font-weight: 600;
+}
+.directory-location-notice a:focus-visible { outline: 2px solid #075985; outline-offset: 3px; }
+
+.directory-confirm-area {
+  display: block;
+  min-height: 44px;
+  margin: 8px 0 4px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #075985;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.directory-confirm-area:hover { background: #0c354b; }
+.directory-confirm-area:focus-visible { outline: 2px solid #075985; outline-offset: 3px; }

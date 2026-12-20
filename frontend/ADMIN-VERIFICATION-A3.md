@@ -1,0 +1,6 @@
+# ABHOY A3 — Verification management preview
+Prerequisite: A1 and A2 packages applied. Extract into frontend (not repository root). Replaces only the A2 AdminWorkspace.jsx route layout and adds A3 component, CSS, utility and tests. If AdminWorkspace.jsx was manually edited after A2, review the diff before replacing.
+
+Development-only, read-only. Loads the same demo-only directory adapter as A2; rejects non-demo/callable records. Counts cover all three categories or are withheld on any failure. Missing/unrecognized statuses are unknown, not verified. The evidence and last-reviewed fields are explicitly unavailable in this preview; no source or date is invented. Requirements are informational, not a completed checklist. No mutation, authentication, publication, review history, or administrative API is implemented. No public UI, map or backend files changed.
+
+Run `node --test tests/*.test.mjs` and `npm.cmd run build` in frontend. Open http://localhost:5173/admin/verification in development mode. Check pending counts against current mock data, search Mirpur, select ambulances, open a record, test page navigation and Bengali switch. Check error/empty states and mobile navigation. Full local build and browser verification are required.

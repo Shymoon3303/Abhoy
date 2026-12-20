@@ -1,0 +1,104 @@
+/* ABHOY — Emergency Hotline Directory */
+
+.hotline-empty {
+  min-height: 320px;
+  padding: 36px 24px;
+}
+
+.hotline-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.hotline-empty h2 {
+  color: #0c354b;
+  font-size: clamp(20px, 3vw, 26px);
+  margin: 0;
+}
+
+.hotline-empty p {
+  max-width: 500px;
+  color: #475569;
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.hotline-home-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 12px 24px;
+}
+
+.hotline-state button,
+.hotline-page .hospital-state button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.hotline-phone-notice {
+  font-size: 13px;
+  color: #475569;
+  margin: 12px 0;
+}
+
+.hotline-safety {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 28px;
+  padding: 24px;
+  background: #e0f2fe;
+  border: 1px solid #bae6fd;
+  border-radius: 14px;
+  color: #075985;
+}
+
+.hotline-safety > svg {
+  flex-shrink: 0;
+}
+
+.hotline-safety h3 {
+  color: #0c354b;
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+
+.hotline-safety p {
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.hotline-page .hospital-capabilities {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+  .hotline-empty {
+    min-height: 290px;
+    padding: 24px 16px;
+  }
+
+  .hotline-safety {
+    padding: 18px;
+    gap: 12px;
+  }
+
+  .hotline-empty-icon {
+    width: 64px;
+    height: 64px;
+  }
+}

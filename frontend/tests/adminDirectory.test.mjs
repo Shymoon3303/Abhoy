@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {loadAdminDirectory,filterAdminDirectory} from '../src/utils/adminDirectory.mjs';
+const fixture=(i,extra={})=>({id:String(i),name_en:`Demo ${String(i).padStart(3,'0')}`,name_bn:'ডেমো',area:i%2?'Mirpur':'Uttara',verification_status:'PENDING_VERIFICATION',is_demo:true,calling_enabled:false,...extra});
+const reply=(rows,page=1,total=rows.length)=>({success:true,data:rows,meta:{data_mode:'demo',pagination:{page,limit:100,total,total_pages:Math.ceil(total/100)}}});
+test('reads demo providers and strips contact fields',async()=>{const result=await loadAdminDirectory({getHospitals:async()=>reply([fixture(1,{public_phone:'withheld',source_url:'not exposed'})])},'hospitals');assert.equal(result.length,1);assert.equal(result[0].area,'Mirpur');assert.equal(Object.hasOwn(result[0],'public_phone'),false);assert.equal(Object.hasOwn(result[0],'source_url'),false);});
+test('empty hotline has no pagination requirement',async()=>assert.deepEqual(await loadAdminDirectory({getHotlines:async()=>({success:true,data:[],meta:{data_mode:'demo'}})},'hotlines'),[]));
+test('rejects public mode',async()=>assert.rejects(loadAdminDirectory({getHotlines:async()=>({success:true,data:[],meta:{data_mode:'public'}})},'hotlines')));
+test('rejects callable or non-demo record',async()=>{for(const extra of [{calling_enabled:true},{is_demo:false}])await assert.rejects(loadAdminDirectory({getAmbulances:async()=>reply([fixture(1,extra)])},'ambulances'));});
+test('loads multiple pages in order',async()=>{const calls=[];const result=await loadAdminDirectory({getHospitals:async({page,limit,sort})=>{calls.push([page,limit,sort]);return reply(Array.from({length:page===1?100:1},(_,i)=>fixture((page-1)*100+i)),page,101);}},'hospitals');assert.equal(result.length,101);assert.deepEqual(calls,[[1,100,'name_asc'],[2,100,'name_asc']]);});
+test('rejects invalid pagination',async()=>assert.rejects(loadAdminDirectory({getHospitals:async()=>reply([fixture(1)],1,5)},'hospitals')));
+test('rejects duplicate IDs',async()=>assert.rejects(loadAdminDirectory({getHospitals:async()=>reply([fixture(1),fixture(1)])},'hospitals')));
+test('searches English and Bengali literally without mutating rows',()=>{const rows=[fixture(2),fixture(1)];assert.deepEqual(filterAdminDirectory(rows,{q:' DEMO 001 '}).map(x=>x.id),['1']);assert.equal(filterAdminDirectory(rows,{q:'ডেমো'}).length,2);assert.equal(filterAdminDirectory(rows,{q:'%'}).length,0);assert.equal(rows[0].id,'2');});
+test('combines exact area, status and descending sort',()=>{const rows=[fixture(1),fixture(3),fixture(2),fixture(5,{verification_status:'VERIFIED'})];assert.deepEqual(filterAdminDirectory(rows,{area:'Mirpur',status:'PENDING_VERIFICATION',sort:'name_desc'}).map(x=>x.id),['3','1']);});
+test('rejects unknown directory kind',async()=>assert.rejects(loadAdminDirectory({},'constructor')));
