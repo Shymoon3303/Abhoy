@@ -686,3 +686,45 @@ B12 - Ambulance Directory API.
 ### Next Development Task
 
 B13 and B14 - Hotline and Supported Locations APIs.
+
+
+## December 20, 2026 - Initial REST API Milestone
+
+### Completed Work
+
+- Implemented hotline directory repository, service and controller.
+- Implemented supported locations repository and response mapping.
+- Registered GET /api/hotlines and GET /api/locations.
+- Added 12 automated directory API tests.
+- Completed all seven initial REST API endpoints.
+- Verified public API access using the restricted database role.
+- Conducted a controlled database outage and recovery test.
+
+### Verification Results
+
+- Automated backend tests: 81 passed, 0 failed.
+- Automated test suites: 8 passed.
+- Latest automated test duration: 1.67 seconds.
+- Complete real public API integration: 8/8 passed.
+- Demo hospitals: 20.
+- Demo ambulances: 10.
+- Demo supported locations: 10.
+- Demo hotline directory: empty.
+- Published public directories: empty.
+- Real locations outage: HTTP 503.
+- Demo hotline during outage: HTTP 200, empty array.
+- Locations recovery: HTTP 200.
+- PostgreSQL service restored.
+
+### Known Limitations
+
+- Real public provider and hotline records remain unverified.
+- Non-empty public responses tested with fixtures.
+- Public hotline outage handling tested using mocked connections.
+- Production deployment, routing, authentication and frontend
+  integration remain pending.
+- Shared error-handling logic requires future refactoring.
+
+### Next Development Task
+
+B15 - Frontend and Backend Integration.

@@ -1,6 +1,6 @@
 # ABHOY (অভয়) — Master Project Context
 
-**Living team handover document | Revision 2.1 | 2026-12-20**
+**Living team handover document | Revision 2.2 | 2026-12-20**
 
 ## 1. How to use this document
 
@@ -119,7 +119,7 @@ Live traffic ETA, facility availability, partnerships, analytics and nationwide 
 | Location | Browser Geolocation API |
 | Sharing | Web Share API with fallback to be designed |
 | PWA | vite-plugin-pwa, Web App Manifest, Service Worker, Cache Storage |
-| Testing | Vitest and Supertest implemented; 69 backend tests and 58 historical SQL tests passed |
+| Testing | Vitest and Supertest implemented; 81 backend tests and 58 historical SQL tests passed |
 | Diagrams | PlantUML editable `.puml` sources plus rendered images |
 | Version control | Git, GitHub, Conventional Commits |
 
@@ -390,12 +390,24 @@ Status updated: December 20, 2026.
 - Shared directory validator reused.
 - Ambulance list and details endpoints implemented.
 - All 10 synthetic ambulance providers accessible in demo mode.
-- Total automated backend tests: 69 passed, 0 failed.
+- B12 automated backend checkpoint: 69 passed, 0 failed.
 - Public ambulance integration: 5/5 passed.
 - Real database outage returned HTTP 503.
 - Both ambulance endpoints recovered to HTTP 200.
 - Demo calling remains disabled.
-- Hotline and supported location APIs remain pending.
+- B13 hotline directory API implemented and tested.
+- B14 supported locations API implemented and tested.
+- All seven initial REST API endpoints are implemented.
+- Total automated backend tests: 81 passed, 0 failed.
+- Automated backend test suites: 8 passed.
+- Complete real public REST API integration: 8/8 passed.
+- Demo locations endpoint returns 10 distinct supported areas.
+- Demo hotline endpoint returns an empty array without querying public data.
+- Real locations outage returned HTTP 503.
+- Demo hotline remained HTTP 200 with an empty array during outage.
+- Locations recovery returned HTTP 200.
+- All published public directory counts remain zero.
+- Frontend integration remains pending.
 
 ### Member 2 - Frontend Development
 
@@ -434,7 +446,7 @@ Final design review and accessibility validation remain pending.
 
 - Development database: implemented and validated.
 - Frontend: homepage and location selection commit observed; functional verification pending.
-- Backend foundation, PostgreSQL connectivity, health API, hospital API and ambulance API implemented and tested; hotline and location APIs pending.
+- All seven initial backend REST endpoints implemented and tested; frontend integration pending.
 - Authentication and authorization: pending.
 - Location and routing integration: pending.
 - Administrative workflows: pending.
@@ -450,22 +462,26 @@ Final design review and accessibility validation remain pending.
 - All 33 relative README links verified.
 - Incorrect use case diagram link corrected.
 - GitHub Markdown rendering verification remains pending.
-- Previous verified backend checkpoint: 1494bf0 (B11).
+- Previous verified backend checkpoint: 73828e7 (B12).
 - Day 02 Git bundle created and verified.
 - Day 02 final Git bundle was verified on December 11, 2026. A new bundle is required after the current development session.
 - Independent bundle restoration and off-device backup remain pending.
 
 ### Exact Next Development Task
 
-Member 1 - Steps B13 and B14: Hotline and Supported Locations APIs.
+Member 1 - Step B15: Frontend and Backend Integration.
 
-Review the public hotline directory view.
-Return no synthetic hotline numbers in demo mode.
-Expose only directory-supported locations through
-the restricted hospital and ambulance views.
-Verify mode isolation and controlled error responses.
-Proceed to frontend integration after all seven
-initial REST endpoints are verified.
+Fetch and review the latest frontend branch without
+overwriting Member 2's work.
+
+Coordinate API contract review, frontend environment
+configuration and service integration.
+
+Verify hospital, ambulance, hotline and location
+responses, loading states, empty states, error handling,
+bilingual display and disabled demo calling.
+
+Use a separate integration branch following team agreement.
 
 ### Safety Requirements
 
@@ -486,7 +502,7 @@ initial REST endpoints are verified.
 5. Database design and validation — development milestone complete; production hardening remains pending.
 6. UI/UX design — initial design reported complete; final review pending.
 7. Frontend development — initial implementation reported; repository verification pending.
-8. Backend/REST API — development environment ready; API implementation pending.
+8. Backend/REST API — seven initial endpoints implemented and tested; routing and administrative APIs remain pending.
 9. Location, map and ETA integration — pending.
 10. PWA and offline functionality — pending.
 11. Security and privacy implementation — pending.

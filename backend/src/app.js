@@ -5,6 +5,7 @@ import { rateLimit } from 'express-rate-limit';
 import { getDatabaseHealth } from './controllers/health.controller.js';
 import hospitalRouter from './routes/hospital.routes.js';
 import ambulanceRouter from './routes/ambulance.routes.js';
+import directoryRouter from './routes/directory.routes.js';
 
 const app = express();
 
@@ -45,6 +46,8 @@ app.get('/api/health', getDatabaseHealth);
 
 app.use('/api/hospitals', hospitalRouter);
 app.use('/api/ambulances', ambulanceRouter);
+
+app.use('/api', directoryRouter);
 
 app.get('/', (req, res) => {
     res.status(200).json({
