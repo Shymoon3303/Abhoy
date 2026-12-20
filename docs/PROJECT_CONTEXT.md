@@ -1,6 +1,6 @@
 # ABHOY (অভয়) — Master Project Context
 
-**Living team handover document | Revision 2.2 | 2026-12-20**
+**Living team handover document | Revision 2.3 | 2026-12-20**
 
 ## 1. How to use this document
 
@@ -119,7 +119,7 @@ Live traffic ETA, facility availability, partnerships, analytics and nationwide 
 | Location | Browser Geolocation API |
 | Sharing | Web Share API with fallback to be designed |
 | PWA | vite-plugin-pwa, Web App Manifest, Service Worker, Cache Storage |
-| Testing | Vitest and Supertest implemented; 81 backend tests and 58 historical SQL tests passed |
+| Testing | Vitest and Supertest implemented; 102 backend tests and 58 historical SQL tests passed |
 | Diagrams | PlantUML editable `.puml` sources plus rendered images |
 | Version control | Git, GitHub, Conventional Commits |
 
@@ -398,7 +398,21 @@ Status updated: December 20, 2026.
 - B13 hotline directory API implemented and tested.
 - B14 supported locations API implemented and tested.
 - All seven initial REST API endpoints are implemented.
-- Total automated backend tests: 81 passed, 0 failed.
+- Initial REST API checkpoint: 81 passed, 0 failed.
+- B16 route estimation endpoint implemented and tested.
+- Haversine distance engine implemented.
+- Seven distance utility tests passed.
+- Fourteen routing API and configuration tests passed.
+- Total automated backend tests: 102 passed, 0 failed.
+- Total backend test suites: 10 passed.
+- Live synthetic OSRM road routing verified.
+- Straight-line demonstration distance: 7407 meters.
+- Road demonstration distance: 10704 meters.
+- Estimated driving duration: 909 seconds.
+- GeoJSON LineString: 31 coordinate points.
+- External routing disabled by default.
+- Precise GPS calculations remain local to the backend.
+- Road estimates do not represent ambulance arrival times.
 - Automated backend test suites: 8 passed.
 - Complete real public REST API integration: 8/8 passed.
 - Demo locations endpoint returns 10 distinct supported areas.
@@ -446,9 +460,9 @@ Final design review and accessibility validation remain pending.
 
 - Development database: implemented and validated.
 - Frontend: homepage and location selection commit observed; functional verification pending.
-- All seven initial backend REST endpoints implemented and tested; frontend integration pending.
+- Seven initial REST endpoints and one routing endpoint implemented and tested; frontend integration pending.
 - Authentication and authorization: pending.
-- Location and routing integration: pending.
+- Local distance and synthetic road routing implemented; frontend routing integration pending.
 - Administrative workflows: pending.
 - PWA and offline functionality: pending.
 - Production deployment: pending.
@@ -462,7 +476,7 @@ Final design review and accessibility validation remain pending.
 - All 33 relative README links verified.
 - Incorrect use case diagram link corrected.
 - GitHub Markdown rendering verification remains pending.
-- Previous verified backend checkpoint: 73828e7 (B12).
+- Previous verified backend checkpoint: c16d908 (initial REST API milestone).
 - Day 02 Git bundle created and verified.
 - Day 02 final Git bundle was verified on December 11, 2026. A new bundle is required after the current development session.
 - Independent bundle restoration and off-device backup remain pending.
@@ -503,7 +517,7 @@ Use a separate integration branch following team agreement.
 6. UI/UX design — initial design reported complete; final review pending.
 7. Frontend development — initial implementation reported; repository verification pending.
 8. Backend/REST API — seven initial endpoints implemented and tested; routing and administrative APIs remain pending.
-9. Location, map and ETA integration — pending.
+9. Location, map and ETA integration — backend distance and synthetic road routing verified; frontend integration pending.
 10. PWA and offline functionality — pending.
 11. Security and privacy implementation — pending.
 12. Software testing — pending.

@@ -6,6 +6,7 @@ import { getDatabaseHealth } from './controllers/health.controller.js';
 import hospitalRouter from './routes/hospital.routes.js';
 import ambulanceRouter from './routes/ambulance.routes.js';
 import directoryRouter from './routes/directory.routes.js';
+import { routeEstimate } from './controllers/route.controller.js';
 
 const app = express();
 
@@ -19,7 +20,7 @@ app.use(
             'http://localhost:5173',
             'http://127.0.0.1:5173'
         ],
-        methods: ['GET'],
+        methods: ['GET', 'POST'],
         credentials: false
     })
 );
@@ -48,6 +49,8 @@ app.use('/api/hospitals', hospitalRouter);
 app.use('/api/ambulances', ambulanceRouter);
 
 app.use('/api', directoryRouter);
+
+app.post('/api/routes/estimate', routeEstimate);
 
 app.get('/', (req, res) => {
     res.status(200).json({

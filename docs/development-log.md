@@ -728,3 +728,47 @@ B13 and B14 - Hotline and Supported Locations APIs.
 ### Next Development Task
 
 B15 - Frontend and Backend Integration.
+
+
+## December 20, 2026 - B16 - Routing and Travel ETA Milestone
+
+### Completed Work
+
+- Reviewed OSRM official API documentation and usage policy.
+- Implemented restricted external demo routing configuration.
+- Disabled external routing by default.
+- Implemented local Haversine distance calculation.
+- Implemented route request validation.
+- Implemented provider and representative area coordinate lookup.
+- Implemented OSRM adapter with timeout and request throttling.
+- Implemented POST /api/routes/estimate.
+- Preserved local processing of precise user coordinates.
+- Added seven distance utility and fourteen routing tests.
+- Created the routing API contract.
+
+### Verification Results
+
+- Automated backend tests: 102 passed, 0 failed.
+- Automated test suites: 10 passed.
+- Latest automated test duration: 1.50 seconds.
+- Live straight-line distance: 7407 meters.
+- Live OSRM road distance: 10704 meters.
+- Estimated driving duration: 909 seconds.
+- GeoJSON geometry: LineString with 31 coordinate points.
+- Precise GPS external sharing: disabled.
+- Unavailable road-routing responses preserve null estimates.
+
+### Known Limitations
+
+- Live routing verified using one synthetic area-based route.
+- External demo service has no operational availability guarantee.
+- Precise-coordinate road routing is not enabled.
+- Representative area points are not official area centers.
+- No live traffic, dispatch, booking or ambulance tracking.
+- Routing attribution must be implemented in the frontend.
+- Team contract review and frontend integration remain pending.
+- Production routing infrastructure remains unapproved.
+
+### Next Development Task
+
+B15 - Frontend and Backend Integration.

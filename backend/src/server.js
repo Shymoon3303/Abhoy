@@ -1,4 +1,4 @@
-﻿import app from './app.js';
+import app from './app.js';
 
 import {
     loadEnvironment
@@ -72,6 +72,7 @@ async function startServer() {
 
     app.locals.database = pool;
     app.locals.dataMode = config.DATA_MODE;
+    app.locals.routingMode = config.ROUTING_MODE;
 
     const HOST = '127.0.0.1';
 

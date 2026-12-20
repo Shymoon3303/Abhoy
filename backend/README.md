@@ -108,10 +108,24 @@ See the [REST API contract v0.1](../docs/api/01-api-contract.md), pending fronte
 
 The development server uses Helmet, explicit localhost frontend CORS origins, a 16 KB JSON body limit, controlled JSON errors and an in-memory rate limiter of 120 requests per IP per minute. CORS is not authentication. PostgreSQL connections use restricted reader roles, validated environment settings, connection and query timeouts, and identity verification.
 
-Latest verified results: 81 automated backend tests passed across eight suites, including 12 hotline and supported location API tests; 7 demo and 9 public isolation checks passed separately. npm audit reported zero vulnerabilities at installation, not a permanent security guarantee.
+Latest verified results: 102 automated backend tests passed across ten suites, including 7 distance and 14 routing tests; 7 demo and 9 public isolation checks passed separately. npm audit reported zero vulnerabilities at installation, not a permanent security guarantee.
 
 Production TLS, extended outage and recovery testing, distributed rate limiting as needed, authenticated administrative writes, concurrency hardening and frontend calling enforcement remain pending. No real emergency records are published; demo data must never trigger calls.
 
 ## Next task
 
 B15 - Integrate the verified REST APIs with the React frontend. Maintain the [development log](../docs/development-log.md) and [project context](../docs/PROJECT_CONTEXT.md) at each checkpoint.
+
+## Route Estimation API
+
+| Endpoint | Status |
+|---|---|
+| POST /api/routes/estimate | Implemented and tested |
+
+See the [Routing API Contract](../docs/api/02-routing-contract.md).
+
+Local precise-coordinate calculations are supported.
+External demo routing requires explicit configuration
+and authorization for synthetic area-based routes.
+
+ROUTING_MODE defaults to disabled.

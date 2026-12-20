@@ -1,4 +1,4 @@
-﻿import 'dotenv/config';
+import 'dotenv/config';
 import { z } from 'zod';
 
 const portSchema = z.coerce.number()
@@ -19,6 +19,11 @@ const envSchema = z.object({
         'public',
         'demo'
     ]).default('public'),
+
+    ROUTING_MODE: z.enum([
+        'disabled',
+        'osrm_demo'
+    ]).default('disabled'),
 
     DB_HOST: z.string().trim().min(1),
 
@@ -51,6 +56,20 @@ const envSchema = z.object({
         .max(120000)
         .default(30000)
 }).superRefine((config, ctx) => {
+
+    if (
+        config.ROUTING_MODE === 'osrm_demo' &&
+        (
+            config.NODE_ENV === 'production' ||
+            config.DATA_MODE !== 'demo'
+        )
+    ) {
+        ctx.addIssue({
+            code: 'custom',
+            path: ['ROUTING_MODE'],
+            message: 'Demo routing requires non-production demo mode.'
+        });
+    }
 
     const expectedUser = config.DATA_MODE === 'demo'
         ? 'abhoy_demo_reader'
