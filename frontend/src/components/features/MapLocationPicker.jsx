@@ -35,7 +35,7 @@ function MapEvents({ onPoint, onCenter, busy }) {
   return null;
 }
 
-export default function MapLocationPicker({ language, areas, location, consent, onConsentChange, busy, onConfirm, children }) {
+export default function MapLocationPicker({ language, areas, location, consent, onConsentChange, busy, onConfirm, children, available = true }) {
   const bn = language === "bn";
   const t = (en, bangla) => bn ? bangla : en;
   const actualPoint = getLocationPoint(location);
@@ -49,6 +49,7 @@ export default function MapLocationPicker({ language, areas, location, consent, 
 
   useEffect(() => { setError(false); }, [location, consent]);
 
+  const canShowMap = available && consent;
   const displayedPoint = selectedPoint;
   const isAreaPreview = Boolean(manualPoint);
   const gpsAccuracy = location?.type === "gps" && Number.isFinite(location.accuracy) && location.accuracy > 0 ? location.accuracy : null;
@@ -58,7 +59,7 @@ export default function MapLocationPicker({ language, areas, location, consent, 
   const label = location?.type === "gps" ? (gpsLabel || t("Current position — area unknown", "বর্তমান অবস্থান — এলাকা অজানা")) : location?.type === "map" ? t("Selected pin", "নির্বাচিত পিন") : location?.area ? `${bn ? knownArea?.bn || location.area : location.area}, ${t("Dhaka", "ঢাকা")}` : "";
 
   function choosePoint(point) {
-    if (busy || !tilesReady) return;
+    if (!canShowMap || busy || !tilesReady) return;
     if (!isPreviewPoint(point)) { setError(true); return; }
     const next = createMapLocation(point);
     if (!next) { setError(true); return; }
@@ -81,19 +82,13 @@ export default function MapLocationPicker({ language, areas, location, consent, 
     <section className="map-location-panel home-location-map" aria-labelledby="map-picker-heading">
       <div className="map-picker-heading">
         <h3 id="map-picker-heading"><Map size={20} aria-hidden="true" />{t("Your location map", "আপনার লোকেশন ম্যাপ")}</h3>
-        {consent && <button type="button" className="map-picker-text" onClick={disableMap}>{t("Pause map", "ম্যাপ বন্ধ করুন")}</button>}
+        <button type="button" className="map-picker-text" onClick={consent ? disableMap : () => onConsentChange(true)}>
+          {consent ? t("Pause map", "ম্যাপ বন্ধ করুন") : t("Resume map", "ম্যাপ চালু করুন")}
+        </button>
       </div>
       <p className="map-picker-note">{t("Development map. OpenStreetMap receives your IP and viewed regions; these may reveal your approximate location. Base-map places are not verified by Abhoy.", "পরীক্ষামূলক ম্যাপ। OpenStreetMap আপনার আইপি ও দেখা অঞ্চল পায়; এতে আনুমানিক অবস্থান প্রকাশ পেতে পারে। ম্যাপের স্থানগুলো অভয় যাচাই করেনি।")} <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">{t("Privacy", "গোপনীয়তা")}</a></p>
-      {!consent ? (
-        <div className="map-picker-consent">
-          <div className="home-map-placeholder">{children}</div>
-          <p>{t("The map is paused. Resume it when needed. OpenStreetMap receives your IP address and viewed map regions, which may reveal your approximate location when centered on your GPS or pin.", "ম্যাপ বন্ধ আছে। প্রয়োজনে আবার চালু করুন। OpenStreetMap আপনার আইপি ও দেখা অঞ্চল পাবে, যা জিপিএস বা পিনের কাছাকাছি অবস্থান প্রকাশ করতে পারে।")}</p>
-          <button type="button" className="map-picker-primary" onClick={() => onConsentChange(true)}>{t("Resume map", "ম্যাপ আবার চালু করুন")}</button>
-          <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">{t("Map privacy policy", "ম্যাপের গোপনীয়তা নীতি")}</a>
-        </div>
-      ) : (
-        <>
-          <div className="map-picker-map" aria-label={t("Dhaka location selection map", "ঢাকার লোকেশন নির্বাচন ম্যাপ")}>
+      <div className="map-picker-map" aria-label={canShowMap ? t("Dhaka location selection map", "ঢাকার লোকেশন নির্বাচন ম্যাপ") : undefined}>
+        {canShowMap ? (
             <MapContainer key={attempt} center={selectedPoint || DHAKA_CENTER} zoom={manualPoint ? 14 : selectedPoint ? 16 : 12} minZoom={11} maxZoom={19} maxBounds={PREVIEW_BOUNDS} maxBoundsViscosity={1} scrollWheelZoom={false} className="map-picker-leaflet">
               <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" attribution={'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'} eventHandlers={{ tileload: () => setTilesReady(true), tileerror: () => setTileError(true) }} />
               <MapSync latitude={displayedPoint?.[0] ?? null} longitude={displayedPoint?.[1] ?? null} areaPreview={isAreaPreview} selectionKey={`${location?.type || "none"}:${location?.area || ""}`} />
@@ -102,18 +97,33 @@ export default function MapLocationPicker({ language, areas, location, consent, 
               {/* Keep the point visible without an unreliable address popup. */}
               {displayedPoint && <CircleMarker center={displayedPoint} radius={10} pathOptions={{ color: isAreaPreview ? "#075985" : "#fff", weight: 3, fillColor: "#075985", fillOpacity: isAreaPreview ? .2 : 1 }} interactive={false} />}
             </MapContainer>
-          </div>
-          {tileError ? <div className="map-picker-warning" role="alert">{t("Some map tiles failed to load. Retry or use manual selection.", "ম্যাপের কিছু অংশ লোড হয়নি। আবার চেষ্টা করুন বা ম্যানুয়ালি নির্বাচন করুন।")} <button type="button" onClick={retryMap}>{t("Retry map", "আবার চেষ্টা করুন")}</button></div> : !tilesReady && <p role="status" className="map-picker-note">{t("Loading map…", "ম্যাপ লোড হচ্ছে…")}</p>}
-          <p className="map-picker-note map-current-status" role="status">
-            {busy ? t("Finding your location…", "লোকেশন খোঁজা হচ্ছে…") : selectedPoint ? `${label || t("Selected position", "নির্বাচিত অবস্থান")} · ${isAreaPreview ? t("Approximate area reference, not your precise position", "এলাকার আনুমানিক বিন্দু, আপনার নির্দিষ্ট অবস্থান নয়") : location.type === "gps" ? t("Approximate GPS position; area label is not an exact address", "আনুমানিক জিপিএস অবস্থান; এলাকার নাম নির্দিষ্ট ঠিকানা নয়") : t("Area name unavailable. Select manually to filter by area.", "এলাকার নাম পাওয়া যায়নি। এলাকাভিত্তিক ফিল্টারের জন্য ম্যানুয়ালি নির্বাচন করুন।")}` : location?.type === "manual" ? `${label} · ${t("Area only; no verified coordinates. Choose a pin if needed.", "শুধু এলাকা; যাচাইকৃত কোঅর্ডিনেট নেই। প্রয়োজনে পিন বসান।")}` : location?.type === "gps" ? t("GPS position is outside the Dhaka preview or unavailable.", "জিপিএস অবস্থান ঢাকার প্রিভিউয়ের বাইরে অথবা পাওয়া যায়নি।") : t("Dhaka preview — select your position on the map.", "ঢাকার প্রিভিউ — ম্যাপে আপনার অবস্থান নির্বাচন করুন।")}
-          </p>
-          <div className="map-inline-actions">
-            <button type="button" className="map-picker-secondary" disabled={busy || !tilesReady} onClick={() => choosePoint(center)}><Crosshair size={16} aria-hidden="true" />{t("Use map center", "ম্যাপের কেন্দ্র নিন")}</button>
-          </div>
-          {error && <p className="map-picker-warning" role="alert">{t("Choose a valid pin within the map preview.", "প্রিভিউয়ের মধ্যে একটি বৈধ পিন নির্বাচন করুন।")}</p>}
-          <p className="map-picker-note map-footer-note">{t("Development only · Area-based results, no distance or provider markers.", "পরীক্ষামূলক ম্যাপ · এলাকাভিত্তিক ফলাফল, দূরত্ব বা সেবাদানকারীর মার্কার নয়।")} <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">{t("Report map issue", "ম্যাপের সমস্যা জানান")}</a></p>
-        </>
-      )}
+        ) : (
+          <div className="home-map-placeholder">{children}</div>
+        )}
+      </div>
+      <div className="map-picker-feedback">
+        <p className="map-picker-note map-current-status" role="status">
+          {!available ? (
+            consent
+              ? t("Offline — the map will load automatically when your connection returns.", "অফলাইন — ইন্টারনেট ফিরলে ম্যাপ স্বয়ংক্রিয়ভাবে চালু হবে।")
+              : t("Offline — the map is paused.", "অফলাইন — ম্যাপ বন্ধ রাখা হয়েছে।")
+          ) : !consent ? (
+            t("Map paused. Resume it when needed.", "ম্যাপ বন্ধ আছে। প্রয়োজনে আবার চালু করুন।")
+          ) : !tilesReady && !tileError ? (
+            t("Loading map…", "ম্যাপ লোড হচ্ছে…")
+          ) : (
+            busy ? t("Finding your location…", "লোকেশন খোঁজা হচ্ছে…") : selectedPoint ? `${label || t("Selected position", "নির্বাচিত অবস্থান")} · ${isAreaPreview ? t("Approximate area reference, not your precise position", "এলাকার আনুমানিক বিন্দু, আপনার নির্দিষ্ট অবস্থান নয়") : location.type === "gps" ? t("Approximate GPS position; area label is not an exact address", "আনুমানিক জিপিএস অবস্থান; এলাকার নাম নির্দিষ্ট ঠিকানা নয়") : t("Area name unavailable. Select manually to filter by area.", "এলাকার নাম পাওয়া যায়নি। এলাকাভিত্তিক ফিল্টারের জন্য ম্যানুয়ালি নির্বাচন করুন।")}` : location?.type === "manual" ? `${label} · ${t("Area only; no verified coordinates. Choose a pin if needed.", "শুধু এলাকা; যাচাইকৃত কোঅর্ডিনেট নেই। প্রয়োজনে পিন বসান।")}` : location?.type === "gps" ? t("GPS position is outside the Dhaka preview or unavailable.", "জিপিএস অবস্থান ঢাকার প্রিভিউয়ের বাইরে অথবা পাওয়া যায়নি।") : t("Dhaka preview — select your position on the map.", "ঢাকার প্রিভিউ — ম্যাপে আপনার অবস্থান নির্বাচন করুন।")
+          )}
+        </p>
+        <div className="map-inline-actions">
+          <button type="button" className="map-picker-secondary" disabled={!canShowMap || busy || !tilesReady} onClick={() => choosePoint(center)}>
+            <Crosshair size={16} aria-hidden="true" />{t("Use map center", "ম্যাপের কেন্দ্র নিন")}
+          </button>
+        </div>
+        {canShowMap && tileError && <div className="map-picker-warning" role="alert">{t("Some map tiles failed to load. Retry or use manual selection.", "ম্যাপের কিছু অংশ লোড হয়নি। আবার চেষ্টা করুন বা ম্যানুয়ালি নির্বাচন করুন।")} <button type="button" onClick={retryMap}>{t("Retry map", "আবার চেষ্টা করুন")}</button></div>}
+        {canShowMap && error && <p className="map-picker-warning" role="alert">{t("Choose a valid pin within the map preview.", "প্রিভিউয়ের মধ্যে একটি বৈধ পিন নির্বাচন করুন।")}</p>}
+      </div>
+      <p className="map-picker-note map-footer-note">{t("Development only · Area-based results, no distance or provider markers.", "পরীক্ষামূলক ম্যাপ · এলাকাভিত্তিক ফলাফল, দূরত্ব বা সেবাদানকারীর মার্কার নয়।")} <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">{t("Report map issue", "ম্যাপের সমস্যা জানান")}</a></p>
     </section>
   );
 }

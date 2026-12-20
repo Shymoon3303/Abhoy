@@ -1,0 +1,3 @@
+# A4 — Information reports preview
+
+Requires A1–A3 applied. Extract into frontend. Only the admin route and new reports files change. Run `node --test tests/*.test.mjs` and `npm.cmd run build`. Open `/admin/reports` using the development server. Check example counts, search, category/type/status filters, review and close, reset, language and mobile layout. Four explicitly synthetic examples are included solely to demonstrate UI states. No live counts, real reports, public submission, administrative writes, or credentials. Proposed fields and workflow are not an approved API contract. Authentication and report API remain backend dependencies.

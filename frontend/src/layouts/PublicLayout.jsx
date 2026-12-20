@@ -15,8 +15,8 @@ export default function PublicLayout({
 
   // Session-only location: never persist or log precise coordinates.
   const [selectedLocation, setSelectedLocation] = useState(null);
-  // Development map opens by default with a visible privacy notice.
-  // User can pause the map; never persist this preference or GPS.
+  // Enable the general map by default; GPS access requires permission.
+  // Keep map preference and GPS coordinates out of persistent storage.
   const [mapConsent, setMapConsent] = useState(true);
 
   return (

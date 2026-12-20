@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "ABHOY | অভয় — Emergency Assistance",
+  "short_name": "ABHOY",
+  "description": "Emergency assistance information — development prototype",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F5FAFF",
+  "theme_color": "#075985",
+  "icons": [
+    {"src":"/pwa/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"/pwa/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+  ]
+}

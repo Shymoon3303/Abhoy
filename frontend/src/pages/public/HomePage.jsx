@@ -18,6 +18,7 @@ import EmergencyBanner from "../../components/common/EmergencyBanner";
 import HeroIllustration from "../../components/features/HeroIllustration";
 import LocationSelector, { dhakaAreas } from "../../components/features/LocationSelector";
 import MapLocationPicker from "../../components/features/MapLocationPicker.jsx";
+import useMapOnlineStatus from "../../hooks/useMapOnlineStatus.js";
 
 import "./HomePage.css";
 import "./HomeLocationMap.css";
@@ -145,6 +146,20 @@ const safetyFeatures = [
 
 export default function HomePage() {
   const { language, selectedLocation, setSelectedLocation, mapConsent, setMapConsent } = useOutletContext();
+
+  const isMapOnline = useMapOnlineStatus();
+
+  const mapPreviewEnabled =
+    import.meta.env.DEV ||
+    (
+      import.meta.env.MODE === "pwa-local" &&
+      ["localhost", "127.0.0.1", "[::1]"].includes(
+        window.location.hostname
+      )
+    );
+
+  const mapAvailable = mapPreviewEnabled && isMapOnline;
+
   const [gpsBusy, setGpsBusy] = useState(false);
 
   const isBangla = language === "bn";
@@ -214,7 +229,7 @@ export default function HomePage() {
             language={language}
             location={selectedLocation}
             onLocationChange={setSelectedLocation}
-            mapActive={import.meta.env.DEV && mapConsent === true}
+            mapActive={mapAvailable && mapConsent === true}
             loading={gpsBusy}
             setLoading={setGpsBusy}
           />
@@ -228,8 +243,10 @@ export default function HomePage() {
         </div>
 
         <div className="home-hero__visual">
-          {import.meta.env.DEV ? (
+          {mapPreviewEnabled ? (
             <MapLocationPicker
+              key={isMapOnline ? "online" : "offline"}
+              available={isMapOnline}
               language={language}
               areas={dhakaAreas}
               location={selectedLocation}
@@ -240,7 +257,11 @@ export default function HomePage() {
             >
               <HeroIllustration />
             </MapLocationPicker>
-          ) : <HeroIllustration />}
+          ) : (
+            <div className="home-map-static">
+              <HeroIllustration />
+            </div>
+          )}
         </div>
 
       </section>
