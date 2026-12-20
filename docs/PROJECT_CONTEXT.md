@@ -1,6 +1,6 @@
 # ABHOY (অভয়) — Master Project Context
 
-**Living team handover document | Revision 1.9 | 2026-12-20**
+**Living team handover document | Revision 2.0 | 2026-12-20**
 
 ## 1. How to use this document
 
@@ -119,7 +119,7 @@ Live traffic ETA, facility availability, partnerships, analytics and nationwide 
 | Location | Browser Geolocation API |
 | Sharing | Web Share API with fallback to be designed |
 | PWA | vite-plugin-pwa, Web App Manifest, Service Worker, Cache Storage |
-| Testing | Vitest and Supertest implemented; 29 backend tests and 58 historical SQL tests passed |
+| Testing | Vitest and Supertest implemented; 55 backend tests and 58 historical SQL tests passed |
 | Diagrams | PlantUML editable `.puml` sources plus rendered images |
 | Version control | Git, GitHub, Conventional Commits |
 
@@ -371,11 +371,22 @@ Status updated: December 20, 2026.
 - Graceful shutdown and connection cleanup verified.
 - B10 database health endpoint implemented and tested.
 - Seven new health API tests passed.
-- Total automated backend tests: 29 passed, 0 failed.
+- B10 automated backend checkpoint: 29 passed, 0 failed.
 - Live database outage returned controlled HTTP 503.
 - Database service recovery returned HTTP 200.
 - Live outage and recovery verified in demo mode.
-- Hospital, ambulance, hotline and location APIs remain pending.
+- B11 hospital directory API implementation and testing completed.
+- Shared directory validation implemented with Zod.
+- Hospital repository, service, controller and routes implemented.
+- Hospital list and detail endpoints tested.
+- Total automated backend tests: 55 passed, 0 failed.
+- Hospital repository live verification: 8/8 passed.
+- Hospital public-mode integration: 6/6 passed.
+- Live hospital database outage returned controlled HTTP 503.
+- Both hospital endpoints recovered to HTTP 200.
+- All 20 synthetic hospitals remain isolated from public access.
+- Public directory remains empty.
+- Ambulance, hotline and location APIs remain pending.
 
 ### Member 2 - Frontend Development
 
@@ -414,7 +425,7 @@ Final design review and accessibility validation remain pending.
 
 - Development database: implemented and validated.
 - Frontend: homepage and location selection commit observed; functional verification pending.
-- Backend foundation, PostgreSQL connectivity and health API implemented and tested; directory APIs pending.
+- Backend foundation, PostgreSQL connectivity, health API and hospital directory API implemented and tested; remaining directory APIs pending.
 - Authentication and authorization: pending.
 - Location and routing integration: pending.
 - Administrative workflows: pending.
@@ -430,26 +441,25 @@ Final design review and accessibility validation remain pending.
 - All 33 relative README links verified.
 - Incorrect use case diagram link corrected.
 - GitHub Markdown rendering verification remains pending.
-- Previous verified backend checkpoint: 912ec64.
+- Previous verified backend checkpoint: 94fed29 (B10).
 - Day 02 Git bundle created and verified.
-- Day 02 final Git bundle was verified on December 11, 2026. A new bundle is required after the B10 checkpoint.
+- Day 02 final Git bundle was verified on December 11, 2026. A new bundle is required after the current development session.
 - Independent bundle restoration and off-device backup remain pending.
 
 ### Exact Next Development Task
 
-Member 1 - Step B11: Hospital Directory API.
+Member 1 - Step B12: Ambulance Directory API.
 
-Implement hospital list and detail endpoints using
-the existing restricted PostgreSQL directory views.
+Review the restricted ambulance directory views.
+Reuse the shared Zod directory validation.
+Implement ambulance repository, service, controller,
+list and detail routes.
 
-Validate search, filters, sorting, pagination and UUIDs.
-Use parameterized SQL and preserve demo/public isolation.
+Verify parameterized SQL, response mapping,
+pagination, filtering, demo/public isolation,
+controlled errors and disabled demo calling.
 
-Verify response mapping, empty results, invalid requests,
-database failures and disabled demo calling.
-
-Continue with B12 - Ambulance Directory API after
-hospital endpoint verification.
+Continue with hotline and supported location APIs.
 
 ### Safety Requirements
 

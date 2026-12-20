@@ -20,7 +20,7 @@ This academic and portfolio prototype is not an operational emergency dispatch s
 | Requirements and architecture | Initial SRS and system design completed; refinements pending |
 | Database | Development schema, synthetic dataset and regression tests validated |
 | Backend | Express foundation, validated environment and PostgreSQL connectivity verified |
-| REST API | Draft contract v0.1; root and database health endpoints implemented and tested; directory endpoints pending |
+| REST API | Draft contract v0.1; root, health, hospital list and hospital detail endpoints implemented and tested; remaining directory endpoints pending |
 | Frontend | Initial UI/UX, layout and language switching reported; latest remote commit describes homepage and location selection; build and functionality review pending |
 | Maps, routing, PWA and deployment | Pending implementation or integration verification |
 
@@ -79,7 +79,7 @@ Design priorities: mobile-first usability, accessible typography, clear emergenc
 | Synthetic hospitals / ambulance providers | 20 / 10 |
 | Published public records | 0 |
 | Historical SQL test cases | 58 passed |
-| Latest automated backend tests | 29 passed |
+| Latest automated backend tests | 55 passed |
 | Demo / public isolation checks | 7 / 9 passed |
 
 SQL tests passed on the development database and again after same-server restoration. Backend tests and isolation checks were executed separately. These results do not establish production readiness. Fresh-server restoration, concurrency safety and administrative authorization remain pending.
@@ -185,6 +185,6 @@ Shared decisions and pull requests require team coordination. Stable reviewed wo
 
 ## Next milestone
 
-B11 — implement the hospital directory API with validated search, filtering, pagination and restricted database access.
+B12 — implement and verify the ambulance directory API.
 
 Project started December 5, 2026. Licensing remains subject to team review; no open-source license is asserted here.

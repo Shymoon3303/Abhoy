@@ -290,8 +290,8 @@ Member 2 can prepare mock service modules following this draft, subject to joint
 
 As of December 10, 2026: nine migrations, five directory views with 63 exposed columns in total, 20 demo hospitals, 10 demo ambulance providers, and zero published public directory records were confirmed. Backend application and all proposed endpoints remain unimplemented. Earlier database regression testing passed 58 cases before formatting cleanup. Runtime API tests were pending at that checkpoint.
 
-As of December 20, 2026: GET /api/health is implemented. All 29 automated backend tests passed, including seven health API tests. Live demo-mode database outage and recovery tests passed. Directory endpoints and Member 2 contract review remain pending.
+As of December 20, 2026: GET /api/health is implemented. All 29 automated backend tests passed, including seven health API tests. Live demo-mode database outage and recovery tests passed. Hospital list and detail endpoints are implemented and tested. All 55 automated backend tests passed. Public-mode hospital isolation and live demo-mode outage recovery were verified. Remaining directory endpoints and Member 2 contract review are pending.
 
 ## 23. Next milestone
 
-Review this contract jointly. Continue with hospital directory list and detail endpoints under B11. Record approved contract changes in version control. No operational emergency publication is authorized by this document.
+Review this contract jointly. Continue with ambulance directory list and detail endpoints under B12. Record approved contract changes in version control. No operational emergency publication is authorized by this document.

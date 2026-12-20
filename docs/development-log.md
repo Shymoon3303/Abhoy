@@ -604,3 +604,48 @@ B11 - Hospital Directory API.
 Implement hospital discovery using restricted database
 views, validated query parameters, parameterized SQL,
 pagination and consistent response mapping.
+
+
+## December 20, 2026 - Hospital Directory API Milestone
+
+### Completed Work
+
+- Verified demo and public hospital directory views.
+- Implemented reusable Zod directory query validation.
+- Implemented parameterized hospital repository queries.
+- Implemented hospital service, controller and routes.
+- Implemented GET /api/hospitals.
+- Implemented GET /api/hospitals/:id.
+- Added search, filtering, sorting and pagination.
+- Implemented stable UUID sorting tie-breakers.
+- Preserved nullable values and numeric coordinates.
+- Preserved demo/public data isolation and disabled calling.
+- Added 12 validator tests and 14 hospital API tests.
+
+### Verification Results
+
+- Automated backend tests: 55 passed, 0 failed.
+- Automated test suites: 6 passed.
+- Latest automated test duration: 1.40 seconds.
+- Real hospital repository checks: 8/8 passed.
+- Real public integration checks: 6/6 passed.
+- Demo hospital records: 20.
+- Published public hospital records: 0.
+- Hospital list and detail endpoints: HTTP 200.
+- Invalid parameters: HTTP 400.
+- Missing hospital: HTTP 404.
+- Real database outage: HTTP 503.
+- Database recovery: HTTP 200.
+- PostgreSQL service restored successfully.
+
+### Known Limitations
+
+- No published real hospital records are available.
+- Non-empty public response mapping was tested with fixtures.
+- Live outage testing was conducted in demo mode.
+- Frontend integration and Member 2 contract review remain pending.
+- Production readiness has not been established.
+
+### Next Development Task
+
+B12 - Ambulance Directory API.
