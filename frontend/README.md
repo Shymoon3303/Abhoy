@@ -1,16 +1,123 @@
-# React + Vite
+# Abhoy Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Responsive Bengali and English interface for the Abhoy emergency assistance platform.
 
-Currently, two official plugins are available:
+**Status:** Integrated local demonstration prototype, December 21, 2026.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Technology
 
-## React Compiler
+- React and Vite
+- React Router
+- Custom CSS and Lucide React
+- Leaflet and OpenStreetMap
+- Custom Service Worker and Web App Manifest
+- Node.js built-in test runner
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Implemented features
 
-## Expanding the Oxlint configuration
+- Responsive bilingual homepage and public navigation
+- Consent-based GPS detection and manual area selection
+- Map preview and user-selected map pins
+- Hospital and ambulance directories with search, filters and pagination
+- Provider detail pages and verification information
+- Mock and local HTTP API data sources
+- Distance estimates and opt-in synthetic road routes
+- Development-only administrative workspace previews
+- Static offline fallback and automatic online recovery
+- Route-based lazy loading
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Prerequisites
+
+Install Node.js and npm. The verified environment uses Node.js v26.15.0 and npm 11.21.3.
+
+API mode additionally requires a provisioned development PostgreSQL database and a running Abhoy backend.
+
+See [Backend setup](../backend/README.md).
+
+## Installation
+
+From the frontend directory:
+
+```powershell
+npm.cmd ci
+```
+
+## Mock development mode
+
+```powershell
+$env:VITE_DIRECTORY_SOURCE = "mock"
+npm.cmd run dev -- --host 127.0.0.1 --port 5173 --strictPort
+```
+
+Mock mode supports independent frontend development using synthetic fixtures.
+
+## Integrated API mode
+
+Start the backend separately using DATA_MODE=demo and the restricted abhoy_demo_reader database account.
+
+The default routing configuration is disabled.
+
+```powershell
+$env:VITE_DIRECTORY_SOURCE = "api"
+npm.cmd run dev -- --host 127.0.0.1 --port 5173 --strictPort
+```
+
+Frontend address: http://127.0.0.1:5173/
+
+Local API address: http://127.0.0.1:5000/api
+
+The HTTP adapter currently accepts demo responses only. There is no automatic mock fallback when the API fails.
+
+Do not expose this local configuration as an operational public emergency platform.
+
+## Production-build PWA preview
+
+```powershell
+$env:VITE_DIRECTORY_SOURCE = "api"
+npm.cmd run build -- --mode pwa-local
+npm.cmd run preview -- --host 127.0.0.1 --port 5173 --strictPort
+```
+
+Stop the development server before starting preview on the same port.
+
+The custom Service Worker registers in a production build on a compatible secure origin.
+
+The offline implementation caches reviewed static recovery assets only. It does not cache private locations, live API responses, user credentials or map tiles.
+
+## Routing
+
+GPS and selected map coordinates are used for local straight-line distance calculations.
+
+Road routing through OSRM is available only for supported synthetic area origins when the backend explicitly enables osrm_demo and the user authorizes the request.
+
+Precise user GPS coordinates are never sent to the external OSRM demo server.
+
+Estimated driving time is not an ambulance arrival prediction.
+
+## Testing
+
+```powershell
+node --test tests/*.test.mjs
+npm.cmd run build -- --mode pwa-local
+```
+
+Latest verified frontend result: 123 passed, 0 failed.
+
+Route-based code splitting reduced the measured entry JavaScript chunk from 519.58 kB to 284.04 kB. Other modules remain in separate chunks.
+
+## Documentation
+
+- [Master project context](../docs/PROJECT_CONTEXT.md)
+- [Directory API contract](../docs/api/01-api-contract.md)
+- [Routing API contract](../docs/api/02-routing-contract.md)
+- [Full-stack integration report](../docs/testing/02-full-stack-integration-report.md)
+
+## Limitations
+
+This is a local academic and portfolio prototype.
+
+No verified real provider records are published. Calling, booking, dispatch, live tracking and authenticated administrative writes are not enabled.
+
+The PWA does not provide an offline provider directory or offline maps.
+
+Production deployment, accessibility auditing, cross-device verification and security review remain outstanding.

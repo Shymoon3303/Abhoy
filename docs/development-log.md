@@ -772,3 +772,50 @@ B15 - Frontend and Backend Integration.
 ### Next Development Task
 
 B15 - Frontend and Backend Integration.
+
+## December 21, 2026 - Full-stack Integration Milestone
+
+### Completed work
+
+- Merged frontend and backend development histories into feature/integration.
+- Preserved Member 2's public interface, design system and PWA implementation.
+- Connected frontend directory requests to local Express and PostgreSQL APIs.
+- Implemented explicit mock/API configuration without automatic fallback.
+- Added GET directory response validation and demo safety checks.
+- Added shared hospital and ambulance route estimation component.
+- Preserved precise GPS privacy and added incorrect locality dismissal.
+- Labeled unsupported synthetic directory areas.
+- Verified opt-in road routing and Leaflet route visualization.
+- Verified browser Service Worker activation and offline recovery.
+- Introduced route-based lazy loading and corrected component import casing.
+
+### Verification results
+
+- Backend application tests: 102 passed.
+- Frontend application tests: 123 passed.
+- Total automated application tests: 225 passed.
+- Historical SQL tests: 58 passed separately.
+- Initial live HTTP integration: 7/7 passed.
+- Complete live integration: 12/12 passed.
+- Backend outage checks: 3/3 passed.
+- Hospital road route: 10.70 km.
+- Estimated driving time: 15.2 minutes.
+- Straight-line distance: 7.41 km.
+- Browser PWA automatic recovery: user-confirmed.
+- Entry JavaScript chunk: 519.58 kB before and 284.04 kB after code splitting.
+- Production-build preview verified.
+- Hospital directory recovered after backend restart.
+
+### Repository checkpoints
+
+- Integration merge: d1eb6b9.
+- Implementation commit: 5fd84b6.
+- Active branch: feature/integration.
+
+### Remaining work
+
+Joint review, post-optimization PWA regression, ambulance browser routing review, accessibility and cross-device checks, verified real data, secure administrative functionality and production deployment.
+
+### Next action
+
+Push the documented integration checkpoint and create a verified Git bundle outside the repository.

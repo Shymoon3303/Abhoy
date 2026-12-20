@@ -12,19 +12,25 @@ Abhoy is an experimental, mobile-first emergency assistance information platform
 
 This academic and portfolio prototype is not an operational emergency dispatch service.
 
-## Development status — December 11, 2026
+## Development status - December 21, 2026
+
+**Current milestone: Integrated local full-stack demonstration prototype.**
 
 | Area | Current status |
 |---|---|
-| Research | Five preliminary research documents; 12 exploratory survey responses; broader validation pending |
-| Requirements and architecture | Initial SRS and system design completed; refinements pending |
-| Database | Development schema, synthetic dataset and regression tests validated |
-| Backend | Express foundation, validated environment and PostgreSQL connectivity verified |
-| REST API | Draft contract v0.1; Seven initial REST endpoints and one route estimation endpoint implemented and tested; frontend integration pending |
-| Frontend | Initial UI/UX, layout and language switching reported; latest remote commit describes homepage and location selection; build and functionality review pending |
-| Maps, routing, PWA and deployment | Local distance and demo road routing verified; frontend and deployment integration pending |
+| Research | Five preliminary research documents and 12 exploratory survey responses; broader validation pending |
+| Requirements and architecture | Initial SRS, UML and database design completed |
+| Database | Nine migrations, restricted reader accounts and synthetic dataset validated |
+| Backend | Eight REST API endpoints implemented, including health and route estimation |
+| Frontend | Responsive bilingual public interface and development-only admin previews |
+| Integration | React connected to live local Express and PostgreSQL services |
+| Maps and routing | GPS distance, manual area selection and opt-in synthetic road routing |
+| PWA | Static offline fallback and automatic online recovery demonstrated |
+| Deployment | Local development and production-build preview verified; public deployment pending |
 
-Backend checkpoint: `44fd897` on `feature/backend`. Latest observed frontend commit: `fce3d9c` on `feature/frontend`. These milestones are on feature branches, not necessarily merged into `main`.
+Implementation checkpoint: `5fd84b6` on `feature/integration`.
+
+The integration branch combines backend checkpoint `d385500` and frontend checkpoint `c1a4864`. Team review and merge into main remain pending.
 
 ## Product roadmap
 
@@ -49,20 +55,20 @@ Provider and driver onboarding, availability management, ambulance requests and 
 
 ```mermaid
 flowchart TD
-    A[React frontend] -->|REST JSON - integration pending| B[Express backend]
+    A[React frontend] -->|REST JSON - integrated| B[Express backend]
     B --> C[Validated configuration and pg pool]
     C -->|One configured restricted role| D[PostgreSQL directory views]
 ```
 
 | Layer | Technology | Status |
 |---|---|---|
-| Frontend | React, Vite, CSS, Lucide React | Initial implementation reported |
-| Backend | Node.js, Express, pg, dotenv, Zod | Foundation verified |
+| Frontend | React, Vite, CSS, Lucide React | Integrated and tested |
+| Backend | Node.js, Express, pg, dotenv, Zod | REST API implemented and tested |
 | HTTP security | Helmet, CORS, express-rate-limit | Development middleware tested |
 | Database | PostgreSQL | Development milestone verified |
-| Maps and routing | Leaflet, OpenStreetMap, OSRM or authorized equivalent | Planned integration |
-| PWA | Web App Manifest, Service Worker, vite-plugin-pwa | Planned |
-| Testing | SQL, Vitest, Supertest | Initial suites verified |
+| Maps and routing | Leaflet, OpenStreetMap, OSRM | Local demo integration verified |
+| PWA | Web App Manifest, custom Service Worker | Offline fallback and recovery demonstrated |
+| Testing | SQL, Vitest, Supertest, Node.js test runner | Integrated testing completed |
 | Version control | Git, GitHub | Active |
 
 Design priorities: mobile-first usability, accessible typography, clear emergency actions, consistent visual identity, fast loading, privacy and safe offline access. Final design and accessibility validation remain pending.
@@ -80,6 +86,9 @@ Design priorities: mobile-first usability, accessible typography, clear emergenc
 | Published public records | 0 |
 | Historical SQL test cases | 58 passed |
 | Latest automated backend tests | 102 passed |
+| Latest automated frontend tests | 123 passed |
+| Live full-stack integration checks | 12 passed |
+| Backend process outage checks | 3 passed |
 | Demo / public isolation checks | 7 / 9 passed |
 
 SQL tests passed on the development database and again after same-server restoration. Backend tests and isolation checks were executed separately. These results do not establish production readiness. Fresh-server restoration, concurrency safety and administrative authorization remain pending.
@@ -88,11 +97,13 @@ SQL tests passed on the development database and again after same-server restora
 
 This repository is under active development. Review the relevant feature branch before setup. The backend requires a provisioned local PostgreSQL database and restricted reader account; do not run migrations or seed scripts blindly against an existing database.
 
-- [Backend development guide](backend/README.md) (backend feature branch)
-- [API contract draft](docs/api/01-api-contract.md) (backend feature branch)
+- [Backend development guide](backend/README.md)
+- [Frontend development guide](frontend/README.md)
+- [Integration test report](docs/testing/02-full-stack-integration-report.md)
+- [API contract draft](docs/api/01-api-contract.md)
 - [Project context](docs/PROJECT_CONTEXT.md)
 
-Frontend development may continue with clearly labeled, contract-compatible mock data while the directory API is pending. Never connect the browser directly to PostgreSQL.
+Frontend development supports both mock mode and explicit local HTTP API mode. API mode does not silently fall back to mock data. Never connect the browser directly to PostgreSQL.
 
 ## Repository structure
 
@@ -102,7 +113,7 @@ Abhoy/
 ├── backend/          # Express application, scripts and tests
 ├── database/         # Migrations, demo seeds and restricted access
 ├── docs/             # Requirements, design, research, API and logs
-├── frontend/         # React application on frontend branch
+├── frontend/         # React application and PWA
 ├── tests/database/   # SQL regression tests
 └── README.md
 ```
@@ -181,11 +192,11 @@ Both members are CSE undergraduates at Southeast University, Bangladesh.
 | [Md. Tayamul Islam Shymoon](https://github.com/Shymoon3303) | Project Lead & Backend Developer — architecture, database, APIs, security and integration |
 | Ayman Nehar Siddiqa Sayma | Concept Planner, UI/UX Designer & Frontend Developer — research, design, frontend and accessibility |
 
-Shared decisions and pull requests require team coordination. Stable reviewed work belongs on `main`; ongoing development uses `feature/backend` and `feature/frontend`.
+Shared decisions and pull requests require team coordination. Stable reviewed work belongs on `main`; ongoing development uses `feature/backend`, `feature/frontend` and `feature/integration`.
 
 ## Next milestone
 
-B15 — integrate the verified REST APIs with the React frontend.
+Review the integrated prototype with both team members, complete outstanding regression and accessibility checks, and prepare a reviewed release. Production authentication, verified real data and secure deployment remain separate milestones.
 
 Project started December 5, 2026. Licensing remains subject to team review; no open-source license is asserted here.
 

@@ -1,6 +1,6 @@
 # ABHOY (অভয়) — Master Project Context
 
-**Living team handover document | Revision 2.3 | 2026-12-20**
+**Living team handover document | Revision 2.4 | 2026-12-21**
 
 ## 1. How to use this document
 
@@ -118,8 +118,8 @@ Live traffic ETA, facility availability, partnerships, analytics and nationwide 
 | Routing | OSRM or authorized equivalent |
 | Location | Browser Geolocation API |
 | Sharing | Web Share API with fallback to be designed |
-| PWA | vite-plugin-pwa, Web App Manifest, Service Worker, Cache Storage |
-| Testing | Vitest and Supertest implemented; 102 backend tests and 58 historical SQL tests passed |
+| PWA | Web App Manifest, custom Service Worker, Cache Storage |
+| Testing | Vitest and Supertest implemented; 102 backend tests, 123 frontend tests and 58 historical SQL tests passed |
 | Diagrams | PlantUML editable `.puml` sources plus rendered images |
 | Version control | Git, GitHub, Conventional Commits |
 
@@ -342,187 +342,127 @@ Use `git status`, review `git diff --cached`, commit and push at meaningful mile
 
 ## 14. Current status and exact next action
 
-Status updated: December 20, 2026.
+Status updated: December 21, 2026.
 
-### Member 1 - Backend Development
+### Verified integration checkpoints
 
-- Phase 05 development database milestone completed.
-- All 58 SQL database tests previously passed.
-- Database backup and restoration verified.
-- Local main synchronized with the reviewed team changes.
-- Backend development branch: feature/backend.
-- Remote backend branch established.
-- Verified starting commit: 1ef86dd.
-- Node.js v26.15.0 installed and tested.
-- npm v11.21.3 verified.
-- API contract draft v0.1 created at docs/api/01-api-contract.md.
-- API contract review by Member 2 is pending.
-- Backend foundation implemented using Express.
-- Runtime and testing dependencies installed.
-- Local HTTP server verified on 127.0.0.1:5000.
-- Security middleware configured and tested.
-- All 22 automated backend foundation and environment tests passed.
-- Validated environment configuration implemented.
-- PostgreSQL connection pool implemented.
-- Node.js connectivity verified for both restricted database roles.
-- Demo isolation checks: 7/7 passed.
-- Public isolation checks: 9/9 passed.
-- Database-aware Express startup verified.
-- Graceful shutdown and connection cleanup verified.
-- B10 database health endpoint implemented and tested.
-- Seven new health API tests passed.
-- B10 automated backend checkpoint: 29 passed, 0 failed.
-- Live database outage returned controlled HTTP 503.
-- Database service recovery returned HTTP 200.
-- Live outage and recovery verified in demo mode.
-- B11 hospital directory API implementation and testing completed.
-- Shared directory validation implemented with Zod.
-- Hospital repository, service, controller and routes implemented.
-- Hospital list and detail endpoints tested.
-- B11 automated backend checkpoint: 55 passed, 0 failed.
-- Hospital repository live verification: 8/8 passed.
-- Hospital public-mode integration: 6/6 passed.
-- Live hospital database outage returned controlled HTTP 503.
-- Both hospital endpoints recovered to HTTP 200.
-- All 20 synthetic hospitals remain isolated from public access.
-- Public directory remains empty.
-- B12 ambulance directory API implemented and verified.
-- Shared directory validator reused.
-- Ambulance list and details endpoints implemented.
-- All 10 synthetic ambulance providers accessible in demo mode.
-- B12 automated backend checkpoint: 69 passed, 0 failed.
-- Public ambulance integration: 5/5 passed.
-- Real database outage returned HTTP 503.
-- Both ambulance endpoints recovered to HTTP 200.
-- Demo calling remains disabled.
-- B13 hotline directory API implemented and tested.
-- B14 supported locations API implemented and tested.
-- All seven initial REST API endpoints are implemented.
-- Initial REST API checkpoint: 81 passed, 0 failed.
-- B16 route estimation endpoint implemented and tested.
-- Haversine distance engine implemented.
-- Seven distance utility tests passed.
-- Fourteen routing API and configuration tests passed.
-- Total automated backend tests: 102 passed, 0 failed.
-- Total backend test suites: 10 passed.
-- Live synthetic OSRM road routing verified.
-- Straight-line demonstration distance: 7407 meters.
-- Road demonstration distance: 10704 meters.
-- Estimated driving duration: 909 seconds.
-- GeoJSON LineString: 31 coordinate points.
-- External routing disabled by default.
-- Precise GPS calculations remain local to the backend.
-- Road estimates do not represent ambulance arrival times.
-- Automated backend test suites: 8 passed.
-- Complete real public REST API integration: 8/8 passed.
-- Demo locations endpoint returns 10 distinct supported areas.
-- Demo hotline endpoint returns an empty array without querying public data.
-- Real locations outage returned HTTP 503.
-- Demo hotline remained HTTP 200 with an empty array during outage.
-- Locations recovery returned HTTP 200.
-- All published public directory counts remain zero.
-- Frontend integration remains pending.
+- Backend branch: feature/backend, commit d385500.
+- Frontend branch: feature/frontend, commit c1a4864.
+- Integration merge commit: d1eb6b9.
+- Integrated implementation commit: 5fd84b6.
+- Development branch: feature/integration.
+- Implementation working tree was clean after commit.
+- Team review, remote integration push and main merge remain pending.
 
-### Member 2 - Frontend Development
+### Member 1 - Backend and Integration
 
-According to the December 10 handover report:
+- Completed nine development database migrations.
+- PostgreSQL demo and public reader roles isolated.
+- Eight REST API endpoints implemented and tested.
+- Backend automated tests: 102 passed across 10 suites.
+- Historical SQL tests: 58 passed.
+- Frontend HTTP adapter implemented.
+- Explicit mock/API mode selection implemented.
+- API failures do not fall back to mock records.
+- Live HTTP integration: 7/7 passed.
+- Comprehensive full-stack integration: 12/12 passed.
+- Backend process outage: 3/3 passed.
+- Hospital records recovered after server restart.
+- 20 demo hospitals, 10 demo ambulances and 10 supported areas.
+- Zero published real directory records.
+- All synthetic provider calling remains disabled.
 
-- Initial UI/UX planning and design system completed.
-- Initial homepage prototype completed and reviewed.
-- React and Vite development environment established.
-- Common layout and reusable components implemented.
-- Basic routing and language switching implemented.
-- Final homepage and functional service pages remain pending.
-- Frontend implementation requires repository and build verification.
-- Last observed remote frontend commit: fce3d9c (homepage and location selection; source and build verification pending).
+### Member 2 - Frontend
 
-### Shared Design Direction
+- Responsive bilingual public interface implemented.
+- Ocean Blue and Cyan design system integrated.
+- Homepage, hospital, ambulance and hotline pages implemented.
+- Shared location selection and map preview implemented.
+- Development-only administration workspace previews implemented.
+- Administrative authentication and writes are not implemented.
+- Frontend baseline suite: 99 tests passed.
+- Integration added 24 tests.
+- Latest frontend suite: 123 passed, 0 failed.
 
-Member 2's reported design system:
+### Location and routing
 
-- Primary: Ocean Blue #075985.
-- Accent: Cyan #0891B2.
-- Emergency: #C5283D.
-- Background: Ice White #F5FAFF.
-- Typography: Inter and Noto Sans Bengali.
-- Icons: Lucide React.
-- Mobile-first and WCAG 2.2 AA design target.
+- Precise GPS and map pin coordinates remain session-only.
+- Reverse geocoding provides approximate locality information.
+- Incorrect GPS area can be dismissed without discarding coordinates.
+- Unsupported manual areas are identified in the selection interface.
+- No automatic parent-area inference.
+- Straight-line distance available through local backend calculation.
+- Opt-in OSRM road routing is restricted to supported synthetic area origins.
+- Browser hospital route demonstration: 7.41 km straight-line, 10.70 km road, 15.2 minutes estimated driving time.
+- Route visualization demonstrated successfully.
+- External routing was disabled after live testing.
+- No live traffic, dispatch, tracking or ambulance arrival prediction.
 
-Final design review and accessibility validation remain pending.
+### PWA and resilience
 
-### Research Status
+- Custom Service Worker registers in production-build preview.
+- Reviewed static offline assets are cached.
+- Frontend does not cache API responses, credentials, GPS or map tiles.
+- Service Worker activation verified in browser.
+- Offline fallback and automatic online recovery were user-confirmed.
+- Backend outage produces a controlled unavailable response.
+- Integrated PWA build uses pwa-local mode.
+- Final PWA regression after route-based code splitting remains pending.
 
-- Twelve preliminary survey responses collected.
-- Further demographic coverage and formal analysis pending.
-- Real emergency provider verification remains pending.
+### Performance and portability
 
-### Application Status
+- Lazy loading implemented for public pages.
+- Initial JavaScript entry chunk reduced from 519.58 kB to 284.04 kB.
+- Entry chunk reduction: approximately 45.33 percent.
+- Other modules remain separate; total download size was not measured.
+- Production build completed without the previous oversized chunk warning.
+- EmergencyBanner component import casing corrected.
+- Hospital page operation confirmed after optimization and backend restart.
+- Full Linux portability and cross-device validation remain pending.
 
-- Development database: implemented and validated.
-- Frontend: homepage and location selection commit observed; functional verification pending.
-- Seven initial REST endpoints and one routing endpoint implemented and tested; frontend integration pending.
-- Authentication and authorization: pending.
-- Local distance and synthetic road routing implemented; frontend routing integration pending.
-- Administrative workflows: pending.
-- PWA and offline functionality: pending.
-- Production deployment: pending.
+### Research and production limitations
 
+- Preliminary survey: 12 responses; formal analysis and broader validation pending.
+- Real emergency provider and hotline information is unverified and unpublished.
+- Public directory integration model exists; frontend currently accepts demo API mode only.
+- Directory proximity ranking, verified street address lookup and precise-coordinate external road routing are not implemented.
+- No operational emergency calling, accounts, booking, dispatch or provider tracking.
+- Admin workspace is a preview, not a secure administrative system.
+- Production HTTPS, database concurrency safety, authentication, authorization and deployment reviews remain pending.
 
-### Documentation and Backup Checkpoint
+### Backup status
 
-- Root README updated with current project status.
-- Backend-specific README created with setup and testing instructions.
-- Both team members' roles and contributions documented.
-- All 33 relative README links verified.
-- Incorrect use case diagram link corrected.
-- GitHub Markdown rendering verification remains pending.
-- Previous verified backend checkpoint: c16d908 (initial REST API milestone).
-- Day 02 Git bundle created and verified.
-- Day 02 final Git bundle was verified on December 11, 2026. A new bundle is required after the current development session.
-- Independent bundle restoration and off-device backup remain pending.
+- Previous verified Git bundle: Abhoy-API-Routing-20261221-000136.bundle.
+- Updated integration bundle and SHA256 checksum are planned after documentation and remote push.
+- Git bundles do not contain ignored .env files or PostgreSQL runtime data.
+- Same-drive backup does not protect against physical drive failure.
 
-### Exact Next Development Task
+### Exact next development task
 
-Member 1 - Step B15: Frontend and Backend Integration.
+1. Complete integration documentation and push feature/integration.
+2. Create and verify a fresh full-history Git bundle.
+3. Perform joint team review, post-optimization PWA regression, ambulance routing browser review, accessibility and cross-device verification.
+4. Merge through a reviewed pull request when approved.
+5. Develop secure administrative APIs and verified provider publication only after completing outstanding database and security requirements.
 
-Fetch and review the latest frontend branch without
-overwriting Member 2's work.
-
-Coordinate API contract review, frontend environment
-configuration and service integration.
-
-Verify hospital, ambulance, hotline and location
-responses, loading states, empty states, error handling,
-bilingual display and disabled demo calling.
-
-Use a separate integration branch following team agreement.
-
-### Safety Requirements
-
-- Use restricted database reader roles.
-- Never use the PostgreSQL superuser as the application account.
-- Keep public and synthetic development data isolated.
-- Keep emergency calling disabled for synthetic records.
-- Do not persist or log precise user GPS coordinates by default.
-- Resolve known database integrity and concurrency issues
-  before enabling administrative write access.
+Do not restart the project or assume production readiness. Preserve the integrated prototype and existing safety boundaries.
 
 ## 15. Overall roadmap
 
-1. Project initiation and GitHub setup — initial complete.
-2. Preliminary research and feasibility — initial complete; actual user/provider validation pending.
-3. SRS — draft complete; traceability and feedback pending.
-4. System architecture and UML — initial complete; refinements pending.
-5. Database design and validation — development milestone complete; production hardening remains pending.
-6. UI/UX design — initial design reported complete; final review pending.
-7. Frontend development — initial implementation reported; repository verification pending.
-8. Backend/REST API — seven initial endpoints implemented and tested; routing and administrative APIs remain pending.
-9. Location, map and ETA integration — backend distance and synthetic road routing verified; frontend integration pending.
-10. PWA and offline functionality — pending.
-11. Security and privacy implementation — pending.
-12. Software testing — pending.
-13. Deployment — pending.
-14. Final documentation and portfolio — pending.
+1. Project initiation and GitHub setup - completed.
+2. Preliminary research and feasibility - initial completed; further validation pending.
+3. SRS - draft completed; traceability pending.
+4. System architecture and UML - initial completed.
+5. Database design and validation - development milestone completed.
+6. UI/UX design - implemented; accessibility review pending.
+7. Frontend development - integrated prototype implemented.
+8. Backend REST API - eight endpoints implemented and tested.
+9. Location, map and ETA - local integration demonstrated.
+10. PWA - static offline fallback and recovery demonstrated.
+11. Security and privacy - development safeguards implemented; production hardening pending.
+12. Software testing - automated and local live integration verified; remaining regression testing pending.
+13. Deployment - local preview verified; production deployment pending.
+14. Documentation and portfolio - integration milestone documentation prepared.
 
 ## 16. Session handover maintenance
 

@@ -1,6 +1,6 @@
 # Abhoy Backend
 
-Express REST API foundation for the Abhoy emergency assistance platform. Development checkpoint: `44fd897`, December 11, 2026. Application package version: 0.1.0.
+Express REST API foundation for the Abhoy emergency assistance platform. Backend checkpoint: `d385500`; integrated application checkpoint: `5fd84b6`, December 21, 2026. Application package version: 0.1.0.
 
 ## Prerequisites
 
@@ -29,6 +29,7 @@ Set your own restricted account password in `.env`. Never commit or share the fi
 | DB_NAME | abhoy_dev |
 | DB_USER | abhoy_app for public; abhoy_demo_reader for demo |
 | DB_PASSWORD | Local secret; required |
+| ROUTING_MODE | disabled (default); osrm_demo for authorized local synthetic demonstrations |
 | DB_POOL_MAX | 5 (maximum permitted 10) |
 | DB_CONNECTION_TIMEOUT_MS | 5000 |
 | DB_IDLE_TIMEOUT_MS | 30000 |
@@ -87,7 +88,7 @@ backend/
     └── env.test.js
 ```
 
-Additional controller, route, service, repository, middleware, validator and utility folders are intended for later implementation; empty folders may not appear in Git.
+The implemented backend also contains controllers, repositories, services, validators and routing utilities. Inspect src/ and tests/ for the current complete module inventory.
 
 ## API status
 
@@ -102,7 +103,7 @@ Additional controller, route, service, repository, middleware, validator and uti
 | GET /api/hotlines | Implemented and tested (B13) |
 | GET /api/locations | Implemented and tested (B14) |
 
-See the [REST API contract v0.1](../docs/api/01-api-contract.md), pending frontend review. Administrative endpoints and GPS-based discovery are outside the current milestone.
+See the [REST API contract v0.1](../docs/api/01-api-contract.md), reviewed by Member 2; joint approval remains pending. Administrative endpoints and GPS-based discovery are outside the current milestone.
 
 ## Security and testing
 
@@ -114,7 +115,7 @@ Production TLS, extended outage and recovery testing, distributed rate limiting 
 
 ## Next task
 
-B15 - Integrate the verified REST APIs with the React frontend. Maintain the [development log](../docs/development-log.md) and [project context](../docs/PROJECT_CONTEXT.md) at each checkpoint.
+B15 frontend integration has been implemented and locally tested. Next: joint review, remaining security work and release preparation. Maintain the [development log](../docs/development-log.md) and [project context](../docs/PROJECT_CONTEXT.md) at each checkpoint.
 
 ## Route Estimation API
 
