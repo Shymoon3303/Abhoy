@@ -920,3 +920,15 @@ Next task: complete team review, remaining security and device checks, verified 
 - Original prototype safety boundaries remain active; public real data and calling disabled.
 - See docs/testing/05-local-completion-acceptance.md.
 - Next: resolve any device issues, complete team review and approve only the academic prototype. Production emergency use and deployment are separate.
+
+## Actual Android Device Acceptance - December 21, 2026
+
+- Device: CMF Phone 2 Pro.
+- Physical Android testing through USB reverse port forwarding.
+- Mobile public and admin interfaces verified.
+- GPS, manual location, native sharing and directory filters passed.
+- Bilingual interface and responsive orientations passed.
+- Admin authentication and logout passed.
+- Offline directory and connection recovery passed.
+- Functional checklist developer-confirmed.
+- iOS and production deployment remain unverified.

@@ -108,3 +108,15 @@ provider dataset, production authentication, hosting or team review is claimed.
 - Admin workflow and responsive UI developer-confirmed.
 - Actual mobile device testing and team review remain outstanding.
 - Production deployment and operational emergency use are not approved.
+
+## Actual Android Device Acceptance - December 21, 2026
+
+- Device: CMF Phone 2 Pro.
+- Physical Android testing through USB reverse port forwarding.
+- Mobile public and admin interfaces verified.
+- GPS, manual location, native sharing and directory filters passed.
+- Bilingual interface and responsive orientations passed.
+- Admin authentication and logout passed.
+- Offline directory and connection recovery passed.
+- Functional checklist developer-confirmed.
+- iOS and production deployment remain unverified.
