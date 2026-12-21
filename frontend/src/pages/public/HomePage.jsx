@@ -20,6 +20,7 @@ import LocationSelector, { dhakaAreas } from "../../components/features/Location
 import MapLocationPicker from "../../components/features/MapLocationPicker.jsx";
 import useMapOnlineStatus from "../../hooks/useMapOnlineStatus.js";
 
+import { LocationShare, OfflineDirectory } from "../../components/completion/CompletionTools.jsx";
 import "./HomePage.css";
 import "./HomeLocationMap.css";
 
@@ -234,6 +235,8 @@ export default function HomePage() {
             setLoading={setGpsBusy}
           />
 
+          <LocationShare key={JSON.stringify(selectedLocation)} location={selectedLocation} language={language} />
+
           <p className="hero-demo-note">
             {isBangla
               ? "নিশ্চিত করা সমর্থিত এলাকা দিয়ে পরীক্ষামূলক তালিকা ফিল্টার করা হয়। দূরত্বভিত্তিক অনুসন্ধান এখনো চালু হয়নি।"
@@ -332,6 +335,8 @@ export default function HomePage() {
         </div>
       </section>
 
+
+      <OfflineDirectory language={language} />
 
       {/* Trust and Safety Section */}
 

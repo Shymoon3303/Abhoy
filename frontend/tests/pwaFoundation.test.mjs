@@ -10,19 +10,19 @@ const recovery=readFileSync(new URL('pwa/offline-recovery-v2.js',root),'utf8');
 const origin='http://localhost:4173';
 const page=origin+'/pwa/offline-v2.html';
 const script=origin+'/pwa/offline-recovery-v2.js';
-const cacheName='abhoy-offline-static-v2';
+const cacheName='abhoy-offline-static-v3';
 function worker(){
   const listeners={},stored=new Map(),deleted=[],requests=[];
   const state={offline:false,invalid:false,invalidScript:false,claimed:false};
   const cache={put:async(key,response)=>stored.set(key,response),match:async key=>stored.get(key)?.clone()};
-  vm.runInNewContext(source,{URL,Response,fetch:async(input,options)=>{requests.push([input,options]);if(state.offline)throw Error('offline');if(input===page)return new Response(state.invalid?'wrong file':html,{headers:{'content-type':'text/html'}});if(input===script)return new Response(state.invalidScript?'wrong script':recovery,{headers:{'content-type':'application/javascript'}});return new Response('network page');},caches:{open:async name=>{assert.equal(name,cacheName);return cache;},keys:async()=>[cacheName,'abhoy-offline-static-v0','abhoy-offline-static-v1','another-app'],delete:async key=>deleted.push(key)},self:{location:{origin},clients:{claim:async()=>{state.claimed=true;}},addEventListener:(name,fn)=>listeners[name]=fn}});
+  vm.runInNewContext(source,{URL,Response,fetch:async(input,options)=>{requests.push([input,options]);if(state.offline)throw Error('offline');if(input===page)return new Response(state.invalid?'wrong file':html,{headers:{'content-type':'text/html'}});if(input===script)return new Response(state.invalidScript?'wrong script':recovery,{headers:{'content-type':'application/javascript'}});return new Response('network page');},caches:{open:async name=>{assert.equal(name,cacheName);return cache;},keys:async()=>[cacheName,'abhoy-offline-static-v0','abhoy-offline-static-v1','abhoy-offline-static-v2','another-app'],delete:async key=>deleted.push(key)},self:{location:{origin},clients:{claim:async()=>{state.claimed=true;}},addEventListener:(name,fn)=>listeners[name]=fn}});
   function run(name,req){let result;listeners[name]({request:req,waitUntil:p=>result=p,respondWith:p=>result=p});return result;}
   return {state,stored,deleted,requests,run};
 }
 const req=(path,over={})=>({url:new URL(path,origin).href,method:'GET',mode:'navigate',headers:new Headers(),...over});
 test('install stores exactly two reviewed static offline assets',async()=>{const w=worker();await w.run('install');assert.deepEqual([...w.stored.keys()],[page,script]);for(const [,options] of w.requests){assert.equal(options.credentials,'omit');assert.equal(options.redirect,'error');}});
 test('install fails closed when static document is wrong',async()=>{const w=worker();w.state.invalid=true;await assert.rejects(w.run('install'));assert.equal(w.stored.size,0);});
-test('activation deletes only own older cache namespace',async()=>{const w=worker();await w.run('activate');assert.deepEqual(w.deleted,['abhoy-offline-static-v0','abhoy-offline-static-v1']);assert.equal(w.state.claimed,true);});
+test('activation deletes only own older cache namespace',async()=>{const w=worker();await w.run('activate');assert.deepEqual(w.deleted,['abhoy-offline-static-v0','abhoy-offline-static-v1','abhoy-offline-static-v2']);assert.equal(w.state.claimed,true);});
 test('public online navigation uses network and does not cache response',async()=>{const w=worker();await w.run('install');assert.equal(await (await w.run('fetch',req('/hospitals'))).text(),'network page');assert.equal(w.requests.at(-1)[1].cache,'no-store');assert.equal(w.stored.size,2);});
 test('offline public navigation receives safe static fallback',async()=>{const w=worker();await w.run('install');w.state.offline=true;for(const path of ['/','/hotlines','/ambulances','/hospitals/12345678-1234-1234-1234-123456789abc'])assert.match(await (await w.run('fetch',req(path))).text(),/ABHOY_OFFLINE_STATIC_V2/);});
 test('admin, API, tile, query, unknown and cross-origin requests never intercepted',()=>{const w=worker();for(const path of ['/admin','/admin/login','/api/v1/hospitals','/assets/app.js','/hospitals?lat=23','/hospitals/unknown','https://tile.openstreetmap.org/1/2/3.png','//external.test/'])assert.equal(w.run('fetch',req(path)),undefined,path);});

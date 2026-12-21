@@ -86,3 +86,49 @@
   if (navigator.onLine === false) offline();
   else message('Connection unavailable. Try reconnecting, or wait for the network to return. / সংযোগ নেই। আবার চেষ্টা করুন বা সংযোগ ফেরার অপেক্ষা করুন।');
 })();
+
+// Read only explicitly saved, sanitized demo directory summaries. No network.
+(() => {
+  'use strict';
+  const status=document.getElementById('snapshot-status');
+  const controls=document.getElementById('snapshot-controls');
+  const query=document.getElementById('snapshot-query');
+  const kind=document.getElementById('snapshot-kind');
+  const results=document.getElementById('snapshot-results');
+  const clear=document.getElementById('snapshot-clear');
+  if(!status||!controls||!query||!kind||!results||!clear||typeof clear.addEventListener!=='function')return;
+  const key='abhoy.demo.directory.v1';
+  let snapshot=null;
+  const empty=()=>{snapshot=null;controls.hidden=true;results.replaceChildren();status.textContent='No usable saved directory / ব্যবহারযোগ্য সংরক্ষিত তালিকা নেই';};
+  function render(){
+    if(!snapshot)return;
+    if(Date.now()-snapshot.savedAt>=86400000 || Date.now()<snapshot.savedAt){empty();try{localStorage.removeItem(key);}catch{}return;}
+    const q=query.value.trim().toLowerCase();
+    const rows=snapshot.entries.filter(r=>(!kind.value||r.kind===kind.value)&&[r.name,r.bn,r.area,r.district].some(v=>v.toLowerCase().includes(q)));
+    results.replaceChildren();
+    const frag=document.createDocumentFragment();
+    for(const r of rows){
+      const li=document.createElement('li');
+      li.textContent=r.name+(r.bn?' / '+r.bn:'')+' — '+r.area+', '+r.district+' ('+r.kind+', demo)';
+      frag.append(li);
+    }
+    if(!rows.length){const li=document.createElement('li');li.textContent='No demo matches / কোনো ডেমো তথ্য নেই';frag.append(li);}
+    results.append(frag);
+    status.textContent=rows.length+' of '+snapshot.entries.length+' demo entries · Saved '+new Date(snapshot.savedAt).toLocaleString()+' · Not live information';
+  }
+  try{
+    const raw=localStorage.getItem(key);
+    if(!raw||raw.length>2000000){empty();}
+    else{
+      const s=JSON.parse(raw);
+      if(s.version!==1||!Number.isSafeInteger(s.savedAt)||!Array.isArray(s.entries)||s.entries.length>2000||
+        !s.entries.every(r=>r&&['hospital','ambulance'].includes(r.kind)&&['name','bn','area','district'].every(k=>typeof r[k]==='string'&&r[k].length<=200)&&Object.keys(r).length===5))throw Error('Invalid snapshot');
+      snapshot=s;controls.hidden=false;render();
+    }
+  }catch{empty();}
+  query.addEventListener('input',render);kind.addEventListener('change',render);
+  clear.addEventListener('click',()=>{try{localStorage.removeItem(key);empty();}catch{status.textContent='Could not remove stored copy';}});
+  window.addEventListener('storage',e=>{if(e.key===key||e.key===null)empty();});
+  window.addEventListener('focus',render);
+  setInterval(render,60000);
+})();

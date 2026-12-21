@@ -1,0 +1,12 @@
+.completion-tools{border:1px solid #c9dce6;border-radius:12px;background:white;padding:16px;margin:16px 0;color:#123c50;min-width:0}
+.completion-tools summary{font-weight:700;cursor:pointer;color:#075985}
+.completion-tools p{margin:8px 0;font-size:.92rem;line-height:1.55}
+.completion-tools textarea{width:100%;resize:vertical;border:1px solid #a8c5d3;border-radius:8px;padding:10px;font:inherit;color:inherit;background:#f5faff}
+.completion-check{display:flex;align-items:center;gap:8px;margin:12px 0}
+.completion-check input{width:20px;height:20px}
+.completion-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.completion-actions button,.completion-actions a{border:1px solid #075985;border-radius:8px;background:white;color:#075985;padding:10px 14px;min-height:44px;font:inherit;font-weight:650;text-decoration:none;cursor:pointer}
+.completion-actions button:first-child{background:#075985;color:white}
+.completion-actions button:disabled{opacity:.6;cursor:wait}
+.completion-tools :focus-visible{outline:3px solid #0891b2;outline-offset:3px}
+.completion-offline h2{font-size:1.25rem;margin:0}

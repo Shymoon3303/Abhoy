@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import { describe, it, expect } from 'vitest';
 import request from 'supertest';
 import app from '../src/app.js';
@@ -11,12 +12,12 @@ describe('opt-in admin HTTP contract',()=>{
  it('enforces login, role recheck, no-store, action validation and logout',async()=>{
   const password='a long synthetic password';
   const passwordHash=await hashPassword(password);
-  let active=true;const calls=[];
+  let active=true, changed=false;const calls=[];
   const pool={async query(sql,args){
    calls.push({sql,args});
    if(sql.includes('credential'))return {rows:args[0]==='demo@example.invalid'?[{id,name:'Demo',password_hash:passwordHash}]:[]};
    if(!active)throw Object.assign(new Error('Forbidden'),{code:'42501'});
-   return {rows:[{data:{id,providers:[]}}]};
+   return {rows:[{data:{id,providers:[],credential_version:changed?'changed':createHash('sha256').update(passwordHash).digest('hex')}}]};
   }};
   app.locals.adminRouter=createAdminRouter(pool);
   try{
@@ -35,6 +36,10 @@ describe('opt-in admin HTTP contract',()=>{
    expect(calls.some(c=>c.args[1]==='provider.review')).toBe(true);
    expect((await request(app).post('/api/admin/logout').set('Authorization',token).send({})).status).toBe(200);
    expect((await request(app).get('/api/admin/workspace').set('Authorization',token)).status).toBe(401);
+   res=await request(app).post('/api/admin/login').send({email:'demo@example.invalid',password});
+   changed=true;
+   expect((await request(app).get('/api/admin/workspace').set('Authorization','Bearer '+res.body.data.token)).status).toBe(401);
+   changed=false;
    res=await request(app).post('/api/admin/login').send({email:'demo@example.invalid',password});
    active=false;
    expect((await request(app).get('/api/admin/workspace').set('Authorization','Bearer '+res.body.data.token)).status).toBe(403);

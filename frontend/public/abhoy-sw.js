@@ -1,6 +1,6 @@
 /* ABHOY P2: only the reviewed offline notice and its reconnect script are cached. */
 const CACHE_PREFIX = 'abhoy-offline-static-';
-const CACHE_NAME = CACHE_PREFIX + 'v2';
+const CACHE_NAME = CACHE_PREFIX + 'v3';
 const OFFLINE_URL = new URL('/pwa/offline-v2.html', self.location.origin).href;
 const RECOVERY_URL = new URL('/pwa/offline-recovery-v2.js', self.location.origin).href;
 const UUID = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';

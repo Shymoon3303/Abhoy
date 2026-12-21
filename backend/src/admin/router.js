@@ -1,4 +1,5 @@
 import express from 'express';
+import {createHash} from 'node:crypto';
 import { rateLimit } from 'express-rate-limit';
 import { createSessions, verifyPassword } from './security.js';
 import { validateAction } from './contracts.js';
@@ -28,21 +29,24 @@ export function createAdminRouter(pool) {
       if(!await verifyPassword(password,actor?.password_hash)||!actor)
         return fail(res,401,'UNAUTHORIZED','Invalid credentials.');
       const user={id:actor.id,name:actor.name};
-      return ok(res,{token:sessions.issue(user),user});
+      return ok(res,{token:sessions.issue({...user,credentialVersion:createHash('sha256').update(actor.password_hash).digest('hex')}),user});
     } finally { pending--; }
   });
   router.use(async(req,res,next)=>{
     const token=req.get('Authorization')?.match(/^Bearer ([a-f0-9]{64})$/)?.[1];
     const actor=sessions.get(token);
     if(!actor) return fail(res,401,'UNAUTHORIZED','Sign in again.');
-    try { await pool.query('SELECT admin_demo.execute($1,$2,NULL,$3) AS data',[actor.id,'session',{}]); }
+    try {
+      const result=await pool.query('SELECT admin_demo.execute($1,$2,NULL,$3) AS data',[actor.id,'session',{}]);
+      if(result.rows[0]?.data?.credential_version!==actor.credentialVersion){sessions.revoke(token);return fail(res,401,'UNAUTHORIZED','Sign in again.');}
+    }
     catch(error) {
       if(error.code==='42501'){sessions.revoke(token);return fail(res,403,'FORBIDDEN','Access revoked.');}
       throw error;
     }
     req.adminActor=actor;req.adminToken=token;next();
   });
-  router.get('/session',(req,res)=>ok(res,req.adminActor));
+  router.get('/session',(req,res)=>ok(res,{id:req.adminActor.id,name:req.adminActor.name}));
   router.post('/logout',(req,res)=>{sessions.revoke(req.adminToken);return ok(res,{});});
   router.get('/workspace',async(req,res)=>{
     const result=await pool.query('SELECT admin_demo.execute($1,$2,NULL,$3) AS data',[req.adminActor.id,'list',{}]);

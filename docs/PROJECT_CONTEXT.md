@@ -1,6 +1,6 @@
 # ABHOY (অভয়) — Master Project Context
 
-**Living team handover document | Revision 2.7 | 2026-12-21**
+**Living team handover document | Revision 2.8 | 2026-12-21**
 
 ## 1. How to use this document
 
@@ -528,3 +528,12 @@ For team handovers and reviews, share the latest context, development log and re
 - Production deployment and operational emergency services remain unapproved.
 
 Next task: complete team review, remaining security and device checks, verified data approval and deployment preparation.
+
+## Local completion acceptance - December 21, 2026
+
+- Local completion package: enhanced synthetic admin data and review history, credential-change invalidation, location sharing and opt-in offline summary.
+- Application automated tests, SQL regression, live HTTP and browser checklist developer-confirmed.
+- Actual-device checklist outstanding.
+- Original prototype safety boundaries remain active; public real data and calling disabled.
+- See docs/testing/05-local-completion-acceptance.md.
+- Next: resolve any device issues, complete team review and approve only the academic prototype. Production emergency use and deployment are separate.
