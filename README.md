@@ -194,6 +194,23 @@ Both members are CSE undergraduates at Southeast University, Bangladesh.
 
 Shared decisions and pull requests require team coordination. Stable reviewed work belongs on `main`; ongoing development uses `feature/backend`, `feature/frontend` and `feature/integration`.
 
+## Frontend quality assurance
+
+| Latest recorded hospital directory audit | Result |
+|---|---:|
+| Lighthouse Performance | 92 |
+| Lighthouse Accessibility | 100 |
+| Lighthouse Best Practices | 100 |
+| Lighthouse SEO | 66 |
+| Cumulative Layout Shift | 0 |
+| Branding asset size reduction | 82.15% |
+| Manual accessibility and visual checks | 10/10 passed |
+
+These are local laboratory results. Search indexing remains
+intentionally restricted for the synthetic demonstration prototype.
+
+See the [Frontend Quality Assurance Report](docs/testing/03-frontend-quality-assurance-report.md).
+
 ## Next milestone
 
 Review the integrated prototype with both team members, complete outstanding regression and accessibility checks, and prepare a reviewed release. Production authentication, verified real data and secure deployment remain separate milestones.

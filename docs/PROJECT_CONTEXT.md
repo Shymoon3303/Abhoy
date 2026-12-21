@@ -1,6 +1,6 @@
 # ABHOY (অভয়) — Master Project Context
 
-**Living team handover document | Revision 2.4 | 2026-12-21**
+**Living team handover document | Revision 2.5 | 2026-12-21**
 
 ## 1. How to use this document
 
@@ -430,22 +430,44 @@ Status updated: December 21, 2026.
 - Admin workspace is a preview, not a secure administrative system.
 - Production HTTPS, database concurrency safety, authentication, authorization and deployment reviews remain pending.
 
+### Frontend quality improvement milestone
+
+- Date: December 21, 2026.
+- Quality improvement commit: c272223.
+- Frontend tests: 123 passed, 0 failed.
+- Previously verified backend tests: 102 passed.
+- Manual accessibility and visual checks: 10/10 passed (developer-confirmed).
+- Post-code-splitting PWA recovery verified.
+- Mobile and tablet layouts reviewed.
+- Hospital directory Lighthouse: Performance 92, Accessibility 100, Best Practices 100, SEO 66.
+- CLS reduced from 0.445 to 0 in updated audits.
+- Latest LCP: 3.2 seconds.
+- Branding asset reduced from 178796 to 31923 bytes (82.15 percent).
+- Application metadata and robots.txt corrected.
+- Search indexing remains intentionally restricted.
+- Ambulance route: 8.04 km straight-line, 12.32 km road, 16.2 minutes estimated driving time.
+- Production build passed.
+- Full accessibility compliance and production readiness are not claimed.
+
 ### Backup status
 
-- Previous verified Git bundle: Abhoy-API-Routing-20261221-000136.bundle.
-- Updated integration bundle and SHA256 checksum are planned after documentation and remote push.
-- Git bundles do not contain ignored .env files or PostgreSQL runtime data.
-- Same-drive backup does not protect against physical drive failure.
+- Verified bundle: Abhoy-Integration-20261221-011029.bundle.
+- Backup checkpoint: 91b9215.
+- Complete Git history and SHA256 checksum verified.
+- Updated quality milestone backup pending.
+- Git bundles exclude ignored .env files and PostgreSQL runtime data.
 
 ### Exact next development task
 
-1. Complete integration documentation and push feature/integration.
-2. Create and verify a fresh full-history Git bundle.
-3. Perform joint team review, post-optimization PWA regression, ambulance routing browser review, accessibility and cross-device verification.
-4. Merge through a reviewed pull request when approved.
-5. Develop secure administrative APIs and verified provider publication only after completing outstanding database and security requirements.
+1. Complete quality assurance documentation and push feature/integration.
+2. Create and verify an updated Git bundle.
+3. Complete remaining regression checks and joint team review.
+4. Review administrative requirements and database security.
+5. Design secure authentication and authorization.
+6. Implement privileged provider management APIs only after security requirements are met.
+7. Proceed with verified real data and reviewed deployment.
 
-Do not restart the project or assume production readiness. Preserve the integrated prototype and existing safety boundaries.
+Preserve the existing prototype, demo safety and location privacy requirements.
 
 ## 15. Overall roadmap
 
