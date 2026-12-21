@@ -1,6 +1,6 @@
 # ABHOY (অভয়) — Master Project Context
 
-**Living team handover document | Revision 2.9 | 2026-12-21**
+**Living team handover document | Revision 3.0 | 2026-12-21**
 
 ## 1. How to use this document
 
@@ -567,3 +567,22 @@ Next task: complete team review, remaining security and device checks, verified 
 - Member 2 independent acceptance and joint approval remain pending.
 
 Next task: joint review preparation and final pull request after both members approve.
+
+## Final Team Acceptance - December 21, 2026
+
+- Accepted application commit: 5a730824ad3b13cca1532b4014d7a1ed1125504f.
+- Member 1 and Member 2 individual reviews completed.
+- Joint functional review team-confirmed.
+- Final responsive UI improvements integrated from commit 7f8b110.
+- Final application regression: 243 passed, zero failed.
+- Nine database suites passed before the UI-only integration.
+- Final production build passed.
+- Integrated browser and responsive checks developer-confirmed.
+- Physical Android acceptance recorded previously.
+- Both team members approved the local academic MVP.
+- Report: docs/testing/07-final-team-acceptance.md.
+- Earlier pending review statements represent historical milestones.
+- Production hosting, real data approval and operational emergency services remain outside this acceptance.
+
+Next task: complete the reviewed merge into main,
+create a release tag and verify final milestone backups.

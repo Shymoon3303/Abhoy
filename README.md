@@ -4,7 +4,7 @@
 
 Connecting People to Emergency Assistance.
 
-![Status](https://img.shields.io/badge/Status-In%20Development-orange) ![Region](https://img.shields.io/badge/Region-Bangladesh-green)
+![Status](https://img.shields.io/badge/Status-Academic%20MVP%20Approved-brightgreen) ![Region](https://img.shields.io/badge/Region-Bangladesh-green)
 
 ## Project overview
 
@@ -14,7 +14,7 @@ This academic and portfolio prototype is not an operational emergency dispatch s
 
 ## Development status - December 21, 2026
 
-**Current milestone: Integrated local full-stack demonstration prototype.**
+**Current milestone: Team-approved local academic MVP.**
 
 | Area | Current status |
 |---|---|
@@ -22,15 +22,15 @@ This academic and portfolio prototype is not an operational emergency dispatch s
 | Requirements and architecture | Initial SRS, UML and database design completed |
 | Database | Nine migrations, restricted reader accounts and synthetic dataset validated |
 | Backend | Eight REST API endpoints implemented, including health and route estimation |
-| Frontend | Responsive bilingual public interface and development-only admin previews |
+| Frontend | Responsive bilingual public interface and authenticated local demo administration |
 | Integration | React connected to live local Express and PostgreSQL services |
 | Maps and routing | GPS distance, manual area selection and opt-in synthetic road routing |
-| PWA | Static offline fallback and automatic online recovery demonstrated |
+| PWA | Searchable opt-in offline demo directory and connection recovery verified |
 | Deployment | Local development and production-build preview verified; public deployment pending |
 
-Implementation checkpoint: `5fd84b6` on `feature/integration`.
+Accepted application checkpoint: `5a73082` on `feature/local-completion`.
 
-The integration branch combines backend checkpoint `d385500` and frontend checkpoint `c1a4864`. Team review and merge into main remain pending.
+The integration branch combines backend checkpoint `d385500` and frontend checkpoint `c1a4864`. Team review is completed. Final reviewed merge into main is pending.
 
 ## Product roadmap
 
@@ -71,7 +71,7 @@ flowchart TD
 | Testing | SQL, Vitest, Supertest, Node.js test runner | Integrated testing completed |
 | Version control | Git, GitHub | Active |
 
-Design priorities: mobile-first usability, accessible typography, clear emergency actions, consistent visual identity, fast loading, privacy and safe offline access. Final design and accessibility validation remain pending.
+Design priorities: mobile-first usability, accessible typography, clear emergency actions, consistent visual identity, fast loading, privacy and safe offline access. Final responsive and manual UI reviews were completed; full accessibility compliance is not asserted.
 
 ## Database and quality assurance
 
@@ -82,11 +82,14 @@ Design priorities: mobile-first usability, accessible typography, clear emergenc
 | Additional indexes | 18 |
 | Custom functions / triggers | 16 / 22 |
 | Public / demo directory views | 3 / 2 |
-| Synthetic hospitals / ambulance providers | 20 / 10 |
+| Last verified synthetic hospitals / ambulance providers | 21 / 11 |
 | Published public records | 0 |
 | Historical SQL test cases | 58 passed |
-| Latest automated backend tests | 102 passed |
-| Latest automated frontend tests | 123 passed |
+| Final automated backend tests | 104 passed |
+| Admin security tests | 7 passed |
+| Final automated frontend tests | 132 passed |
+| Total application regression | 243/243 passed |
+| Database regression suites | 9/9 passed |
 | Live full-stack integration checks | 12 passed |
 | Backend process outage checks | 3 passed |
 | Demo / public isolation checks | 7 / 9 passed |
@@ -95,7 +98,7 @@ SQL tests passed on the development database and again after same-server restora
 
 ## Getting started
 
-This repository is under active development. Review the relevant feature branch before setup. The backend requires a provisioned local PostgreSQL database and restricted reader account; do not run migrations or seed scripts blindly against an existing database.
+The local academic MVP has been approved by both team members. Review the relevant feature branch before setup. The backend requires a provisioned local PostgreSQL database and restricted reader account; do not run migrations or seed scripts blindly against an existing database.
 
 - [Backend development guide](backend/README.md)
 - [Frontend development guide](frontend/README.md)
@@ -213,7 +216,7 @@ See the [Frontend Quality Assurance Report](docs/testing/03-frontend-quality-ass
 
 ## Next milestone
 
-Review the integrated prototype with both team members, complete outstanding regression and accessibility checks, and prepare a reviewed release. Production authentication, verified real data and secure deployment remain separate milestones.
+Complete the reviewed merge into main, create the academic MVP release tag and verify final milestone backups. Production authentication, verified real data and secure deployment remain separate milestones.
 
 Project started December 5, 2026. Licensing remains subject to team review; no open-source license is asserted here.
 
@@ -232,3 +235,19 @@ External demo routing is disabled by default.
 An opt-in synthetic-only administration workspace is provided separately from
 the original preview. See [Local admin setup and acceptance checks](docs/admin/01-local-admin-workspace.md).
 Operational publication and production deployment remain disabled/unapproved.
+
+## Final Academic MVP Acceptance
+
+Both project members approved the integrated local
+academic MVP on December 21, 2026.
+
+- Final application regression: 243/243 passed.
+- Database regression: 9/9 suites passed before the UI-only merge.
+- Final production build: passed.
+- Integrated browser review: developer-confirmed.
+- Individual and joint team acceptance: completed.
+
+See the [Final Team Acceptance Report](docs/testing/07-final-team-acceptance.md).
+
+This milestone is limited to the local academic prototype.
+Production emergency service operation remains unapproved.
