@@ -226,22 +226,24 @@ export default function HomePage() {
             </span>
           </div>
 
-          <LocationSelector
-            language={language}
-            location={selectedLocation}
-            onLocationChange={setSelectedLocation}
-            mapActive={mapAvailable && mapConsent === true}
-            loading={gpsBusy}
-            setLoading={setGpsBusy}
-          />
+          <div className="hero-location-card">
+            <LocationSelector
+              language={language}
+              location={selectedLocation}
+              onLocationChange={setSelectedLocation}
+              mapActive={mapAvailable && mapConsent === true}
+              loading={gpsBusy}
+              setLoading={setGpsBusy}
+            />
 
-          <LocationShare key={JSON.stringify(selectedLocation)} location={selectedLocation} language={language} />
+            <LocationShare key={JSON.stringify(selectedLocation)} location={selectedLocation} language={language} />
 
-          <p className="hero-demo-note">
-            {isBangla
-              ? "নিশ্চিত করা সমর্থিত এলাকা দিয়ে পরীক্ষামূলক তালিকা ফিল্টার করা হয়। দূরত্বভিত্তিক অনুসন্ধান এখনো চালু হয়নি।"
-              : "Confirmed supported areas filter the demo directories. Distance-based discovery is not connected."}
-          </p>
+            <p className="hero-demo-note">
+              {isBangla
+                ? "নিশ্চিত করা সমর্থিত এলাকা দিয়ে পরীক্ষামূলক তালিকা ফিল্টার করা হয়। দূরত্বভিত্তিক অনুসন্ধান এখনো চালু হয়নি।"
+                : "Confirmed supported areas filter the demo directories. Distance-based discovery is not connected."}
+            </p>
+          </div>
 
         </div>
 
@@ -336,7 +338,9 @@ export default function HomePage() {
       </section>
 
 
-      <OfflineDirectory language={language} />
+      <div className="home-offline-tools">
+        <OfflineDirectory language={language} />
+      </div>
 
       {/* Trust and Safety Section */}
 
