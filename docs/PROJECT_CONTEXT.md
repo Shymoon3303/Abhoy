@@ -1,6 +1,6 @@
 # ABHOY (অভয়) — Master Project Context
 
-**Living team handover document | Revision 2.8 | 2026-12-21**
+**Living team handover document | Revision 2.9 | 2026-12-21**
 
 ## 1. How to use this document
 
@@ -533,7 +533,7 @@ Next task: complete team review, remaining security and device checks, verified 
 
 - Local completion package: enhanced synthetic admin data and review history, credential-change invalidation, location sharing and opt-in offline summary.
 - Application automated tests, SQL regression, live HTTP and browser checklist developer-confirmed.
-- Actual-device checklist outstanding.
+- Actual-device review was initially outstanding; physical Android acceptance was subsequently recorded below.
 - Original prototype safety boundaries remain active; public real data and calling disabled.
 - See docs/testing/05-local-completion-acceptance.md.
 - Next: resolve any device issues, complete team review and approve only the academic prototype. Production emergency use and deployment are separate.
@@ -549,3 +549,21 @@ Next task: complete team review, remaining security and device checks, verified 
 - Offline directory and connection recovery passed.
 - Functional checklist developer-confirmed.
 - iOS and production deployment remain unverified.
+
+## Member 1 Individual Acceptance - December 21, 2026
+
+- Reviewer: Md. Tayamul Islam Shymoon.
+- Reviewed commit: 856c8d457664a4d508d48bbb59969b81da30b6d9.
+- Application regression: 243/243 passed.
+- Database regression: nine suites passed.
+- Production build and live HTTP regression passed.
+- Administrative review developer-confirmed.
+- Development safety, privacy and credential rotation confirmed by reviewer.
+- Demo directory preserved: 21 hospitals and 11 ambulance providers.
+- All published public directory counts remain zero.
+- Git bundle and database archive verified with SHA256 checks.
+- Member 1 decision: APPROVED for the local academic MVP.
+- See docs/testing/06-shymoon-individual-acceptance.md.
+- Member 2 independent acceptance and joint approval remain pending.
+
+Next task: joint review preparation and final pull request after both members approve.
