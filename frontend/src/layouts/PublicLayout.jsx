@@ -1,5 +1,5 @@
 import { useState, Suspense } from "react";
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
@@ -12,6 +12,8 @@ export default function PublicLayout({
   onLanguageChange,
 }) {
   const isBangla = language === "bn";
+  const { pathname } = useLocation();
+  const isDirectoryPage = /^\/(hospitals|ambulances)\/?$/i.test(pathname);
 
   // Session-only location: never persist or log precise coordinates.
   const [selectedLocation, setSelectedLocation] = useState(null);
@@ -38,7 +40,7 @@ export default function PublicLayout({
 
       <main
         id="main-content"
-        className="public-main"
+        className={isDirectoryPage ? "public-main public-main-directory" : "public-main"}
         tabIndex={-1}
       >
         <Suspense fallback={

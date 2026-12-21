@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Info } from "lucide-react";
-import abhoyEmblem from "../../assets/branding/abhoy-emblem.png";
+import abhoyEmblem from "../../assets/branding/abhoy-emblem-web.png";
 import "./Footer.css";
 
 const quickLinks = [

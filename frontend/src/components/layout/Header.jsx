@@ -1,6 +1,6 @@
 import { NavLink, Link } from "react-router-dom";
 import { Languages } from "lucide-react";
-import abhoyEmblem from "../../assets/branding/abhoy-emblem.png";
+import abhoyEmblem from "../../assets/branding/abhoy-emblem-web.png";
 import "./Header.css";
 
 const navigation = [

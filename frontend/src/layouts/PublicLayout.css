@@ -55,3 +55,9 @@
     padding-top: var(--space-lg);
   }
 }
+
+/* Reserve directory space during asynchronous page loading. */
+.public-main-directory {
+  min-height: 100vh;
+  min-height: 100svh;
+}

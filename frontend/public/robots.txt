@@ -1,0 +1,4 @@
+# ABHOY development prototype
+# Public search indexing is not intended.
+User-agent: *
+Disallow: /
