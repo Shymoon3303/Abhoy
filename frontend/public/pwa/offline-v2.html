@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#075985">
+<title>ABHOY | Offline</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<script defer src="/pwa/offline-recovery-v2.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5faff;color:#0c354b;font:16px/1.6 system-ui,sans-serif}header{padding:18px 24px;background:#075985;color:white;font-weight:700;letter-spacing:.02em}main{max-width:660px;margin:40px auto;padding:0 18px}article{border:1px solid #c6dae8;background:white;border-radius:16px;padding:clamp(20px,5vw,38px)}h1{font-size:clamp(1.6rem,5vw,2.2rem);line-height:1.2;margin:0 0 16px}h2{font-size:1.15rem;margin-top:28px}p{margin:12px 0}.notice{border-left:4px solid #075985;background:#e0f2fe;padding:12px 16px}a{display:inline-block;margin-top:16px;background:#075985;color:white;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:650}a:focus-visible{outline:3px solid #0891b2;outline-offset:4px}footer{font-size:.9rem;color:#425d70;margin-top:24px}
+input,select,button{display:block;width:100%;font:inherit;padding:10px;margin:6px 0 12px;border:1px solid #9dbaca;border-radius:8px;background:white;color:#0c354b}button{cursor:pointer}li{overflow-wrap:anywhere;padding:8px 0;border-bottom:1px solid #dbe7ee} :focus-visible{outline:3px solid #0891b2;outline-offset:3px}
+</style>
+</head>
+<body>
+<header>ABHOY <span lang="bn">অভয়</span></header>
+<main><article>
+<h1>Connection unavailable</h1>
+<p class="notice">Offline fallback · Synthetic directory only; never use for real emergencies.</p>
+<p>Search your explicitly saved demonstration directory below. Maps, live data and emergency calling are unavailable offline.</p>
+<p>If you need urgent help, use a working phone or seek assistance from people nearby. Do not wait for this website to reconnect.</p>
+<section lang="bn"><h2>ইন্টারনেট সংযোগ নেই বা সাইটে পৌঁছানো যাচ্ছে না</h2><p>শুধু আপনার সংরক্ষিত ডেমো তালিকা দেখা যাবে। মানচিত্র ও হালনাগাদ তথ্যের জন্য ইন্টারনেট প্রয়োজন। জরুরি প্রয়োজনে সচল ফোন বা আশপাশের মানুষের সাহায্য নিন।</p></section>
+<section aria-labelledby="saved-title"><h2 id="saved-title">Saved demo directory / সংরক্ষিত ডেমো তালিকা</h2>
+<p id="snapshot-status" role="status">No saved directory / সংরক্ষিত তালিকা নেই</p>
+<div id="snapshot-controls" hidden><label for="snapshot-query">Search name or area / নাম বা এলাকা</label><input id="snapshot-query" type="search" maxlength="200">
+<label for="snapshot-kind">Category / বিভাগ</label><select id="snapshot-kind"><option value="">All / সব</option><option value="hospital">Hospitals / হাসপাতাল</option><option value="ambulance">Ambulances / অ্যাম্বুলেন্স</option><option value="hotline">Hotlines / হটলাইন</option></select>
+<ul id="snapshot-results"></ul></div><button id="snapshot-clear" type="button">Remove saved copy / কপি মুছুন</button></section>
+<p id="recovery-status" role="status" aria-live="polite">The page will try to reconnect when your network returns. / ইন্টারনেট ফিরলে আবার চেষ্টা করা হবে।</p>
+<a id="retry-link" href="/">Try reconnecting · <span lang="bn">আবার চেষ্টা করুন</span></a>
+<footer>ABHOY development prototype · No live availability or verified directory information is shown here.</footer>
+</article></main>
+<!-- ABHOY_OFFLINE_STATIC_V2 -->
+</body></html>

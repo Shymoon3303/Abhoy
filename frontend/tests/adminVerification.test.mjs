@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {loadVerificationPreview,filterVerification,summarizeVerification,reviewStatus} from '../src/utils/adminVerification.mjs';
+const row=(id,extra={})=>({id,name_en:`Demo ${id}`,name_bn:'ডেমো',area:'Mirpur',verification_status:'PENDING_VERIFICATION',is_demo:true,calling_enabled:false,...extra});
+const resp=(rows)=>({success:true,data:rows,meta:{data_mode:'demo',pagination:{page:1,limit:100,total:rows.length,total_pages:Math.ceil(rows.length/100)}}});
+const svc=(h=[],a=[],l=[])=>({getHospitals:async()=>resp(h),getAmbulances:async()=>resp(a),getHotlines:async()=>resp(l)});
+test('aggregates all demo categories with unique type keys',async()=>{const r=await loadVerificationPreview(svc([row('1')],[row('1')],[row('1')]));assert.equal(r.length,3);assert.equal(new Set(r.map(x=>x.key)).size,3);});
+test('counts known and unknown statuses separately',async()=>{const r=await loadVerificationPreview(svc([row('1'),row('2',{verification_status:'VERIFIED'}),row('3',{verification_status:'NEEDS_REVERIFICATION'}),row('4',{verification_status:null})]));assert.deepEqual(summarizeVerification(r),{PENDING_VERIFICATION:1,NEEDS_REVERIFICATION:1,VERIFIED:1,UNKNOWN:1});});
+test('unknown status never becomes verified',()=>{for(const s of [null,'verified','constructor','UNKNOWN',''])assert.equal(reviewStatus(s),'UNKNOWN');});
+test('filters category and status and Bengali search',async()=>{const r=await loadVerificationPreview(svc([row('1')],[row('2',{verification_status:'VERIFIED'})]));assert.equal(filterVerification(r,{kind:'ambulances',status:'VERIFIED',q:'ডেমো'}).length,1);assert.equal(filterVerification(r,{kind:'hospitals',status:'VERIFIED'}).length,0);});
+test('filters area case-insensitively without mutation',async()=>{const r=await loadVerificationPreview(svc([row('2'),row('1')]));assert.deepEqual(filterVerification(r,{q:' MIRPUR '}).map(x=>x.id),['1','2']);assert.equal(r[0].id,'2');});
+test('rejects entire queue on one directory error',async()=>{await assert.rejects(loadVerificationPreview({...svc([row('1')]),getHotlines:async()=>{throw Error('offline');}}));});
+test('rejects callable or non-demo data',async()=>{for(const extra of [{calling_enabled:true},{is_demo:false}])await assert.rejects(loadVerificationPreview(svc([row('1',extra)])));});
+test('empty queue yields zero counts',async()=>{assert.deepEqual(summarizeVerification(await loadVerificationPreview(svc())),{PENDING_VERIFICATION:0,NEEDS_REVERIFICATION:0,VERIFIED:0,UNKNOWN:0});});
+test('does not expose evidence or contact fields from public adapter',async()=>{const [r]=await loadVerificationPreview(svc([row('1',{source_url:'not exposed',public_phone:'not exposed'})]));assert.equal(Object.hasOwn(r,'source_url'),false);assert.equal(Object.hasOwn(r,'public_phone'),false);});
+test('rejects duplicate hotline IDs',async()=>assert.rejects(loadVerificationPreview(svc([],[],[row('1'),row('1')]))));

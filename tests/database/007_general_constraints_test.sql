@@ -8,6 +8,17 @@ BEGIN;
 
 SET LOCAL ROLE abhoy_owner;
 
+-- Default: strict pristine seed assertions; opt in for the existing mutable local demo.
+\if :{?mutable_demo}
+\else
+\set mutable_demo false
+\endif
+\if :mutable_demo
+SELECT set_config('abhoy.mutable_demo', 'true', true);
+\else
+SELECT set_config('abhoy.mutable_demo', 'false', true);
+\endif
+
 DO $$
 DECLARE
     v_user UUID;
@@ -220,6 +231,40 @@ BEGIN
         'PASS TC-DB-55: Bangla Unicode storage verified';
 
 
+    -- TC-DB-56: Check the original seed identities even if admin-added rows exist.
+    IF current_setting('abhoy.mutable_demo', true) = 'true' THEN
+        IF (SELECT COUNT(*) FROM locations) <> 10
+           OR (SELECT COUNT(*) FROM ambulance_types) <> 3
+           OR (SELECT COUNT(*) FROM provider_ambulance_types) <> 10
+           OR (SELECT COUNT(*) FROM service_providers WHERE provider_type='HOSPITAL') <> (SELECT COUNT(*) FROM hospitals)
+           OR (SELECT COUNT(*) FROM service_providers WHERE provider_type='AMBULANCE') <> (SELECT COUNT(*) FROM ambulance_providers)
+           OR (SELECT COUNT(*) FROM service_providers) <>
+               ((SELECT COUNT(*) FROM hospitals) + (SELECT COUNT(*) FROM ambulance_providers))
+        THEN RAISE EXCEPTION 'FAIL TC-DB-56: Mutable dataset structural counts inconsistent'; END IF;
+
+        IF EXISTS (
+          WITH areas(area) AS (
+            VALUES ('Dhanmondi'),('Mirpur'),('Uttara'),('Gulshan'),('Banani'),
+                   ('Rampura'),('Badda'),('Mohammadpur'),('Motijheel'),('Tejgaon')
+          ), expected AS (
+            SELECT area, 'HOSPITAL' AS kind,
+                   'ABHOY DEMO Hospital - ' || area || ' ' || LPAD(n::text,2,'0') AS name
+            FROM areas CROSS JOIN generate_series(1,2) AS n
+            UNION ALL
+            SELECT area, 'AMBULANCE', 'ABHOY DEMO Ambulance - ' || area FROM areas
+          )
+          SELECT 1 FROM expected e WHERE (
+            SELECT COUNT(*) FROM service_providers p
+            JOIN locations l USING(location_id)
+            WHERE p.provider_type=e.kind AND p.name_en=e.name AND l.area=e.area AND l.district='Dhaka'
+              AND p.name_bn IS NOT NULL AND p.name_bn ~ U&'[\0980-\09FF]'
+              AND p.name_en ~ '^[ -~]+$'
+              AND ((e.kind='HOSPITAL' AND EXISTS(SELECT 1 FROM hospitals h WHERE h.provider_id=p.provider_id))
+                OR (e.kind='AMBULANCE' AND EXISTS(SELECT 1 FROM provider_ambulance_types a WHERE a.provider_id=p.provider_id)))
+          ) <> 1
+        ) THEN RAISE EXCEPTION 'FAIL TC-DB-56: Missing, duplicate or incomplete original seed record'; END IF;
+        RAISE NOTICE 'PASS TC-DB-56: Original 30 bilingual seed identities retained; mutable demo supported';
+    ELSE
     -- TC-DB-56: Synthetic dataset completeness.
 
     IF (SELECT COUNT(*) FROM locations) <> 10
@@ -252,6 +297,8 @@ BEGIN
         'PASS TC-DB-56: Complete bilingual dataset';
 
 
+    END IF;
+
     -- TC-DB-57: Synthetic dataset safety.
 
     IF EXISTS (
@@ -260,8 +307,8 @@ BEGIN
         WHERE is_demo = FALSE
            OR is_published = TRUE
            OR public_phone IS NOT NULL
-           OR verification_status <>
-               'PENDING_VERIFICATION'
+           OR (current_setting('abhoy.mutable_demo', true) IS DISTINCT FROM 'true'
+               AND verification_status <> 'PENDING_VERIFICATION')
            OR name_en NOT LIKE 'ABHOY DEMO%'
     ) THEN
 

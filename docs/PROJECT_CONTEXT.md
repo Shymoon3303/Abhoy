@@ -1,6 +1,6 @@
 # ABHOY (অভয়) — Master Project Context
 
-**Living team handover document | Revision 1.3 (proposed) | 2026-12-10**
+**Living team handover document | Revision 3.0 | 2026-12-21**
 
 ## 1. How to use this document
 
@@ -118,8 +118,8 @@ Live traffic ETA, facility availability, partnerships, analytics and nationwide 
 | Routing | OSRM or authorized equivalent |
 | Location | Browser Geolocation API |
 | Sharing | Web Share API with fallback to be designed |
-| PWA | vite-plugin-pwa, Web App Manifest, Service Worker, Cache Storage |
-| Testing | Vitest and Supertest planned; 58 SQL database tests implemented |
+| PWA | Web App Manifest, custom Service Worker, Cache Storage |
+| Testing | Vitest and Supertest implemented; 102 backend tests, 123 frontend tests and 58 historical SQL tests passed |
 | Diagrams | PlantUML editable `.puml` sources plus rendered images |
 | Version control | Git, GitHub, Conventional Commits |
 
@@ -154,7 +154,7 @@ Potential sources: Bangladesh Police hotline page, DGHS Facility Registry, offic
 
 Verification statuses: `VERIFIED`, `PENDING_VERIFICATION`, `NEEDS_REVERIFICATION`. Keep verification distinct from availability. Collect source and date, cross-check, review, publish approved records, periodically reverify. Proposed pilot: 20 synthetic hospitals, 10 synthetic ambulance providers, and separately verified official hotline information; counts can be adjusted.
 
-Primary research plan: anonymous voluntary adult survey, exploratory convenience sample of 20–30 respondents, initial Dhaka focus, no names/email/phone/medical histories/precise locations. Aggregate findings only. Questionnaire prepared; no responses collected or analyzed yet. User validation remains pending.
+Primary research plan: anonymous voluntary adult survey, exploratory convenience sample of 20–30 respondents, initial Dhaka focus, no names/email/phone/medical histories/precise locations. Aggregate findings only. Questionnaire prepared. Twelve initial responses were collected on December 5-6, 2026. Preliminary analysis indicates positive interest, but the sample is small and limited to respondents aged 18-25. Further data collection and formal requirements validation remain pending.
 
 ## 10. Repository structure and documentation index
 
@@ -334,7 +334,7 @@ Day 01 verified Git output:
 - Fresh-server recovery and cluster role reconstruction remain untested.
 - Backup remains on the same physical-drive failure domain.
 
-Latest verified repository baseline before the Session 02 commit: 09aa368. Database milestone commit 5a9ac3b and tag phase05-database-validated were successfully pushed to GitHub. Final Git bundle verification remains pending.
+Latest verified repository baseline before the Session 02 commit: 09aa368. Database milestone commit 5a9ac3b and tag phase05-database-validated were successfully pushed to GitHub. Final Git bundle was successfully verified on December 5, 2026. It contains complete Git history through commit 6077181 and both milestone tags. A SHA256 checksum was saved.
 
 Never commit database dumps, role passwords or environment secrets.
 
@@ -342,78 +342,247 @@ Use `git status`, review `git diff --cached`, commit and push at meaningful mile
 
 ## 14. Current status and exact next action
 
-Status updated: December 10, 2026.
-Database milestone recorded on December 5, 2026; Member 2 onboarding verified in the December 9 session.
+Status updated: December 21, 2026.
 
-Initial milestones 1-4 have been completed at draft/foundation level. Phase 05 development database implementation and automated regression validation have been completed.
+### Latest additive local admin package (December 21, 2026)
 
-Phase 05 documentation and repository synchronization were completed. Final Git bundle verification remains unconfirmed in the available records; verify before closing the backup checkpoint.
+- Source baseline: af11bba0c19112409491e71449e663303818b00f; ZIP comment verified.
+- Quality bundle Abhoy-Quality-20261221-112543.bundle user-verified; 2,847,677 bytes; 11 refs; checksum matched.
+- New opt-in local authenticated /admin/live and synthetic-only administration API.
+- Separate restricted DB role and functions; existing public data boundaries preserved.
+- Synthetic provider create/edit/review, internal hotline drafts, reports and audit are implemented in the package.
+- Backend 104 tests, separate admin security 5 tests, frontend 126 tests passed.
+- Both frontend builds passed; PGlite embedded PostgreSQL 19 smoke experiment passed (database-name guard adapted only in the experiment).
+- The live Windows PostgreSQL migration, original SQL regression suites on that server, visual/browser and concurrency checks remain pending.
+- Operational publishing, calls, verified real data, production authentication/deployment and broader SRS work remain out of scope for this package.
+- Exact next task: apply package only on separate branch from verified baseline; follow docs/admin/01-local-admin-workspace.md; verify SQL and browser before committing or merging.
 
-### Member 2 onboarding — Task 1
+Earlier sections below describe historical checkpoints; this subsection supersedes their current-status statements.
 
-- Git and GitHub repository access: confirmed.
-- Repository cloned and opened in VS Code: confirmed.
-- Local repository and origin verified: confirmed.
-- `feature/frontend` created and pushed to GitHub: confirmed.
-- Project context, charter, software requirements, system design and database design review: completion not yet confirmed.
-- Review the use case, user flow, system architecture and sequence diagrams before completing Task 1.
-- No frontend implementation or pull request is required for this onboarding task.
+### Verified integration checkpoints
 
-### Application implementation status
+- Backend branch: feature/backend, commit d385500.
+- Frontend branch: feature/frontend, commit c1a4864.
+- Integration merge commit: d1eb6b9.
+- Integrated implementation commit: 5fd84b6.
+- Development branch: feature/integration.
+- Implementation working tree was clean after commit.
+- Team review, remote integration push and main merge remain pending.
 
-- Frontend: not implemented.
-- Backend REST API: not implemented.
-- UI/UX design: pending.
-- Maps, routing and GPS integration: pending.
-- Authentication and administrative workflows: pending.
-- PWA and offline functionality: pending.
-- Real emergency directory: not populated.
-- Primary user research: pending.
-- Production deployment: not started.
+### Member 1 - Backend and Integration
+
+- Completed nine development database migrations.
+- PostgreSQL demo and public reader roles isolated.
+- Eight REST API endpoints implemented and tested.
+- Backend automated tests: 102 passed across 10 suites.
+- Historical SQL tests: 58 passed.
+- Frontend HTTP adapter implemented.
+- Explicit mock/API mode selection implemented.
+- API failures do not fall back to mock records.
+- Live HTTP integration: 7/7 passed.
+- Comprehensive full-stack integration: 12/12 passed.
+- Backend process outage: 3/3 passed.
+- Hospital records recovered after server restart.
+- 20 demo hospitals, 10 demo ambulances and 10 supported areas.
+- Zero published real directory records.
+- All synthetic provider calling remains disabled.
+
+### Member 2 - Frontend
+
+- Responsive bilingual public interface implemented.
+- Ocean Blue and Cyan design system integrated.
+- Homepage, hospital, ambulance and hotline pages implemented.
+- Shared location selection and map preview implemented.
+- Development-only administration workspace previews implemented.
+- Administrative authentication and writes are not implemented.
+- Frontend baseline suite: 99 tests passed.
+- Integration added 24 tests.
+- Latest frontend suite: 123 passed, 0 failed.
+
+### Location and routing
+
+- Precise GPS and map pin coordinates remain session-only.
+- Reverse geocoding provides approximate locality information.
+- Incorrect GPS area can be dismissed without discarding coordinates.
+- Unsupported manual areas are identified in the selection interface.
+- No automatic parent-area inference.
+- Straight-line distance available through local backend calculation.
+- Opt-in OSRM road routing is restricted to supported synthetic area origins.
+- Browser hospital route demonstration: 7.41 km straight-line, 10.70 km road, 15.2 minutes estimated driving time.
+- Route visualization demonstrated successfully.
+- External routing was disabled after live testing.
+- No live traffic, dispatch, tracking or ambulance arrival prediction.
+
+### PWA and resilience
+
+- Custom Service Worker registers in production-build preview.
+- Reviewed static offline assets are cached.
+- Frontend does not cache API responses, credentials, GPS or map tiles.
+- Service Worker activation verified in browser.
+- Offline fallback and automatic online recovery were user-confirmed.
+- Backend outage produces a controlled unavailable response.
+- Integrated PWA build uses pwa-local mode.
+- Final PWA regression after route-based code splitting remains pending.
+
+### Performance and portability
+
+- Lazy loading implemented for public pages.
+- Initial JavaScript entry chunk reduced from 519.58 kB to 284.04 kB.
+- Entry chunk reduction: approximately 45.33 percent.
+- Other modules remain separate; total download size was not measured.
+- Production build completed without the previous oversized chunk warning.
+- EmergencyBanner component import casing corrected.
+- Hospital page operation confirmed after optimization and backend restart.
+- Full Linux portability and cross-device validation remain pending.
+
+### Research and production limitations
+
+- Preliminary survey: 12 responses; formal analysis and broader validation pending.
+- Real emergency provider and hotline information is unverified and unpublished.
+- Public directory integration model exists; frontend currently accepts demo API mode only.
+- Directory proximity ranking, verified street address lookup and precise-coordinate external road routing are not implemented.
+- No operational emergency calling, accounts, booking, dispatch or provider tracking.
+- Admin workspace is a preview, not a secure administrative system.
+- Production HTTPS, database concurrency safety, authentication, authorization and deployment reviews remain pending.
+
+### Frontend quality improvement milestone
+
+- Date: December 21, 2026.
+- Quality improvement commit: c272223.
+- Frontend tests: 123 passed, 0 failed.
+- Previously verified backend tests: 102 passed.
+- Manual accessibility and visual checks: 10/10 passed (developer-confirmed).
+- Post-code-splitting PWA recovery verified.
+- Mobile and tablet layouts reviewed.
+- Hospital directory Lighthouse: Performance 92, Accessibility 100, Best Practices 100, SEO 66.
+- CLS reduced from 0.445 to 0 in updated audits.
+- Latest LCP: 3.2 seconds.
+- Branding asset reduced from 178796 to 31923 bytes (82.15 percent).
+- Application metadata and robots.txt corrected.
+- Search indexing remains intentionally restricted.
+- Ambulance route: 8.04 km straight-line, 12.32 km road, 16.2 minutes estimated driving time.
+- Production build passed.
+- Full accessibility compliance and production readiness are not claimed.
+
+### Backup status
+
+- Verified bundle: Abhoy-Integration-20261221-011029.bundle.
+- Backup checkpoint: 91b9215.
+- Complete Git history and SHA256 checksum verified.
+- Updated quality milestone backup pending.
+- Git bundles exclude ignored .env files and PostgreSQL runtime data.
 
 ### Exact next development task
 
-Confirm the Phase 05 Git checkpoint and backup. Member 2 should finish Task 1 (documentation and diagram review) and then begin Task 2 (UI/UX planning) with Member 1.
+1. Complete quality assurance documentation and push feature/integration.
+2. Create and verify an updated Git bundle.
+3. Complete remaining regression checks and joint team review.
+4. Review administrative requirements and database security.
+5. Design secure authentication and authorization.
+6. Implement privileged provider management APIs only after security requirements are met.
+7. Proceed with verified real data and reviewed deployment.
 
-Begin Phase 06 - UI/UX Design.
-
-Step 100: Review the approved requirements, branding direction and existing user-flow diagrams. Define the initial mobile-first information architecture and screen inventory before creating wireframes.
-
-Planned Phase 06 work:
-
-1. Define screen inventory and navigation.
-2. Establish accessible bilingual design tokens.
-3. Prepare low-fidelity mobile wireframes.
-4. Design the emergency-oriented home screen.
-5. Design hospital and ambulance discovery screens.
-6. Design map and service detail interfaces.
-7. Design loading, empty, offline and error states.
-8. Review emergency usability and accessibility.
-9. Prepare desktop layouts and reusable components.
-
-No frontend or backend feature should be marked implemented merely because a design exists.
-
-Before enabling administrative database writes, resolve the outstanding database safety items in Section 11.
+Preserve the existing prototype, demo safety and location privacy requirements.
 
 ## 15. Overall roadmap
 
-1. Project initiation and GitHub setup — initial complete.
-2. Preliminary research and feasibility — initial complete; actual user/provider validation pending.
-3. SRS — draft complete; traceability and feedback pending.
-4. System architecture and UML — initial complete; refinements pending.
-5. Database design and validation — development milestone complete; production hardening remains pending.
-6. UI/UX design — team onboarding and requirements review underway; design deliverables pending.
-7. Frontend development — pending.
-8. Backend/REST API — pending.
-9. Location, map and ETA integration — pending.
-10. PWA and offline functionality — pending.
-11. Security and privacy implementation — pending.
-12. Software testing — pending.
-13. Deployment — pending.
-14. Final documentation and portfolio — pending.
+1. Project initiation and GitHub setup - completed.
+2. Preliminary research and feasibility - initial completed; further validation pending.
+3. SRS - draft completed; traceability pending.
+4. System architecture and UML - initial completed.
+5. Database design and validation - development milestone completed.
+6. UI/UX design - implemented; accessibility review pending.
+7. Frontend development - integrated prototype implemented.
+8. Backend REST API - eight endpoints implemented and tested.
+9. Location, map and ETA - local integration demonstrated.
+10. PWA - static offline fallback and recovery demonstrated.
+11. Security and privacy - development safeguards implemented; production hardening pending.
+12. Software testing - automated and local live integration verified; remaining regression testing pending.
+13. Deployment - local preview verified; production deployment pending.
+14. Documentation and portfolio - integration milestone documentation prepared.
 
 ## 16. Session handover maintenance
 
 At the end of each session update this file with the date, completed tasks, verified evidence, files changed, latest checkpoint commit, backup status, decisions, blockers, unfinished tests and exact next task. Update the development log with chronological history and README with truthful public status. Keep this context concise enough to read in a fresh chat while linking detailed source documents. A context commit cannot contain its own final hash in advance; record the preceding verified checkpoint and use `git log -1` for the actual current commit.
 
 For team handovers and reviews, share the latest context, development log and relevant source files through authorized channels. Private repository links require appropriate access. Share only sanitized files and never disclose secrets, ignored private data or credentials.
+
+## Local Admin Integration and Acceptance - December 21, 2026
+
+- Development branch: feature/final-development.
+- Application tests: 235 passed, 0 failed.
+- Original database tests: 58 passed, 0 failed.
+- Admin database migration and smoke test passed.
+- Production build passed on Windows.
+- Administrator login and logout confirmed in browser.
+- Hospital and ambulance creation and editing confirmed.
+- Synthetic verification and reverification confirmed.
+- Hotline draft review and archive confirmed.
+- Report resolution and audit history confirmed.
+- Final demo directory: 21 hospitals and 11 ambulances.
+- Published real hospitals, ambulances and hotlines: zero.
+- Original 30 synthetic providers preserved; two QA records added.
+- Pre-admin database backup and SHA256 verified.
+- Browser functional checks developer-confirmed.
+- Local synthetic administration milestone completed.
+- Production deployment and operational emergency services remain unapproved.
+
+Next task: complete team review, remaining security and device checks, verified data approval and deployment preparation.
+
+## Local completion acceptance - December 21, 2026
+
+- Local completion package: enhanced synthetic admin data and review history, credential-change invalidation, location sharing and opt-in offline summary.
+- Application automated tests, SQL regression, live HTTP and browser checklist developer-confirmed.
+- Actual-device review was initially outstanding; physical Android acceptance was subsequently recorded below.
+- Original prototype safety boundaries remain active; public real data and calling disabled.
+- See docs/testing/05-local-completion-acceptance.md.
+- Next: resolve any device issues, complete team review and approve only the academic prototype. Production emergency use and deployment are separate.
+
+## Actual Android Device Acceptance - December 21, 2026
+
+- Device: CMF Phone 2 Pro.
+- Physical Android testing through USB reverse port forwarding.
+- Mobile public and admin interfaces verified.
+- GPS, manual location, native sharing and directory filters passed.
+- Bilingual interface and responsive orientations passed.
+- Admin authentication and logout passed.
+- Offline directory and connection recovery passed.
+- Functional checklist developer-confirmed.
+- iOS and production deployment remain unverified.
+
+## Member 1 Individual Acceptance - December 21, 2026
+
+- Reviewer: Md. Tayamul Islam Shymoon.
+- Reviewed commit: 856c8d457664a4d508d48bbb59969b81da30b6d9.
+- Application regression: 243/243 passed.
+- Database regression: nine suites passed.
+- Production build and live HTTP regression passed.
+- Administrative review developer-confirmed.
+- Development safety, privacy and credential rotation confirmed by reviewer.
+- Demo directory preserved: 21 hospitals and 11 ambulance providers.
+- All published public directory counts remain zero.
+- Git bundle and database archive verified with SHA256 checks.
+- Member 1 decision: APPROVED for the local academic MVP.
+- See docs/testing/06-shymoon-individual-acceptance.md.
+- Member 2 independent acceptance and joint approval remain pending.
+
+Next task: joint review preparation and final pull request after both members approve.
+
+## Final Team Acceptance - December 21, 2026
+
+- Accepted application commit: 5a730824ad3b13cca1532b4014d7a1ed1125504f.
+- Member 1 and Member 2 individual reviews completed.
+- Joint functional review team-confirmed.
+- Final responsive UI improvements integrated from commit 7f8b110.
+- Final application regression: 243 passed, zero failed.
+- Nine database suites passed before the UI-only integration.
+- Final production build passed.
+- Integrated browser and responsive checks developer-confirmed.
+- Physical Android acceptance recorded previously.
+- Both team members approved the local academic MVP.
+- Report: docs/testing/07-final-team-acceptance.md.
+- Earlier pending review statements represent historical milestones.
+- Production hosting, real data approval and operational emergency services remain outside this acceptance.
+
+Next task: complete the reviewed merge into main,
+create a release tag and verify final milestone backups.

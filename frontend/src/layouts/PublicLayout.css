@@ -1,0 +1,63 @@
+/* ========================================
+   ABHOY - Public Layout
+======================================== */
+
+.public-layout {
+  display: flex;
+  flex-direction: column;
+
+  min-height: 100vh;
+}
+
+.public-main {
+  flex: 1;
+  min-width: 0;
+
+  padding-top: var(--space-xl);
+}
+
+
+/* Accessibility Skip Link */
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 16px;
+
+  z-index: 1000;
+
+  padding: 12px 16px;
+
+  background: var(--color-primary);
+  color: #FFFFFF;
+
+  border-radius: var(--radius-md);
+
+  transform: translateY(-150%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+
+/* Tablet and Mobile */
+
+@media (max-width: 1023px) {
+  .public-layout {
+    padding-bottom:
+      calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 480px) {
+  .public-main {
+    padding-top: var(--space-lg);
+  }
+}
+
+/* Reserve directory space during asynchronous page loading. */
+.public-main-directory {
+  min-height: 100vh;
+  min-height: 100svh;
+}

@@ -4,181 +4,128 @@
 
 Connecting People to Emergency Assistance.
 
-![Status](https://img.shields.io/badge/Status-In%20Development-orange)
-![Platform](https://img.shields.io/badge/Platform-Web%20%26%20PWA-blue)
-![Region](https://img.shields.io/badge/Region-Bangladesh-green)
-![Version](https://img.shields.io/badge/Version-0.1.0-lightgrey)
+![Status](https://img.shields.io/badge/Status-Academic%20MVP%20Approved-brightgreen) ![Region](https://img.shields.io/badge/Region-Bangladesh-green)
 
-## Project Overview
+## Project overview
 
-Abhoy is a proposed location-aware emergency assistance
-platform designed for Bangladesh.
+Abhoy is an experimental, mobile-first emergency assistance information platform for Bangladesh, initially focused on Dhaka. It aims to reduce the difficulty of finding reliable hospital, ambulance and emergency contact information through a bilingual, accessible interface.
 
-The project aims to simplify access to emergency service
-information, nearby hospitals, ambulance providers,
-and essential emergency contacts through a centralized,
-accessible, and user-friendly application.
+This academic and portfolio prototype is not an operational emergency dispatch service.
 
-The initial development will focus on Dhaka.
+## Development status - December 21, 2026
 
-## The Problem
+**Current milestone: Team-approved local academic MVP.**
 
-During emergencies, people may face difficulties finding
-reliable ambulance services, nearby hospitals, and
-important emergency contact information.
-
-Scattered information and uncertain service availability
-may cause unnecessary delays.
-
-Abhoy aims to address these challenges.
-
-## Planned Features
-
-### Version 1.0 - Core Application
-
-- [ ] Emergency hotline directory
-- [ ] Location-based hospital discovery
-- [ ] Ambulance service directory
-- [ ] Interactive map
-- [ ] Road distance calculation
-- [ ] Estimated travel time
-- [ ] Direct phone call functionality
-- [ ] Emergency location sharing
-- [ ] Provider verification status
-- [ ] Administrative dashboard
-- [ ] Bengali and English language support
-- [ ] Mobile-responsive interface
-- [ ] Progressive Web App installation
-- [ ] Offline emergency information
-- [ ] Light and dark mode
-
-### Version 2.0 - Advanced Application
-
-- [ ] Ambulance provider registration
-- [ ] Provider availability management
-- [ ] Ambulance request and acceptance
-- [ ] Request status tracking
-- [ ] Real-time ambulance GPS tracking
-- [ ] Dynamic ETA updates
-- [ ] Emergency contact management
-- [ ] User feedback system
-
-## Proposed Technology Stack
-
-| Layer | Technology |
+| Area | Current status |
 |---|---|
-| Frontend | React.js, Vite, CSS |
-| Backend | Node.js, Express.js |
-| Database | PostgreSQL |
-| Maps | Leaflet, OpenStreetMap |
-| Routing | OSRM or equivalent |
-| PWA | Service Worker, Web App Manifest |
-| Testing | PostgreSQL SQL tests; Vitest and Supertest planned |
-| Version Control | Git, GitHub |
+| Research | Five preliminary research documents and 12 exploratory survey responses; broader validation pending |
+| Requirements and architecture | Initial SRS, UML and database design completed |
+| Database | Nine migrations, restricted reader accounts and synthetic dataset validated |
+| Backend | Eight REST API endpoints implemented, including health and route estimation |
+| Frontend | Responsive bilingual public interface and authenticated local demo administration |
+| Integration | React connected to live local Express and PostgreSQL services |
+| Maps and routing | GPS distance, manual area selection and opt-in synthetic road routing |
+| PWA | Searchable opt-in offline demo directory and connection recovery verified |
+| Deployment | Local development and production-build preview verified; public deployment pending |
 
-## Design Philosophy
+Accepted application checkpoint: `5a73082` on `feature/local-completion`.
 
-Abhoy prioritizes:
+The integration branch combines backend checkpoint `d385500` and frontend checkpoint `c1a4864`. Team review is completed. Final reviewed merge into main is pending.
 
-- Beautiful and modern user interfaces
-- Mobile-first development
-- Accessibility and usability
-- Fast loading performance
-- Clear emergency actions
-- Consistent visual identity
-- Security and privacy
-- Offline accessibility
+## Product roadmap
 
-## Project Structure
+### Version 1 — planned core application
 
-    Abhoy/
-    |-- assets/
-    |   |-- branding/
-    |-- backend/
-    |-- database/
-    |-- docs/
-    |   |-- design/
-    |   |-- diagrams/
-    |   |-- research/
-    |   |-- screenshots/
-    |   |-- 01-project-charter.md
-    |   |-- development-log.md
-    |-- frontend/
-    |-- tests/
-    |-- .gitignore
-    |-- README.md
+- Guest emergency hotline access without mandatory registration.
+- Hospital and ambulance discovery with consent-based GPS and manual area selection.
+- Interactive maps, road distance and estimated road travel duration.
+- Direct calling and user-initiated location sharing.
+- Provider verification status, source and date.
+- Authenticated administrative dashboard.
+- Responsive Bengali and English interface.
+- Installable PWA, cached approved public information and lightweight directory mode.
+
+Optional V1 scope: public accounts, saved emergency contacts, incorrect-information reporting and light/dark mode.
+
+### Version 2 — future scope
+
+Provider and driver onboarding, availability management, ambulance requests and acceptance, request tracking, real-time GPS tracking, dynamic arrival estimates and feedback. These are not implemented services.
+
+## Architecture and technology
+
+```mermaid
+flowchart TD
+    A[React frontend] -->|REST JSON - integrated| B[Express backend]
+    B --> C[Validated configuration and pg pool]
+    C -->|One configured restricted role| D[PostgreSQL directory views]
+```
+
+| Layer | Technology | Status |
+|---|---|---|
+| Frontend | React, Vite, CSS, Lucide React | Integrated and tested |
+| Backend | Node.js, Express, pg, dotenv, Zod | REST API implemented and tested |
+| HTTP security | Helmet, CORS, express-rate-limit | Development middleware tested |
+| Database | PostgreSQL | Development milestone verified |
+| Maps and routing | Leaflet, OpenStreetMap, OSRM | Local demo integration verified |
+| PWA | Web App Manifest, custom Service Worker | Offline fallback and recovery demonstrated |
+| Testing | SQL, Vitest, Supertest, Node.js test runner | Integrated testing completed |
+| Version control | Git, GitHub | Active |
+
+Design priorities: mobile-first usability, accessible typography, clear emergency actions, consistent visual identity, fast loading, privacy and safe offline access. Final responsive and manual UI reviews were completed; full accessibility compliance is not asserted.
+
+## Database and quality assurance
+
+| Component | Verified result |
+|---|---:|
+| Tables | 13 |
+| Executed migrations | 9 |
+| Additional indexes | 18 |
+| Custom functions / triggers | 16 / 22 |
+| Public / demo directory views | 3 / 2 |
+| Last verified synthetic hospitals / ambulance providers | 21 / 11 |
+| Published public records | 0 |
+| Historical SQL test cases | 58 passed |
+| Final automated backend tests | 104 passed |
+| Admin security tests | 7 passed |
+| Final automated frontend tests | 132 passed |
+| Total application regression | 243/243 passed |
+| Database regression suites | 9/9 passed |
+| Live full-stack integration checks | 12 passed |
+| Backend process outage checks | 3 passed |
+| Demo / public isolation checks | 7 / 9 passed |
+
+SQL tests passed on the development database and again after same-server restoration. Backend tests and isolation checks were executed separately. These results do not establish production readiness. Fresh-server restoration, concurrency safety and administrative authorization remain pending.
+
+## Getting started
+
+The local academic MVP has been approved by both team members. Review the relevant feature branch before setup. The backend requires a provisioned local PostgreSQL database and restricted reader account; do not run migrations or seed scripts blindly against an existing database.
+
+- [Backend development guide](backend/README.md)
+- [Frontend development guide](frontend/README.md)
+- [Integration test report](docs/testing/02-full-stack-integration-report.md)
+- [API contract draft](docs/api/01-api-contract.md)
+- [Project context](docs/PROJECT_CONTEXT.md)
+
+Frontend development supports both mock mode and explicit local HTTP API mode. API mode does not silently fall back to mock data. Never connect the browser directly to PostgreSQL.
+
+## Repository structure
+
+```text
+Abhoy/
+├── assets/branding/
+├── backend/          # Express application, scripts and tests
+├── database/         # Migrations, demo seeds and restricted access
+├── docs/             # Requirements, design, research, API and logs
+├── frontend/         # React application and PWA
+├── tests/database/   # SQL regression tests
+└── README.md
+```
 
 ## Documentation
 
 - [Project Charter](docs/01-project-charter.md)
-- [Development Log](docs/development-log.md)
 - [Master Project Context](docs/PROJECT_CONTEXT.md)
-
-Additional documentation will be added throughout
-the development process.
-
-## Development Roadmap
-
-- [x] Project initiation
-- [x] Initial project scope
-- [x] Folder structure
-- [x] Project Charter
-- [x] Development Log
-- [x] Initial README
-- [x] GitHub repository setup
-- [ ] Problem research and validation (primary validation pending)
-- [x] Requirements analysis
-- [x] System architecture
-- [x] Development database design and validation
-- [ ] UI/UX design
-- [ ] Frontend development
-- [ ] Backend development
-- [ ] Map and routing integration
-- [ ] PWA implementation
-- [ ] Security and privacy implementation
-- [ ] Software testing
-- [ ] Deployment
-
-## Security and Privacy
-
-The project will prioritize explicit location consent,
-minimal personal data collection, secure authentication,
-environment-based secret management, and HTTPS.
-
-Development and testing will use synthetic data.
-
-## Important Disclaimer
-
-Abhoy is currently an experimental software project.
-
-It is not an operational emergency dispatch service
-or a replacement for official emergency services.
-
-Estimated travel times are not guaranteed arrival times.
-Service availability must be confirmed directly with
-the respective providers.
-
-## Developer
-
-Md. Tayamul Islam Shymoon
-
-Computer Science and Engineering Undergraduate
-Southeast University, Bangladesh
-
-GitHub: https://github.com/Shymoon3303
-
-## Project Status
-
-Version 0.1.0 - Development Database Milestone
-
-Started: December 5, 2026
-
-Development database implementation and regression testing are complete. Frontend and backend application development have not started.
-
----
-
-Built with the vision of making emergency assistance
-information more accessible in Bangladesh.
+- [Development Log](docs/development-log.md)
 
 ## Preliminary Research Documents
 
@@ -188,7 +135,7 @@ information more accessible in Bangladesh.
 - [Data Source Strategy](docs/research/04-data-source-strategy.md)
 - [User Research Plan](docs/research/05-user-research-plan.md)
 
-Primary user validation is pending.
+Twelve preliminary survey responses have been collected; broader validation remains pending.
 
 ## Requirements and System Design
 
@@ -197,7 +144,7 @@ Primary user validation is pending.
 
 ### System Design Diagrams
 
-- [Use Case Diagram](docs/diagrams/01-use-case-diagram.png)
+- [Use Case Diagram](docs/diagrams/01_use_case_diagram.svg.png)
 - [User Flow Diagram](docs/diagrams/02-user-flow-diagram.png)
 - [System Architecture](docs/diagrams/03-system-architecture.png)
 - [DFD Level 0](docs/diagrams/04-dfd-level-0.png)
@@ -206,7 +153,7 @@ Primary user validation is pending.
 - [Class Diagram](docs/diagrams/07-class-diagram.png)
 
 All diagrams are preliminary design artifacts.
-Application functionality is not yet implemented.
+These diagrams describe the intended system, not a fully implemented application.
 
 
 
@@ -219,69 +166,88 @@ Database Engine: PostgreSQL
 - [Entity Relationship Diagram](docs/diagrams/08-entity-relationship-diagram.png)
 - [Initial SQL Migration](database/migrations/001_initial_schema.sql)
 
-### Database Development Status
 
-- [x] Entity identification
-- [x] Data dictionary
-- [x] Primary and foreign key planning
-- [x] Preliminary normalization
-- [x] Entity Relationship Diagram
-- [x] Initial SQL migration
-- [x] Advanced constraints and indexes
-- [x] Database configuration
-- [x] Migration execution
-- [x] Synthetic dataset
-- [x] Database testing
+### Database resources
 
-### Database Implementation Summary
+- [SQL migrations](database/migrations/)
+- [Synthetic dataset](database/seeds/)
+- [Development access configuration](database/dev/)
+- [Database tests](tests/database/)
+- [Database initialization screenshot](docs/screenshots/01-database-initialization.png)
 
-| Component | Verified Result |
+## Security, privacy and emergency safety
+
+- Restricted database roles separate public and demo data; credentials stay in local ignored environment files.
+- Synthetic providers are unpublished, clearly labeled and must never enable real calls or emergency requests.
+- Real records require source verification, publication approval and freshness policies. No real records are published yet.
+- Explicit consent is required for location detection and sharing; precise user coordinates must not be stored or logged by default.
+- Production HTTPS, authentication, authorization, cache safety, concurrency and deployment reviews remain pending.
+- Road travel estimates are not guaranteed ambulance arrival times. Provider verification does not establish availability, capacity or clinical suitability.
+
+Abhoy is not a replacement for official emergency services. Do not rely on this prototype for an actual emergency.
+
+## Team
+
+Both members are CSE undergraduates at Southeast University, Bangladesh.
+
+| Member | Role |
+|---|---|
+| [Md. Tayamul Islam Shymoon](https://github.com/Shymoon3303) | Project Lead & Backend Developer — architecture, database, APIs, security and integration |
+| Ayman Nehar Siddiqa Sayma | Concept Planner, UI/UX Designer & Frontend Developer — research, design, frontend and accessibility |
+
+Shared decisions and pull requests require team coordination. Stable reviewed work belongs on `main`; ongoing development uses `feature/backend`, `feature/frontend` and `feature/integration`.
+
+## Frontend quality assurance
+
+| Latest recorded hospital directory audit | Result |
 |---|---:|
-| Relational tables | 13 |
-| SQL migrations | 9 |
-| Additional indexes | 18 |
-| Custom functions | 16 |
-| Custom triggers | 22 |
-| Public directory views | 3 |
-| Development-only views | 2 |
-| Synthetic hospitals | 20 |
-| Synthetic ambulance providers | 10 |
-| Automated test suites | 7 |
-| Automated test cases | 58 |
+| Lighthouse Performance | 92 |
+| Lighthouse Accessibility | 100 |
+| Lighthouse Best Practices | 100 |
+| Lighthouse SEO | 66 |
+| Cumulative Layout Shift | 0 |
+| Branding asset size reduction | 82.15% |
+| Manual accessibility and visual checks | 10/10 passed |
 
-### Database Testing and Recovery
+These are local laboratory results. Search indexing remains
+intentionally restricted for the synthetic demonstration prototype.
 
-- All 58 automated database tests passed.
-- PostgreSQL backup and same-server restoration succeeded.
-- All 58 tests passed again against the restored database.
-- Public and synthetic directory access are separated.
-- All synthetic providers remain unpublished.
-- No dialable synthetic provider phone numbers are stored.
-- Bangla Unicode storage has been validated.
+See the [Frontend Quality Assurance Report](docs/testing/03-frontend-quality-assurance-report.md).
 
-### Database Resources
+## Next milestone
 
-- [SQL Migrations](database/migrations/)
-- [Synthetic Dataset](database/seeds/)
-- [Development Access Configuration](database/dev/)
-- [Automated Database Tests](tests/database/)
-- [Database Initialization Screenshot](docs/screenshots/01-database-initialization.png)
+Complete the reviewed merge into main, create the academic MVP release tag and verify final milestone backups. Production authentication, verified real data and secure deployment remain separate milestones.
 
-### Current Limitations
+Project started December 5, 2026. Licensing remains subject to team review; no open-source license is asserted here.
 
-The database is validated for local development, not
-production operation.
+## Route Estimation
 
-Full concurrency safety, authenticated administrative
-write workflows, verification freshness policies,
-fresh-server recovery and production security remain
-pending.
+The backend supports local straight-line distance and
+opt-in synthetic road routing through OSRM.
 
-No real emergency service records have been published.
-The synthetic dataset must never be used for actual
-emergency assistance.
+See the [Routing API Contract](docs/api/02-routing-contract.md).
 
-### Next Milestone
+Road travel estimates are not ambulance arrival predictions.
+External demo routing is disabled by default.
 
-Phase 06 - Mobile-first UI/UX Design.
+## Local authenticated administration extension
 
+An opt-in synthetic-only administration workspace is provided separately from
+the original preview. See [Local admin setup and acceptance checks](docs/admin/01-local-admin-workspace.md).
+Operational publication and production deployment remain disabled/unapproved.
+
+## Final Academic MVP Acceptance
+
+Both project members approved the integrated local
+academic MVP on December 21, 2026.
+
+- Final application regression: 243/243 passed.
+- Database regression: 9/9 suites passed before the UI-only merge.
+- Final production build: passed.
+- Integrated browser review: developer-confirmed.
+- Individual and joint team acceptance: completed.
+
+See the [Final Team Acceptance Report](docs/testing/07-final-team-acceptance.md).
+
+This milestone is limited to the local academic prototype.
+Production emergency service operation remains unapproved.

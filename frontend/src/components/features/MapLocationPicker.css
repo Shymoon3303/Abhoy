@@ -1,0 +1,17 @@
+/* ABHOY development map — shared design palette. */
+.map-location-panel { margin-top: 12px; padding: 16px; border: 1px solid #cbd5e1; border-radius: 14px; background: #fff; min-width: 0; }
+.map-picker-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.map-picker-heading h3 { display: flex; align-items: center; gap: 8px; color: #075985; margin: 0; font-size: 1rem; }
+.map-picker-note, .map-picker-consent p { color: #475569; font-size: .875rem; line-height: 1.6; margin: 10px 0; }
+.map-picker-consent a { display: inline-block; color: #075985; text-decoration: underline; font-size: .875rem; margin-bottom: 12px; }
+.map-picker-map { position: relative; isolation: isolate; border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; }
+.map-picker-leaflet { height: 320px; width: 100%; background: #e0f2fe; }
+.map-picker-primary, .map-picker-secondary, .map-picker-close, .map-picker-warning button { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 44px; padding: 10px 14px; font: inherit; border-radius: 8px; cursor: pointer; }
+.map-picker-primary { width: 100%; background: #075985; color: white; border: 1px solid #075985; font-weight: 600; }
+.map-picker-secondary, .map-picker-warning button { background: white; color: #075985; border: 1px solid #075985; margin-top: 10px; }
+.map-picker-close { min-width: 44px; padding: 8px; border: 1px solid #cbd5e1; background: white; color: #075985; }
+.map-location-panel button:disabled { opacity: .55; cursor: not-allowed; }
+.map-location-panel button:focus-visible, .map-location-panel a:focus-visible, .map-location-panel select:focus-visible { outline: 2px solid #0891b2; outline-offset: 2px; }
+.map-picker-warning { background: #fff7ed; color: #92400e; padding: 10px; border-radius: 8px; margin-top: 10px; font-size: .875rem; }
+.location-map-toggle { margin-top: 10px; }
+@media (max-width: 600px) { .map-picker-leaflet { height: 280px; } .map-location-panel { padding: 12px; } }

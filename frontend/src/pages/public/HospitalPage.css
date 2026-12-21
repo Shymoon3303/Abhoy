@@ -1,0 +1,413 @@
+/* ABHOY — Hospital Discovery Page */
+
+.hospital-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 48px;
+  color: #0c354b;
+}
+
+.hospital-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.hospital-heading > svg {
+  color: #075985;
+  flex-shrink: 0;
+}
+
+.hospital-heading h1 {
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.hospital-heading p {
+  color: #475569;
+  margin: 0;
+}
+
+.hospital-demo-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  background: #fff7ed;
+  color: #9a3412;
+  border: 1px solid #fed7aa;
+  border-radius: 12px;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.hospital-demo-notice svg {
+  flex-shrink: 0;
+}
+
+/* Search and filters */
+
+.hospital-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.hospital-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 0 14px;
+  color: #475569;
+}
+
+.hospital-search input {
+  border: none;
+  background: transparent;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  font: inherit;
+  color: #0c354b;
+  outline: none;
+}
+
+.hospital-search:focus-within {
+  outline: 2px solid #0891b2;
+  outline-offset: 2px;
+}
+
+.hospital-filters select {
+  min-width: 0;
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font: inherit;
+  background: #ffffff;
+  color: #0c354b;
+}
+
+.hospital-result-count {
+  font-size: 14px;
+  color: #475569;
+  margin-bottom: 16px;
+}
+
+/* Hospital cards */
+
+.hospital-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.hospital-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 22px;
+  transition: box-shadow 0.2s ease;
+}
+
+.hospital-card:hover {
+  box-shadow: 0 6px 20px rgba(7, 89, 133, 0.08);
+}
+
+.hospital-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.hospital-card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.hospital-demo-label {
+  background: #f1f5f9;
+  color: #475569;
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hospital-card h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.hospital-card-location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #475569;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.hospital-capabilities {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 14px;
+}
+
+.hospital-capabilities p {
+  font-size: 13px;
+  color: #475569;
+  margin-bottom: 8px;
+}
+
+.hospital-verification {
+  font-size: 12px;
+  color: #92400e;
+  margin: 12px 0 18px;
+}
+
+.hospital-call-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 14px;
+  cursor: not-allowed;
+  margin-top: auto;
+}
+
+/* Loading, empty and error states */
+
+.hospital-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 260px;
+  padding: 32px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.hospital-state button {
+  min-height: 44px;
+  padding: 10px 22px;
+  background: #075985;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Pagination */
+
+.hospital-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-top: 32px;
+}
+
+.hospital-pagination button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: #075985;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.hospital-pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Keyboard accessibility */
+
+.hospital-page button:focus-visible,
+.hospital-page select:focus-visible {
+  outline: 2px solid #0891b2;
+  outline-offset: 3px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1023px) {
+  .hospital-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .hospital-page {
+    padding: 24px 16px 32px;
+  }
+
+  .hospital-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hospital-search {
+    grid-column: 1 / -1;
+  }
+
+  .hospital-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hospital-card {
+    padding: 18px;
+  }
+
+  .hospital-heading {
+    gap: 12px;
+  }
+}
+/* Hospital Details Page */
+
+.hospital-page > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: #075985;
+  font-weight: 600;
+  text-decoration: none;
+  margin-bottom: 24px;
+}
+
+.hospital-page > a:hover {
+  text-decoration: underline;
+}
+
+.hospital-card dl {
+  margin: 0;
+}
+
+.hospital-card dl > div {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.hospital-card dt {
+  color: #475569;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.hospital-card dd {
+  margin: 0;
+  color: #0c354b;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.hospital-page > .hospital-card {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+@media (max-width: 767px) {
+  .hospital-card dl > div {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 12px 0;
+  }
+}
+.hospital-details-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 10px;
+  background: #075985;
+  color: #ffffff;
+  border-radius: 9px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.hospital-details-button:hover {
+  background: #0c354b;
+}
+
+.hospital-details-button:focus-visible {
+  outline: 2px solid #0891b2;
+  outline-offset: 3px;
+}
+/* Compact hospital listing cards */
+
+.hospital-grid .hospital-card {
+  padding: 18px;
+}
+
+.hospital-grid .hospital-card-top {
+  margin-bottom: 12px;
+}
+
+.hospital-grid .hospital-card-location {
+  margin-bottom: 12px;
+}
+
+.hospital-grid .hospital-verification {
+  margin: 10px 0 14px;
+}
+
+.hospital-card-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.hospital-card-actions .hospital-call-button,
+.hospital-card-actions .hospital-details-button {
+  margin: 0;
+  min-height: 44px;
+  padding: 8px;
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 360px) {
+  .hospital-card-actions {
+    grid-template-columns: 1fr;
+  }
+}
