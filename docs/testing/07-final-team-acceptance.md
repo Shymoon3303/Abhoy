@@ -98,3 +98,27 @@ assistance require a separate approval process.
 Final merge, release tag and milestone backup will be
 recorded after the corresponding Git and backup
 verification steps are successfully completed.
+
+## Academic MVP Release Completion - December 21, 2026
+
+- Final team acceptance: APPROVED by both members.
+- GitHub pull request: #2, successfully merged into main.
+- Release tag: v1.0.0-academic.
+- Release commit: c1574e1268a0d1eed41f2a7eedcfdc56a344d342.
+- Final main application source matches the tested integration checkpoint.
+- Final application regression: 243/243 passed.
+- Database regression: nine suites passed before the UI-only merge.
+- Git bundle: Abhoy-v1.0.0-Academic-20261221-224722.bundle.
+- Git bundle size: 2910023 bytes.
+- Complete history and 17 refs verified.
+- Database archive: Abhoy-v1.0.0-DB-20261221-224722.backup.
+- Database archive size: 97238 bytes.
+- Git and database SHA256 verification passed.
+- Database archive listing passed; full restore drill not performed.
+- Local academic MVP development session completed.
+
+Earlier pending release statements represent historical status.
+
+Next task: university presentation and demonstration.
+Any future production development requires a separate
+scope, security review and verified real provider data.

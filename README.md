@@ -30,7 +30,7 @@ This academic and portfolio prototype is not an operational emergency dispatch s
 
 Accepted application checkpoint: `5a73082` on `feature/local-completion`.
 
-The integration branch combines backend checkpoint `d385500` and frontend checkpoint `c1a4864`. Team review is completed. Final reviewed merge into main is pending.
+The integration branch combines backend checkpoint `d385500` and frontend checkpoint `c1a4864`. Team review is completed. Final reviewed merge into main is complete.
 
 ## Product roadmap
 
@@ -216,7 +216,7 @@ See the [Frontend Quality Assurance Report](docs/testing/03-frontend-quality-ass
 
 ## Next milestone
 
-Complete the reviewed merge into main, create the academic MVP release tag and verify final milestone backups. Production authentication, verified real data and secure deployment remain separate milestones.
+Academic MVP v1.0.0-academic is released. Next milestone: university presentation and demonstration. Production authentication, verified real data and secure deployment remain separate milestones.
 
 Project started December 5, 2026. Licensing remains subject to team review; no open-source license is asserted here.
 
