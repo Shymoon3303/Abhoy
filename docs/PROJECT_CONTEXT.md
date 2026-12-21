@@ -1,6 +1,6 @@
 # ABHOY (অভয়) — Master Project Context
 
-**Living team handover document | Revision 2.5 | 2026-12-21**
+**Living team handover document | Revision 2.7 | 2026-12-21**
 
 ## 1. How to use this document
 
@@ -344,6 +344,21 @@ Use `git status`, review `git diff --cached`, commit and push at meaningful mile
 
 Status updated: December 21, 2026.
 
+### Latest additive local admin package (December 21, 2026)
+
+- Source baseline: af11bba0c19112409491e71449e663303818b00f; ZIP comment verified.
+- Quality bundle Abhoy-Quality-20261221-112543.bundle user-verified; 2,847,677 bytes; 11 refs; checksum matched.
+- New opt-in local authenticated /admin/live and synthetic-only administration API.
+- Separate restricted DB role and functions; existing public data boundaries preserved.
+- Synthetic provider create/edit/review, internal hotline drafts, reports and audit are implemented in the package.
+- Backend 104 tests, separate admin security 5 tests, frontend 126 tests passed.
+- Both frontend builds passed; PGlite embedded PostgreSQL 19 smoke experiment passed (database-name guard adapted only in the experiment).
+- The live Windows PostgreSQL migration, original SQL regression suites on that server, visual/browser and concurrency checks remain pending.
+- Operational publishing, calls, verified real data, production authentication/deployment and broader SRS work remain out of scope for this package.
+- Exact next task: apply package only on separate branch from verified baseline; follow docs/admin/01-local-admin-workspace.md; verify SQL and browser before committing or merging.
+
+Earlier sections below describe historical checkpoints; this subsection supersedes their current-status statements.
+
 ### Verified integration checkpoints
 
 - Backend branch: feature/backend, commit d385500.
@@ -491,3 +506,25 @@ Preserve the existing prototype, demo safety and location privacy requirements.
 At the end of each session update this file with the date, completed tasks, verified evidence, files changed, latest checkpoint commit, backup status, decisions, blockers, unfinished tests and exact next task. Update the development log with chronological history and README with truthful public status. Keep this context concise enough to read in a fresh chat while linking detailed source documents. A context commit cannot contain its own final hash in advance; record the preceding verified checkpoint and use `git log -1` for the actual current commit.
 
 For team handovers and reviews, share the latest context, development log and relevant source files through authorized channels. Private repository links require appropriate access. Share only sanitized files and never disclose secrets, ignored private data or credentials.
+
+## Local Admin Integration and Acceptance - December 21, 2026
+
+- Development branch: feature/final-development.
+- Application tests: 235 passed, 0 failed.
+- Original database tests: 58 passed, 0 failed.
+- Admin database migration and smoke test passed.
+- Production build passed on Windows.
+- Administrator login and logout confirmed in browser.
+- Hospital and ambulance creation and editing confirmed.
+- Synthetic verification and reverification confirmed.
+- Hotline draft review and archive confirmed.
+- Report resolution and audit history confirmed.
+- Final demo directory: 21 hospitals and 11 ambulances.
+- Published real hospitals, ambulances and hotlines: zero.
+- Original 30 synthetic providers preserved; two QA records added.
+- Pre-admin database backup and SHA256 verified.
+- Browser functional checks developer-confirmed.
+- Local synthetic administration milestone completed.
+- Production deployment and operational emergency services remain unapproved.
+
+Next task: complete team review, remaining security and device checks, verified data approval and deployment preparation.

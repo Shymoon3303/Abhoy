@@ -226,3 +226,9 @@ See the [Routing API Contract](docs/api/02-routing-contract.md).
 
 Road travel estimates are not ambulance arrival predictions.
 External demo routing is disabled by default.
+
+## Local authenticated administration extension
+
+An opt-in synthetic-only administration workspace is provided separately from
+the original preview. See [Local admin setup and acceptance checks](docs/admin/01-local-admin-workspace.md).
+Operational publication and production deployment remain disabled/unapproved.

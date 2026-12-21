@@ -130,3 +130,9 @@ External demo routing requires explicit configuration
 and authorization for synthetic area-based routes.
 
 ROUTING_MODE defaults to disabled.
+
+## Opt-in local synthetic administration
+
+The separate demo admin API is disabled unless explicitly enabled. See
+[local admin setup and safety boundaries](../docs/admin/01-local-admin-workspace.md).
+Do not configure this demo administration role in production.

@@ -1,4 +1,4 @@
-import { useState, useEffect, lazy } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import {
   BrowserRouter,
   Routes,
@@ -8,6 +8,8 @@ import {
 
 import PublicLayout from "./layouts/PublicLayout";
 import AdminWorkspace from "./layouts/AdminWorkspace.jsx";
+const SecureAdmin = import.meta.env.VITE_ADMIN_DEMO_ENABLED === "true"
+  ? lazy(() => import("./pages/secure-admin/SecureAdmin.jsx")) : null;
 const HomePage = lazy(() => import("./pages/public/HomePage.jsx"));
 const HospitalPage = lazy(() => import("./pages/public/HospitalPage.jsx"));
 const HospitalDetailsPage = lazy(() => import("./pages/public/HospitalDetailsPage.jsx"));
@@ -66,6 +68,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        {import.meta.env.VITE_ADMIN_DEMO_ENABLED === "true" && <Route path="/admin/live" element={<Suspense fallback={<p role="status">Loading administration…</p>}><SecureAdmin language={language} onLanguageChange={setLanguage} /></Suspense>} />}
         {/* ABHOY_ADMIN_PREVIEW */}
         {import.meta.env.DEV && <Route path="/admin/*" element={<AdminWorkspace language={language} onLanguageChange={setLanguage} />} />}
 

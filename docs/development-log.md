@@ -857,3 +857,57 @@ Push the documented integration checkpoint and create a verified Git bundle outs
 
 Complete documentation, push changes and verify backup.
 Review secure administrative architecture next.
+
+## December 21, 2026 - Opt-in local admin development package
+
+- Baseline archive identifies Git commit af11bba0c19112409491e71449e663303818b00f.
+- User verified branch push and full-history bundle Abhoy-Quality-20261221-112543.bundle
+  (2,847,677 bytes, 550 objects, 11 refs; SHA256 comparison true).
+- Added separate opt-in authenticated /admin/live route and /api/admin API.
+- Added dedicated synthetic-only admin DB role, constrained functions, demo
+  provider create/edit/review, hotline drafts, report transitions and audit.
+- Original migrations 001–009, seed, demo views, public components, original
+  admin preview, PWA and package lockfiles preserved byte-for-byte.
+- Backend Vitest: 104 passed (102 existing + 2 admin HTTP contract tests).
+- Admin Node security suite: 5 passed. Frontend Node suite: 126 passed
+  (123 existing + 3 admin tests).
+- Frontend opt-in and default production builds succeeded in the Linux workspace.
+- PGlite 0.6.3 (embedded PostgreSQL 19.0) smoke experiment: prior migrations,
+  seed and new admin SQL applied in an isolated in-memory database. The database
+  name guard was adapted to the embedded default database only for this experiment.
+  Synthetic provider create/edit/review/recheck, edit denial after review,
+  report transitions, hotline draft transitions, audit (10 events), direct
+  users-table access denial, noncallable demo record, zero public hospitals
+  checked. No changes made to the supplied original source or user's live database.
+- No real PostgreSQL server/Windows/browser end-to-end, concurrency
+  or production security validation has been performed in this workspace.
+- Package includes a baseline-guarded integration script; no GitHub branch
+  modifications performed from this workspace.
+
+Next: integrate on a separate local branch, back up live PostgreSQL, run the
+admin setup and SQL smoke test, rerun original database suites and perform
+browser acceptance and team review. Then address outstanding real-data approval,
+production security/deployment and wider SRS scope. Do not enable real calls or
+publication as part of this demonstration.
+
+## Local Admin Integration and Acceptance - December 21, 2026
+
+- Development branch: feature/final-development.
+- Application tests: 235 passed, 0 failed.
+- Original database tests: 58 passed, 0 failed.
+- Admin database migration and smoke test passed.
+- Production build passed on Windows.
+- Administrator login and logout confirmed in browser.
+- Hospital and ambulance creation and editing confirmed.
+- Synthetic verification and reverification confirmed.
+- Hotline draft review and archive confirmed.
+- Report resolution and audit history confirmed.
+- Final demo directory: 21 hospitals and 11 ambulances.
+- Published real hospitals, ambulances and hotlines: zero.
+- Original 30 synthetic providers preserved; two QA records added.
+- Pre-admin database backup and SHA256 verified.
+- Browser functional checks developer-confirmed.
+- Local synthetic administration milestone completed.
+- Production deployment and operational emergency services remain unapproved.
+
+Next task: complete team review, remaining security and device checks, verified data approval and deployment preparation.

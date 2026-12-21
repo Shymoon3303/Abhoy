@@ -143,3 +143,10 @@ See the [Frontend Quality Assurance Report](../docs/testing/03-frontend-quality-
 
 These local results do not establish full accessibility compliance
 or production readiness.
+
+## Authenticated local demonstration
+
+The opt-in /admin/live workspace uses the local synthetic admin API.
+Set VITE_ADMIN_DEMO_ENABLED=true only after completing the documented database
+and API setup. The historical /admin design preview is unchanged.
+See [local admin setup](../docs/admin/01-local-admin-workspace.md).

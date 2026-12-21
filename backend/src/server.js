@@ -1,4 +1,7 @@
 import app from './app.js';
+import pg from 'pg';
+import { adminEnabled } from './admin/contracts.js';
+import { createAdminRouter } from './admin/router.js';
 
 import {
     loadEnvironment
@@ -10,6 +13,7 @@ import {
 } from './config/database.js';
 
 let pool;
+let adminPool;
 let server;
 let shuttingDown = false;
 
@@ -42,6 +46,8 @@ async function shutdown(reason, exitCode = 0) {
             });
         }
 
+        if (adminPool) await adminPool.end();
+
         if (pool) {
             await pool.end();
         }
@@ -73,6 +79,20 @@ async function startServer() {
     app.locals.database = pool;
     app.locals.dataMode = config.DATA_MODE;
     app.locals.routingMode = config.ROUTING_MODE;
+
+    if (adminEnabled(process.env, config)) {
+        adminPool = new pg.Pool({
+            host: config.DB_HOST, port: config.DB_PORT, database: config.DB_NAME,
+            user: 'abhoy_demo_admin', password: process.env.ADMIN_DB_PASSWORD,
+            max: 2, connectionTimeoutMillis: 5000, statement_timeout: 5000,
+            application_name: 'abhoy-demo-admin'
+        });
+        adminPool.on('error', () => console.error('Admin database connection error.'));
+        const identity = await adminPool.query("SELECT current_user AS role, has_function_privilege(current_user, 'admin_demo.execute(uuid,text,uuid,jsonb)', 'EXECUTE') AS ready");
+        if (identity.rows[0]?.role !== 'abhoy_demo_admin' || !identity.rows[0]?.ready) throw new Error('Admin role not ready.');
+        app.locals.adminRouter = createAdminRouter(adminPool);
+        console.log('Local synthetic admin enabled.');
+    }
 
     const HOST = '127.0.0.1';
 

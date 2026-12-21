@@ -43,6 +43,12 @@ app.use(
     })
 );
 
+// The opt-in demo admin router is never mounted unless local startup explicitly enables it.
+app.use('/api/admin', (req, res, next) => {
+    if (!app.locals.adminRouter) return next();
+    return app.locals.adminRouter(req, res, next);
+});
+
 app.get('/api/health', getDatabaseHealth);
 
 app.use('/api/hospitals', hospitalRouter);
