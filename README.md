@@ -218,7 +218,7 @@ See the [Frontend Quality Assurance Report](docs/testing/03-frontend-quality-ass
 
 Academic MVP v1.0.0-academic is released. Next milestone: university presentation and demonstration. Production authentication, verified real data and secure deployment remain separate milestones.
 
-Project started December 5, 2026. Licensing remains subject to team review; no open-source license is asserted here.
+Project started December 5, 2026. The project's original contributions are licensed under the MIT License. Third-party components and assets retain their respective licenses.
 
 ## Route Estimation
 
