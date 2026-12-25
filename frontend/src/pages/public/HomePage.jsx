@@ -248,10 +248,6 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="hero-art">
-            <HeroIllustration />
-          </div>
-
         </div>
 
         <div className="home-hero__visual">

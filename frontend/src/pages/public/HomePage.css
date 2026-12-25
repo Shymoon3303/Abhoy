@@ -298,7 +298,11 @@ html[lang="bn"] .homepage .home-hero h1 { line-height: 1.35; }
   .homepage .home-notice { padding: 12px; }
 }
 
-/* Fills the space beside the taller map card. */
-.homepage .hero-art { max-width: 520px; margin: 24px auto 0; }
-.homepage .hero-art svg { display: block; width: 100%; height: auto; }
-@media (max-width: 767px) { .homepage .hero-art { display: none; } }
+/* Desktop hero: intro and location controls side by side, map full width below. */
+@media (min-width: 900px) {
+  .homepage .home-hero.home-hero { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .homepage .home-hero__content { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; align-content: start; justify-items: start; }
+  .homepage .home-hero__content > * { grid-column: 1; }
+  .homepage .home-hero__content > .hero-location-card { grid-column: 2; grid-row: 1 / span 4; align-self: center; justify-self: stretch; margin: 0; }
+}
+.homepage .home-hero__visual.home-hero__visual.home-hero__visual { --map-viewport-height: clamp(280px, 30vw, 400px); }
