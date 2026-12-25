@@ -15,6 +15,7 @@ import {
 } from "../../services/directoryService.js";
 
 import "./HospitalPage.css";
+import OfficialHotlines from "../../components/features/OfficialHotlines.jsx";
 import "./HotlinePage.css";
 
 export default function HotlinePage() {
@@ -118,6 +119,8 @@ export default function HotlinePage() {
         </span>
       </div>
 
+      <OfficialHotlines isBangla={isBangla} />
+
       {/* Directory States */}
 
       {loading ? (
@@ -152,40 +155,7 @@ export default function HotlinePage() {
 
         </div>
 
-      ) : hotlines.length === 0 ? (
-
-        <div className="hospital-state hotline-empty">
-
-          <div className="hotline-empty-icon">
-            <PhoneOff size={36} aria-hidden="true" />
-          </div>
-
-          <h2>
-            {t(
-              "No verified hotlines available",
-              "যাচাইকৃত হটলাইনের তথ্য নেই"
-            )}
-          </h2>
-
-          <p>
-            {t(
-              "Emergency contact information will appear here after verification and publication.",
-              "যাচাই ও প্রকাশের পর জরুরি যোগাযোগের তথ্য এখানে দেখানো হবে।"
-            )}
-          </p>
-
-          <Link
-            to="/"
-            className="hospital-details-button hotline-home-link"
-          >
-            <House size={18} aria-hidden="true" />
-
-            {t("Back to Home", "হোমপেজে ফিরুন")}
-          </Link>
-
-        </div>
-
-      ) : (
+      ) : hotlines.length === 0 ? null : (
 
         <div className="hospital-grid">
 

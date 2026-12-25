@@ -1,0 +1,5 @@
+.official { margin-block: 20px; }
+.official ul { list-style: none; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.official li { display: grid; gap: 4px; padding: 16px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 16px; }
+.official strong { font-size: var(--text-2xl); color: var(--color-emergency); }
+.official p { font-size: var(--text-sm); color: var(--color-text-secondary); }
