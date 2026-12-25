@@ -17,6 +17,7 @@ import {
 import { confirmDirectoryArea } from "../../utils/directoryLocation.js";
 import useDirectoryArea from "../../hooks/useDirectoryArea.js";
 import DirectoryLocationNotice from "../../components/features/DirectoryLocationNotice.jsx";
+import RecommendedHospitals from "../../components/features/RecommendedHospitals.jsx";
 import "./HospitalPage.css";
 
 const PAGE_SIZE = 6;
@@ -159,6 +160,8 @@ export default function HospitalPage() {
           setPage(1);
         }}
       />
+
+      <RecommendedHospitals area={area} isBangla={isBangla} />
 
       <div className="hospital-filters">
 

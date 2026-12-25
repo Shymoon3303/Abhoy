@@ -1,0 +1,20 @@
+// Public area reference points (© OpenStreetMap contributors). Not user coordinates.
+export const areaPoints = new Map([
+    ['Dhanmondi', { latitude: 23.7479, longitude: 90.3746 }],
+    ['Mirpur', { latitude: 23.81236, longitude: 90.36409 }],
+    ['Mirpur 7', { latitude: 23.81834, longitude: 90.36306 }],
+    ['Uttara', { latitude: 23.86933, longitude: 90.39269 }],
+    ['Banani', { latitude: 23.79032, longitude: 90.4077 }],
+    ['Gulshan', { latitude: 23.79218, longitude: 90.41555 }],
+    ['Mohammadpur', { latitude: 23.76367, longitude: 90.36324 }],
+    ['Badda', { latitude: 23.78422, longitude: 90.43051 }],
+    ['Shahjadpur', { latitude: 23.79191, longitude: 90.42428 }],
+    ['Mirpur 1', { latitude: 23.80192, longitude: 90.35235 }],
+    ['Mirpur 2', { latitude: 23.80504, longitude: 90.35853 }],
+    ['Mirpur 6', { latitude: 23.81046, longitude: 90.36471 }],
+    ['Mirpur 10', { latitude: 23.81041, longitude: 90.37146 }],
+    ['Mirpur 11', { latitude: 23.81793, longitude: 90.37214 }],
+    ['Mirpur 12', { latitude: 23.82538, longitude: 90.36972 }],
+    ['Mirpur 13', { latitude: 23.8064, longitude: 90.37765 }],
+    ['Mirpur 14', { latitude: 23.79884, longitude: 90.38471 }],
+]);
