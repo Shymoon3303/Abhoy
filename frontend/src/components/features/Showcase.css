@@ -1,9 +1,9 @@
-.rec, .sos { max-width: 960px; margin: 24px auto; padding: 0 16px; }
-.rec ol { list-style: none; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.rec-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 16px; padding: 16px; }
-.rec-best { border: 2px solid var(--color-primary); }
-.rec-card label { display: flex; justify-content: space-between; gap: 8px; font-size: var(--text-sm); }
-.sos { text-align: center; }
-.sos button, .sos a { min-height: 48px; margin: 4px; padding: 8px 20px; border-radius: 12px; border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text); display: inline-flex; align-items: center; cursor: pointer; }
-.sos .sos-button { width: 96px; height: 96px; justify-content: center; border-radius: 50%; border: 0; background: var(--color-emergency); color: #fff; font-size: var(--text-xl); font-weight: 700; }
+.rec, .sos { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-block: 16px; padding: 20px 24px; background: var(--color-surface); border: 1px solid var(--color-border); border-left: 6px solid var(--color-emergency); border-radius: 16px; box-shadow: 0 4px 16px rgb(12 53 75 / 8%); }
+.sos-info { flex: 1 1 260px; min-width: 0; }
+.sos h2 { font-size: var(--text-lg); }
+.sos small { color: var(--color-text-secondary); }
+.sos-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.sos-actions > * { min-height: 48px; padding: 8px 20px; border-radius: 12px; border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text); display: inline-flex; align-items: center; justify-content: center; font-weight: 600; cursor: pointer; }
+.sos-actions .sos-primary { background: var(--color-emergency); border-color: var(--color-emergency); color: #fff; }
+.sos-actions .sos-button { width: 80px; height: 80px; padding: 0; border: 0; border-radius: 50%; background: var(--color-emergency); color: #fff; font-size: var(--text-xl); box-shadow: 0 0 0 8px rgb(197 40 61 / 15%); margin: 8px; }
 .sos-message { overflow-wrap: anywhere; }

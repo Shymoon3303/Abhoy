@@ -177,6 +177,8 @@ export default function HomePage() {
         demoMode={true}
       />
 
+      <SosPanel isBangla={isBangla} />
+
 
       {/* Hero Section */}
 
@@ -271,8 +273,6 @@ export default function HomePage() {
         </div>
 
       </section>
-
-      <SosPanel isBangla={isBangla} />
 
 
       {/* Essential Services */}

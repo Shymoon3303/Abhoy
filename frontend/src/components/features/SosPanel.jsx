@@ -49,27 +49,33 @@ export default function SosPanel({ isBangla }) {
   }
 
   return (
-    <section className="sos" aria-live="polite">
-      {step === "idle" && (
-        <button type="button" className="sos-button" onClick={() => setStep("confirm")}>SOS</button>
-      )}
-      {step === "confirm" && (
-        <>
-          <p>{t("Get your location and prepare a help message?", "আপনার লোকেশন নিয়ে সাহায্যের বার্তা তৈরি করবেন?")}</p>
-          <button type="button" onClick={prepare}>{t("Yes, prepare", "হ্যাঁ, তৈরি করুন")}</button>
-        </>
-      )}
-      {step === "locating" && <p>{t("Finding location…", "লোকেশন খোঁজা হচ্ছে…")}</p>}
-      {step === "ready" && (
-        <>
-          <p className="sos-message">{message}</p>
-          <button type="button" onClick={share}>{copied ? t("Copied", "কপি হয়েছে") : t("Share", "শেয়ার করুন")}</button>
-          <a href={`sms:?body=${encodeURIComponent(message)}`}>SMS</a>
-        </>
-      )}
-      {step !== "idle" && <button type="button" onClick={cancel}>{t("Cancel", "বাতিল")}</button>}
-      <p>{t("In real danger, call 999 from your phone. This app does not call or send anything by itself.",
-        "আসল বিপদে ফোন থেকে 999-এ কল করুন। এই অ্যাপ নিজে থেকে কল বা বার্তা পাঠায় না।")}</p>
+    <section className="sos" aria-labelledby="sos-title">
+      <div className="sos-info">
+        <h2 id="sos-title">{t("Need help now?", "এখনই সাহায্য দরকার?")}</h2>
+        <p aria-live="polite">
+          {step === "idle" && t("Prepare a help message with your location.", "আপনার লোকেশনসহ সাহায্যের বার্তা তৈরি করুন।")}
+          {step === "confirm" && t("Use your location in the message?", "বার্তায় আপনার লোকেশন ব্যবহার করবেন?")}
+          {step === "locating" && t("Finding location…", "লোকেশন খোঁজা হচ্ছে…")}
+          {step === "ready" && <span className="sos-message">{message}</span>}
+        </p>
+        <small>{t("In real danger, call 999 from your phone. Nothing is called or sent automatically.",
+          "আসল বিপদে ফোন থেকে 999-এ কল করুন। নিজে থেকে কোনো কল বা বার্তা যায় না।")}</small>
+      </div>
+      <div className="sos-actions">
+        {step === "idle" && (
+          <button type="button" className="sos-button" onClick={() => setStep("confirm")}>SOS</button>
+        )}
+        {step === "confirm" && (
+          <button type="button" className="sos-primary" onClick={prepare}>{t("Yes, prepare", "হ্যাঁ, তৈরি করুন")}</button>
+        )}
+        {step === "ready" && (
+          <>
+            <button type="button" className="sos-primary" onClick={share}>{copied ? t("Copied", "কপি হয়েছে") : t("Share", "শেয়ার করুন")}</button>
+            <a href={`sms:?body=${encodeURIComponent(message)}`}>SMS</a>
+          </>
+        )}
+        {step !== "idle" && <button type="button" onClick={cancel}>{t("Cancel", "বাতিল")}</button>}
+      </div>
     </section>
   );
 }
