@@ -113,7 +113,7 @@ export default function HotlinePage() {
 
         <span>
           {t(
-            "Development mode — operational calling is disabled. Do not use this prototype for real emergencies.",
+            "Prototype — these call buttons are real. Do not call emergency numbers to test them.",
             "পরীক্ষামূলক সংস্করণ — কল করার সুবিধা বন্ধ রয়েছে। বাস্তব জরুরি অবস্থায় এই প্রোটোটাইপ ব্যবহার করবেন না।"
           )}
         </span>

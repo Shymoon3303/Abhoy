@@ -1,7 +1,8 @@
+import { PhoneCall } from "lucide-react";
 import "./OfficialHotlines.css";
 
-// Real government numbers, transcribed from the source below. No tel: links:
-// calling stays disabled in this prototype.
+// Real government numbers, transcribed from the source below. Call buttons open
+// the dialer; nothing is called automatically.
 const SOURCE = "https://www.sec.gov.bd/e-governance-innovation";
 const CHECKED = "2026-12-25";
 
@@ -19,14 +20,25 @@ export default function OfficialHotlines({ isBangla }) {
   return (
     <section className="official" aria-labelledby="official-title">
       <h2 id="official-title">{t("Official government hotlines", "সরকারি হটলাইন")}</h2>
-      <ul>
+      <div className="hospital-grid">
         {hotlines.map(([number, en, bn]) => (
-          <li key={number}>
-            <strong>{number}</strong>
-            <span>{t(en, bn)}</span>
-          </li>
+          <article className="hospital-card" key={number}>
+            <div className="hospital-card-top">
+              <div className="hospital-card-icon"><PhoneCall size={26} aria-hidden="true" /></div>
+            </div>
+            <h2>{number}</h2>
+            <p>{t(en, bn)}</p>
+            <div className="hospital-card-actions">
+              <a className="hospital-details-button call-link" href={`tel:${number}`}>
+                <PhoneCall size={17} aria-hidden="true" /> {t("Call", "কল করুন")}
+              </a>
+              <a className="hospital-details-button" href={SOURCE} target="_blank" rel="noopener noreferrer">
+                {t("Source", "উৎস")}
+              </a>
+            </div>
+          </article>
         ))}
-      </ul>
+      </div>
       <p>
         {t("Dial from your phone. Listed on a government website, checked", "ফোন থেকে ডায়াল করুন। সরকারি ওয়েবসাইট থেকে নেওয়া, যাচাইয়ের তারিখ")} {CHECKED}.{" "}
         <a href={SOURCE} target="_blank" rel="noopener noreferrer">{t("Source", "উৎস")}</a>

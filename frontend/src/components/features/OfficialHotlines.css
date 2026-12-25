@@ -1,5 +1,5 @@
 .official { margin-block: 20px; }
-.official ul { list-style: none; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-.official li { display: grid; gap: 4px; padding: 16px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 16px; }
-.official strong { font-size: var(--text-2xl); color: var(--color-emergency); }
 .official p { font-size: var(--text-sm); color: var(--color-text-secondary); }
+.hospital-grid .hospital-card a:not(.hospital-details-button) { color: var(--color-primary); }
+.hospital-grid .hospital-card-actions .call-link { gap: 8px; background: var(--color-emergency); }
+.hospital-grid .hospital-card-actions .hospital-details-button { margin-top: 0; }

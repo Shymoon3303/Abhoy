@@ -17,7 +17,7 @@ import {
 import { confirmDirectoryArea } from "../../utils/directoryLocation.js";
 import useDirectoryArea from "../../hooks/useDirectoryArea.js";
 import DirectoryLocationNotice from "../../components/features/DirectoryLocationNotice.jsx";
-import OfficialHospitals from "../../components/features/OfficialHospitals.jsx";
+import RealHospitalCard, { matchRealHospitals } from "../../components/features/RealHospitalCard.jsx";
 import RecommendedHospitals from "../../components/features/RecommendedHospitals.jsx";
 import "./HospitalPage.css";
 
@@ -143,8 +143,8 @@ export default function HospitalPage() {
 
         <span>
           {isBangla
-            ? "পরীক্ষামূলক সংস্করণ — এখানে বাস্তব জরুরি সেবার তথ্য নেই।"
-            : "Development mode — synthetic information only. Do not use for real emergencies."}
+            ? "“ডেমো” চিহ্নিত তথ্য কৃত্রিম। বিপদে 999-এ কল করুন।"
+            : "Cards marked “Demo” are synthetic. In a real emergency, call 999."}
         </span>
       </div>
 
@@ -163,8 +163,6 @@ export default function HospitalPage() {
       />
 
       <RecommendedHospitals area={area} isBangla={isBangla} />
-
-      <OfficialHospitals isBangla={isBangla} />
 
       <div className="hospital-filters">
 
@@ -258,13 +256,13 @@ export default function HospitalPage() {
       ) : (
         <>
           <p className="hospital-result-count" role="status">
-            {pagination.total}{" "}
+            {pagination.total + matchRealHospitals(search, area, 1).length}{" "}
             {isBangla
               ? "টি হাসপাতাল পাওয়া গেছে"
               : "hospitals found"}
           </p>
 
-          {hospitals.length === 0 ? (
+          {hospitals.length === 0 && matchRealHospitals(search, area, page).length === 0 ? (
             <div className="hospital-state">
               <Search size={36} />
 
@@ -282,6 +280,9 @@ export default function HospitalPage() {
             </div>
           ) : (
             <div className="hospital-grid">
+              {matchRealHospitals(search, area, page).map((h) => (
+                <RealHospitalCard key={h.name} hospital={h} isBangla={isBangla} />
+              ))}
               {hospitals.map((hospital) => (
                 <article
                   className="hospital-card"
