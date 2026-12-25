@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import request from 'supertest';
 import app from '../src/app.js';
-import { rankHospitals } from '../src/services/recommendation.service.js';
+import { rankHospitals, rankAmbulances } from '../src/services/recommendation.service.js';
 
 const origin = { latitude: 23.8, longitude: 90.4 };
 const h = (id, lat, emergency) => ({ provider_id: id, name_en: id, latitude: lat, longitude: 90.4, emergency_department: emergency });
@@ -13,5 +13,13 @@ describe('hospital recommendation', () => {
     });
     it('rejects unsupported areas', async () => {
         expect((await request(app).get('/api/hospitals/recommendations?area=Nowhere')).status).toBe(400);
+    });
+});
+
+describe('ambulance recommendation', () => {
+    it('prefers area coverage and shorter distance', () => {
+        const a = (id, lat, area) => ({ provider_id: id, name_en: id, latitude: lat, longitude: 90.4, service_area: area });
+        const ids = rankAmbulances([a('far', 23.85, ''), a('near', 23.81, ''), a('covers', 23.82, 'Mirpur')], origin, 'Mirpur').map(x => x.id);
+        expect(ids).toEqual(['covers', 'near', 'far']);
     });
 });

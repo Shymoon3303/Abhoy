@@ -1,5 +1,8 @@
 import { useRef, useState } from "react";
+import { Siren } from "lucide-react";
+import Button from "../ui/Button";
 import "./Showcase.css";
+import "./Motion.css";
 
 // Nothing is sent automatically: the person chooses the app and the recipient.
 export default function SosPanel({ isBangla }) {
@@ -50,6 +53,7 @@ export default function SosPanel({ isBangla }) {
 
   return (
     <section className="sos" aria-labelledby="sos-title">
+      <span className="sos-art" aria-hidden="true"><Siren size={28} /></span>
       <div className="sos-info">
         <h2 id="sos-title">{t("Need help now?", "এখনই সাহায্য দরকার?")}</h2>
         <p aria-live="polite">
@@ -61,9 +65,9 @@ export default function SosPanel({ isBangla }) {
         <small>{t("In real danger, call 999 from your phone. Nothing is called or sent automatically.",
           "আসল বিপদে ফোন থেকে 999-এ কল করুন। নিজে থেকে কোনো কল বা বার্তা যায় না।")}</small>
       </div>
-      <div className="sos-actions">
+      <div className="sos-acts">
         {step === "idle" && (
-          <button type="button" className="sos-button" onClick={() => setStep("confirm")}>SOS</button>
+          <Button variant="emergency" icon={Siren} onClick={() => setStep("confirm")}>SOS</Button>
         )}
         {step === "confirm" && (
           <button type="button" className="sos-primary" onClick={prepare}>{t("Yes, prepare", "হ্যাঁ, তৈরি করুন")}</button>
