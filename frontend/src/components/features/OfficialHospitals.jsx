@@ -34,6 +34,7 @@ export default function OfficialHospitals({ isBangla }) {
             <b>{h.name}</b>
             <span>{h.address}</span>
             {h.numbers.map((n) => <strong key={n}>{n}</strong>)}
+            <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${h.name}, ${h.address}`)}`} target="_blank" rel="noopener noreferrer">{t("View on map", "ম্যাপে দেখুন")}</a>
             <a href={h.source} target="_blank" rel="noopener noreferrer">{t("Official source", "অফিসিয়াল উৎস")}</a>
           </li>
         ))}
