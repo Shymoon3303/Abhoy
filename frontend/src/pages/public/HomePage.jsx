@@ -1,3 +1,4 @@
+import SosPanel from "../../components/features/SosPanel.jsx";
 import { useState } from "react";
 import { Link, useOutletContext } from "react-router-dom";
 
@@ -270,6 +271,8 @@ export default function HomePage() {
         </div>
 
       </section>
+
+      <SosPanel isBangla={isBangla} />
 
 
       {/* Essential Services */}
