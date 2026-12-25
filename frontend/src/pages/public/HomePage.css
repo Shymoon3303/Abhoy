@@ -297,3 +297,8 @@ html[lang="bn"] .homepage .home-hero h1 { line-height: 1.35; }
   .homepage .hero-location-card { padding: 10px; }
   .homepage .home-notice { padding: 12px; }
 }
+
+/* Fills the space beside the taller map card. */
+.homepage .hero-art { max-width: 520px; margin: 24px auto 0; }
+.homepage .hero-art svg { display: block; width: 100%; height: auto; }
+@media (max-width: 767px) { .homepage .hero-art { display: none; } }
