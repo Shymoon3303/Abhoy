@@ -4,6 +4,7 @@ import {
   Hospital,
   Ambulance,
   Phone,
+  Droplets,
 } from "lucide-react";
 
 import "./MobileNavigation.css";
@@ -27,6 +28,7 @@ const navigation = [
     en: "Ambulances",
     bn: "অ্যাম্বুলেন্স",
   },
+  { path: "/blood", icon: Droplets, en: "Blood", bn: "রক্ত" },
   {
     path: "/hotlines",
     icon: Phone,

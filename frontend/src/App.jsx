@@ -15,6 +15,7 @@ const HospitalPage = lazy(() => import("./pages/public/HospitalPage.jsx"));
 const HospitalDetailsPage = lazy(() => import("./pages/public/HospitalDetailsPage.jsx"));
 const AmbulancePage = lazy(() => import("./pages/public/AmbulancePage.jsx"));
 const AmbulanceDetailsPage = lazy(() => import("./pages/public/AmbulanceDetailsPage.jsx"));
+const BloodDonorPage = lazy(() => import("./pages/public/BloodDonorPage.jsx"));
 const HotlinePage = lazy(() => import("./pages/public/HotlinePage.jsx"));
 /* Temporary Page Component */
 
@@ -90,6 +91,7 @@ export default function App() {
           <Route path="hospitals/:id" element={<HospitalDetailsPage />} />
           <Route path="ambulances" element={<AmbulancePage />} />
           <Route path="ambulances/:id" element={<AmbulanceDetailsPage />} />
+          <Route path="blood" element={<BloodDonorPage />} />
           <Route path="hotlines" element={<HotlinePage />} />
 
           <Route

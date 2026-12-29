@@ -6,6 +6,7 @@ import {
   Hospital,
   Ambulance,
   PhoneCall,
+  Droplets,
   ArrowRight,
   ShieldCheck,
   ClipboardCheck,
@@ -66,6 +67,22 @@ const services = [
       description:
         "অ্যাম্বুলেন্স সেবাদানকারী প্রতিষ্ঠানের তথ্য খুঁজুন।",
       action: "অ্যাম্বুলেন্স দেখুন",
+    },
+  },
+
+  {
+    id: "blood",
+    icon: Droplets,
+    path: "/blood",
+    en: {
+      title: "Find Blood Donors",
+      description: "Search demo donors by blood group and area, and prepare a request.",
+      action: "Find Donors",
+    },
+    bn: {
+      title: "রক্তদাতা খুঁজুন",
+      description: "গ্রুপ ও এলাকা দিয়ে ডেমো রক্তদাতা খুঁজুন, অনুরোধ তৈরি করুন।",
+      action: "রক্তদাতা দেখুন",
     },
   },
 

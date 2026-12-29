@@ -15,6 +15,7 @@ const quickLinks = [
     en: "Ambulances",
     bn: "অ্যাম্বুলেন্স",
   },
+  { path: "/blood", en: "Blood Donors", bn: "রক্তদাতা" },
   {
     path: "/hotlines",
     en: "Emergency Hotlines",
