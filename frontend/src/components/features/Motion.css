@@ -25,7 +25,3 @@
 .homepage button, .homepage a { transition: translate 0.2s, box-shadow 0.2s, background-color 0.2s; }
 .homepage button:not(:disabled):hover { translate: 0 -2px; box-shadow: 0 6px 14px rgb(12 53 75 / 15%); }
 @media (prefers-reduced-motion: reduce) { .homepage .home-hero h1, .homepage .home-hero p, .homepage .home-section-heading { animation: none; } }
-
-/* larger map: delete this block if you prefer the old size */
-.homepage .home-hero__visual.home-hero__visual { --map-viewport-height: clamp(280px, 30vw, 420px); }
-@media (min-width: 768px) { .homepage .home-hero.home-hero { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); } }

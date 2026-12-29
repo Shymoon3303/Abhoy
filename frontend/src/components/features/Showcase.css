@@ -1,4 +1,14 @@
-.rec, .sos { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-block: 16px; padding: 20px 24px; background: var(--color-surface); border: 1px solid var(--color-border); border-left: 6px solid var(--color-emergency); border-radius: 16px; box-shadow: 0 4px 16px rgb(12 53 75 / 8%); }
+.rec { margin-block: 20px; }
+.rec h2 { display: flex; align-items: center; gap: 8px; font-size: var(--text-lg); }
+.rec ol { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.rec-card { padding: 16px 18px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 16px; }
+.rec-best { border: 2px solid var(--color-primary); }
+.rec-card > a { font-weight: 700; color: var(--color-primary); }
+.rec-card > p { margin: 4px 0 8px; font-size: var(--text-sm); }
+.rec-card label { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; font-size: var(--text-sm); }
+.rec-card meter { flex: 0 0 48%; height: 12px; }
+.rec > p { font-size: var(--text-sm); color: var(--color-text-secondary); }
+.sos { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-block: 16px; padding: 20px 24px; background: var(--color-surface); border: 1px solid var(--color-border); border-left: 6px solid var(--color-emergency); border-radius: 16px; box-shadow: 0 4px 16px rgb(12 53 75 / 8%); }
 .sos-info { flex: 1 1 260px; min-width: 0; }
 .sos h2 { font-size: var(--text-lg); }
 .sos small { color: var(--color-text-secondary); }
