@@ -118,7 +118,7 @@
 
 .homepage .service-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(12px, 1.7vw, 20px);
 }
 
@@ -296,4 +296,23 @@ html[lang="bn"] .homepage .home-hero h1 { line-height: 1.35; }
   .homepage .home-hero h1 { font-size: 1.875rem; }
   .homepage .hero-location-card { padding: 10px; }
   .homepage .home-notice { padding: 12px; }
+}
+
+/* Desktop hero: intro and location controls side by side, map full width below. */
+@media (min-width: 900px) {
+  .homepage .home-hero.home-hero { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .homepage .home-hero__content { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; align-content: start; justify-items: start; }
+  .homepage .home-hero__content > * { grid-column: 1; }
+  .homepage .home-hero__content > .hero-location-card { grid-column: 2; grid-row: 1 / span 4; align-self: center; justify-self: stretch; margin: 0; }
+}
+.homepage .home-hero__visual.home-hero__visual.home-hero__visual { --map-viewport-height: clamp(280px, 30vw, 400px); }
+
+/* compact 999 and SOS buttons */
+.homepage .emergency-banner .btn, .homepage .sos .btn { width: 96px; min-height: 40px; padding: 0 10px; font-size: var(--text-sm); }
+@media (max-width: 600px) {
+  .homepage .emergency-banner, .homepage .sos { padding: 10px 12px; gap: 8px; }
+  .homepage .emergency-banner .btn, .homepage .sos .btn { width: 82px; min-height: 36px; gap: 5px; }
+  .homepage .sos-art { display: none; }
+  .homepage .sos-acts { flex-direction: column; flex-shrink: 0; width: 82px; }
+  .homepage .sos-acts > :not(.btn) { min-height: 36px; padding: 4px; justify-content: center; font-size: var(--text-xs); }
 }

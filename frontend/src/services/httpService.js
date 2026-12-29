@@ -1,4 +1,4 @@
-﻿const API_BASE_URL = "http://127.0.0.1:5000/api";
+﻿export const API_BASE_URL = "http://127.0.0.1:5000/api";
 
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

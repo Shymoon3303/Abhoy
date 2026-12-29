@@ -1,0 +1,17 @@
+.blood-groups { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; }
+.blood-groups span { font-weight: 600; margin-right: 6px; }
+.blood-groups button { min-width: 60px; min-height: 48px; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff; color: #0c354b; font: inherit; font-weight: 700; cursor: pointer; }
+.blood-groups button[aria-pressed="true"] { background: var(--color-emergency); border-color: var(--color-emergency); color: #fff; }
+.blood-bar { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+.blood-bar select, .blood-form input, .blood-form select { min-height: 48px; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; color: #0c354b; font: inherit; }
+.blood-bar select { flex: 1 1 200px; }
+.blood-request { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border: 0; border-radius: 10px; background: var(--color-emergency); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.blood-form { display: grid; grid-template-columns: minmax(0, 1fr) 110px; gap: 14px; margin: 0 0 20px !important; max-width: none !important; }
+.blood-form label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+.blood-form input, .blood-form select { width: 100%; }
+.blood-text { grid-column: 1 / -1; margin: 0; padding: 12px 14px; border-radius: 10px; background: #fff1f2; color: #9f1239; overflow-wrap: anywhere; }
+.blood-form .blood-request { justify-self: start; }
+.blood-form small { grid-column: 1 / -1; color: #475569; }
+.blood-badge { display: grid; place-items: center; min-width: 60px; height: 52px; padding: 0 10px; border-radius: 12px; background: #ffe4e6; color: #be123c; font-size: 20px; font-weight: 700; }
+.blood-private { display: flex; align-items: center; gap: 6px; }
+.blood-note { margin-top: 22px; font-size: 14px; color: #475569; }

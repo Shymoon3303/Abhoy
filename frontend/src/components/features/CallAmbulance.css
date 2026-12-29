@@ -1,0 +1,16 @@
+.call-amb { margin-bottom: 28px; }
+.call-amb > h2 { margin: 22px 0 12px; font-size: 20px; }
+.call-amb-main { display: flex; align-items: center; gap: 18px; padding: 20px 24px; border-radius: 18px; background: var(--color-emergency); color: #fff; text-decoration: none; box-shadow: 0 8px 22px rgb(197 40 61 / 28%); transition: translate 0.2s; }
+.call-amb-main:hover { translate: 0 -2px; }
+.call-amb-main:focus-visible, .call-amb-btn:focus-visible { outline: 3px solid #0891b2; outline-offset: 3px; }
+.call-amb-main svg { flex-shrink: 0; }
+.call-amb-main span { flex: 1; min-width: 0; }
+.call-amb-main strong { display: block; font-size: clamp(19px, 2.6vw, 26px); line-height: 1.35; }
+.call-amb-main small { font-size: 14px; }
+.call-amb-main b { font-size: clamp(28px, 4vw, 40px); }
+.call-amb-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px; }
+.call-amb-btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; margin-top: auto; border-radius: 10px; background: var(--color-emergency); color: #fff; font-weight: 700; text-decoration: none; }
+.call-amb-list .hospital-capabilities { margin-bottom: 12px; }
+.call-amb-list .hospital-capabilities a { color: var(--color-primary); }
+.call-amb-note { margin-top: 12px; font-size: 14px; color: #475569; }
+@media (max-width: 480px) { .call-amb-main { padding: 16px; gap: 12px; } }

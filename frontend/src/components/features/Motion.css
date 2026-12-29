@@ -1,0 +1,40 @@
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.emergency-banner, .sos, .home-hero, .home-service-card, .rec-card { animation: rise 0.5s ease both; }
+.home-service-card:nth-child(2), .rec-card:nth-child(2) { animation-delay: 0.1s; }
+.home-service-card:nth-child(3), .rec-card:nth-child(3) { animation-delay: 0.2s; }
+.home-service-card, .rec-card { transition: box-shadow 0.25s, translate 0.25s; }
+.home-service-card:hover, .rec-card:hover { translate: 0 -4px; box-shadow: 0 10px 24px rgb(12 53 75 / 12%); }
+.sos-art { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: var(--color-error-bg); color: var(--color-emergency); }
+.sos-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.sos-acts > :not(.btn) { min-height: 44px; padding: 8px 20px; border-radius: 12px; border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text); display: inline-flex; align-items: center; cursor: pointer; }
+.sos-acts > .sos-primary { background: var(--color-emergency); border-color: var(--color-emergency); color: #fff; }
+@media (prefers-reduced-motion: reduce) { .emergency-banner, .sos, .home-hero, .home-service-card, .rec-card { animation: none; } }
+
+/* matching, compact 999 and SOS (.homepage prefix beats later stylesheets) */
+.homepage .emergency-banner, .homepage .sos { display: flex; flex-wrap: nowrap; align-items: center; padding: 10px 16px; margin-block: 8px; gap: 12px; background: #FFF1F2; border: 1px solid #FECDD3; border-radius: var(--radius-lg); box-shadow: none; color: #9F1239; }
+.homepage .sos .sos-art { width: 28px; height: 28px; flex-shrink: 0; background: none; color: inherit; }
+.homepage .emergency-banner h2, .homepage .sos h2 { font-size: var(--text-base); font-weight: var(--weight-bold); }
+.homepage .emergency-banner p, .homepage .sos .sos-info p { margin: 2px 0 0; font-size: var(--text-sm); }
+.homepage .sos small { display: block; font-size: var(--text-xs); color: inherit; }
+.homepage .sos-info { flex: 1; min-width: 0; }
+.homepage .emergency-banner .btn, .homepage .sos .btn { width: 120px; min-height: 44px; opacity: 0.85; }
+
+/* text and button transitions */
+.homepage .home-hero h1, .homepage .home-hero p, .homepage .home-section-heading { animation: rise 0.6s ease both; }
+.homepage .home-hero p { animation-delay: 0.15s; }
+.homepage button, .homepage a { transition: translate 0.2s, box-shadow 0.2s, background-color 0.2s; }
+.homepage button:not(:disabled):hover { translate: 0 -2px; box-shadow: 0 6px 14px rgb(12 53 75 / 15%); }
+@media (prefers-reduced-motion: reduce) { .homepage .home-hero h1, .homepage .home-hero p, .homepage .home-section-heading { animation: none; } }
+.homepage .emergency-banner a.btn { opacity: 1; text-decoration: none; color: #fff; white-space: nowrap; }
+
+/* phones: keep 999 and SOS inside their cards */
+@media (max-width: 640px) {
+  .homepage .emergency-banner, .homepage .sos { flex-wrap: nowrap; padding: 12px; }
+  .homepage .emergency-banner a.btn, .homepage .sos .btn { width: 92px; min-width: 0; margin: 0; padding-inline: 8px; flex-shrink: 0; opacity: 1; }
+  .homepage .sos-acts { flex: 0 0 auto; width: auto; margin: 0; }
+  .homepage .sos-message { overflow-wrap: anywhere; }
+  .homepage .sos:has(.sos-primary) { flex-wrap: wrap; }
+  .homepage .sos:has(.sos-primary) .sos-info { flex: 1 1 calc(100% - 60px); }
+  .homepage .sos:has(.sos-primary) .sos-acts { flex: 1 1 100%; flex-direction: row; }
+  .homepage .sos-acts > :not(.btn) { flex: 1 1 auto; justify-content: center; min-height: 44px; padding-inline: 12px; font-size: var(--text-sm); }
+}

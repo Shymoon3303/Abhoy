@@ -1,0 +1,5 @@
+.official { margin-block: 20px; }
+.official p { font-size: var(--text-sm); color: var(--color-text-secondary); }
+.hospital-grid .hospital-card a:not(.hospital-details-button) { color: var(--color-primary); }
+.hospital-grid .hospital-card-actions .call-link { gap: 8px; background: var(--color-emergency); }
+.hospital-grid .hospital-card-actions .hospital-details-button { margin-top: 0; }

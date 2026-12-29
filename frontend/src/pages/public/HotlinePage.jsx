@@ -15,6 +15,7 @@ import {
 } from "../../services/directoryService.js";
 
 import "./HospitalPage.css";
+import OfficialHotlines from "../../components/features/OfficialHotlines.jsx";
 import "./HotlinePage.css";
 
 export default function HotlinePage() {
@@ -112,11 +113,13 @@ export default function HotlinePage() {
 
         <span>
           {t(
-            "Development mode — operational calling is disabled. Do not use this prototype for real emergencies.",
-            "পরীক্ষামূলক সংস্করণ — কল করার সুবিধা বন্ধ রয়েছে। বাস্তব জরুরি অবস্থায় এই প্রোটোটাইপ ব্যবহার করবেন না।"
+            "Prototype — these call buttons are real. Do not call emergency numbers to test them.",
+            "পরীক্ষামূলক সংস্করণ — এই কল বোতামগুলো আসল। পরীক্ষা করতে জরুরি নম্বরে কল করবেন না।"
           )}
         </span>
       </div>
+
+      <OfficialHotlines isBangla={isBangla} />
 
       {/* Directory States */}
 
@@ -152,40 +155,7 @@ export default function HotlinePage() {
 
         </div>
 
-      ) : hotlines.length === 0 ? (
-
-        <div className="hospital-state hotline-empty">
-
-          <div className="hotline-empty-icon">
-            <PhoneOff size={36} aria-hidden="true" />
-          </div>
-
-          <h2>
-            {t(
-              "No verified hotlines available",
-              "যাচাইকৃত হটলাইনের তথ্য নেই"
-            )}
-          </h2>
-
-          <p>
-            {t(
-              "Emergency contact information will appear here after verification and publication.",
-              "যাচাই ও প্রকাশের পর জরুরি যোগাযোগের তথ্য এখানে দেখানো হবে।"
-            )}
-          </p>
-
-          <Link
-            to="/"
-            className="hospital-details-button hotline-home-link"
-          >
-            <House size={18} aria-hidden="true" />
-
-            {t("Back to Home", "হোমপেজে ফিরুন")}
-          </Link>
-
-        </div>
-
-      ) : (
+      ) : hotlines.length === 0 ? null : (
 
         <div className="hospital-grid">
 

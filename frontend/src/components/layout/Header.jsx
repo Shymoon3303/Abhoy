@@ -7,6 +7,7 @@ const navigation = [
   { path: "/", en: "Home", bn: "হোম" },
   { path: "/hospitals", en: "Hospitals", bn: "হাসপাতাল" },
   { path: "/ambulances", en: "Ambulances", bn: "অ্যাম্বুলেন্স" },
+  { path: "/blood", en: "Blood Donors", bn: "রক্তদাতা" },
   { path: "/hotlines", en: "Hotlines", bn: "হটলাইন" },
 ];
 
