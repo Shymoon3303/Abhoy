@@ -12,16 +12,56 @@ Abhoy is an experimental, mobile-first emergency assistance information platform
 
 This academic and portfolio prototype is not an operational emergency dispatch service.
 
-## Development status - December 21, 2026
+## Showcase prototype (SEU CS SPARK 2026, Team NEXSHIELD)
 
-**Current milestone: Team-approved local academic MVP.**
+| Ambulance page | SOS message | Blood donors |
+|---|---|---|
+| <img src="docs/screenshots/02-ambulance-page.jpg" width="240" alt="Ambulance page with the 999 button and the nearest hospital ambulance"> | <img src="docs/screenshots/03-sos-message.jpg" width="240" alt="SOS message with a map link and share buttons"> | <img src="docs/screenshots/04-blood-donors.jpg" width="240" alt="Demo blood donors for group B positive"> |
+
+![Hospitals ranked by emergency department, distance and ambulance](docs/screenshots/05-hospital-ranking.jpg)
+
+What works:
+
+- One tap opens the phone dialer with 999.
+- Hospital ambulance numbers, nearest first for the selected area.
+- Hospitals and ambulances ranked by a fixed rule, with the reason shown.
+- SOS message with a map link. The user chooses who receives it.
+- Blood donor search by compatible group and area, with a ready request to share.
+- Area by GPS (with consent) or by hand, saved list for offline use, Bangla and English.
+
+What is real and what is demo:
+
+| Data | Status |
+|---|---|
+| 999, 16263, 1098, 109, 333 | Real, source linked in the app |
+| Square, Evercare and United hospital cards | Real, taken from the hospitals' official websites, not yet confirmed by phone |
+| Square and Evercare ambulance numbers | Real, same condition |
+| Other hospitals, ambulance scores, blood donors | Demo, labelled in the app, calling switched off |
+
+Ambulance score: 30 points if the provider covers the area, plus up to 70 for distance (0 at 10 km).
+Hospital score: emergency department 50, distance up to 40, ambulance service 10.
+See `backend/src/services/recommendation.service.js`.
+
+### Try the interface without a database
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Open http://localhost:5173. The demo rankings need the backend and PostgreSQL, see [Backend development guide](backend/README.md).
+
+## Development status - December 29, 2026
+
+**Current milestone: showcase prototype, built on the team-approved local academic MVP of December 21.**
 
 | Area | Current status |
 |---|---|
 | Research | Five preliminary research documents and 12 exploratory survey responses; broader validation pending |
 | Requirements and architecture | Initial SRS, UML and database design completed |
 | Database | Nine migrations, restricted reader accounts and synthetic dataset validated |
-| Backend | Eight REST API endpoints implemented, including health and route estimation |
+| Backend | Ten REST API endpoints implemented, including health, route estimation and rule-based recommendations |
 | Frontend | Responsive bilingual public interface and authenticated local demo administration |
 | Integration | React connected to live local Express and PostgreSQL services |
 | Maps and routing | GPS distance, manual area selection and opt-in synthetic road routing |
@@ -85,10 +125,10 @@ Design priorities: mobile-first usability, accessible typography, clear emergenc
 | Last verified synthetic hospitals / ambulance providers | 21 / 11 |
 | Published public records | 0 |
 | Historical SQL test cases | 58 passed |
-| Final automated backend tests | 104 passed |
+| Automated backend tests | 107 passed |
 | Admin security tests | 7 passed |
-| Final automated frontend tests | 132 passed |
-| Total application regression | 243/243 passed |
+| Automated frontend tests | 142 passed |
+| Total automated application tests (December 29) | 256/256 passed |
 | Database regression suites | 9/9 passed |
 | Live full-stack integration checks | 12 passed |
 | Backend process outage checks | 3 passed |
@@ -178,8 +218,8 @@ Database Engine: PostgreSQL
 ## Security, privacy and emergency safety
 
 - Restricted database roles separate public and demo data; credentials stay in local ignored environment files.
-- Synthetic providers are unpublished, clearly labeled and must never enable real calls or emergency requests.
-- Real records require source verification, publication approval and freshness policies. No real records are published yet.
+- Synthetic providers are unpublished, clearly labeled and must never enable real calls or emergency requests. Only the real numbers listed above have call buttons.
+- Real records require source verification, publication approval and freshness policies. No real records are published in the database yet. The few real contacts in the interface are stored with their source links in the frontend code.
 - Explicit consent is required for location detection and sharing; precise user coordinates must not be stored or logged by default.
 - Production HTTPS, authentication, authorization, cache safety, concurrency and deployment reviews remain pending.
 - Road travel estimates are not guaranteed ambulance arrival times. Provider verification does not establish availability, capacity or clinical suitability.
