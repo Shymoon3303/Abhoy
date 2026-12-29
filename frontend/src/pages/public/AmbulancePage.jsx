@@ -17,6 +17,7 @@ import {
 
 import { confirmDirectoryArea } from "../../utils/directoryLocation.js";
 import useDirectoryArea from "../../hooks/useDirectoryArea.js";
+import CallAmbulance from "../../components/features/CallAmbulance.jsx";
 import RecommendedAmbulances from "../../components/features/RecommendedAmbulances.jsx";
 import DirectoryLocationNotice from "../../components/features/DirectoryLocationNotice.jsx";
 import "./HospitalPage.css";
@@ -141,13 +142,15 @@ export default function AmbulancePage() {
         </div>
       </div>
 
+      <CallAmbulance area={area} isBangla={isBangla} />
+
       <div className="hospital-demo-notice">
         <Info size={20} aria-hidden="true" />
 
         <span>
           {t(
-            "Development mode — synthetic information only. Do not use for real emergencies.",
-            "পরীক্ষামূলক সংস্করণ — বাস্তব জরুরি অবস্থায় ব্যবহার করবেন না।"
+            "The providers below marked “Demo” are synthetic and cannot be called.",
+            "নিচের “ডেমো” চিহ্নিত সেবাগুলো কৃত্রিম, এগুলোতে কল করা যায় না।"
           )}
         </span>
       </div>
