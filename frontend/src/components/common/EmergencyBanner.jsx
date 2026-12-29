@@ -1,11 +1,7 @@
 import { Phone, ShieldAlert } from "lucide-react";
-import Button from "../ui/Button";
 import "./EmergencyBanner.css";
 
-export default function EmergencyBanner({
-  language = "en",
-  demoMode = true,
-}) {
+export default function EmergencyBanner({ language = "en" }) {
   const isBangla = language === "bn";
 
   return (
@@ -26,29 +22,25 @@ export default function EmergencyBanner({
           </h2>
 
           <p>
-            {demoMode
-              ? isBangla
-                ? "ডেমো সংস্করণ — কল করা যাবে না"
-                : "Demo mode — real calling disabled"
-              : isBangla
-                ? "জরুরি সহায়তার জন্য যোগাযোগ করুন"
-                : "Contact for emergency assistance"}
+            {isBangla
+              ? "চাপলে ফোনে 999 উঠে আসবে। আসল নম্বর, পরীক্ষা করতে কল করবেন না।"
+              : "Opens your phone with 999. Real number, do not call to test."}
           </p>
         </div>
       </div>
 
-      <Button
-        variant="emergency"
-        icon={Phone}
-        disabled
+      <a
+        className="btn btn--emergency"
+        href="tel:999"
         aria-label={
           isBangla
-            ? "৯৯৯ — কল নিষ্ক্রিয়"
-            : "999 — calling disabled"
+            ? "জাতীয় জরুরি সেবা ৯৯৯ নম্বরে কল করুন"
+            : "Call National Emergency Service 999"
         }
       >
+        <Phone size={20} aria-hidden="true" />
         {isBangla ? "৯৯৯" : "999"}
-      </Button>
+      </a>
     </section>
   );
 }

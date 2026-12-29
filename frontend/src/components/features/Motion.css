@@ -25,3 +25,16 @@
 .homepage button, .homepage a { transition: translate 0.2s, box-shadow 0.2s, background-color 0.2s; }
 .homepage button:not(:disabled):hover { translate: 0 -2px; box-shadow: 0 6px 14px rgb(12 53 75 / 15%); }
 @media (prefers-reduced-motion: reduce) { .homepage .home-hero h1, .homepage .home-hero p, .homepage .home-section-heading { animation: none; } }
+.homepage .emergency-banner a.btn { opacity: 1; text-decoration: none; color: #fff; white-space: nowrap; }
+
+/* phones: keep 999 and SOS inside their cards */
+@media (max-width: 640px) {
+  .homepage .emergency-banner, .homepage .sos { flex-wrap: nowrap; padding: 12px; }
+  .homepage .emergency-banner a.btn, .homepage .sos .btn { width: 92px; min-width: 0; margin: 0; padding-inline: 8px; flex-shrink: 0; opacity: 1; }
+  .homepage .sos-acts { flex: 0 0 auto; width: auto; margin: 0; }
+  .homepage .sos-message { overflow-wrap: anywhere; }
+  .homepage .sos:has(.sos-primary) { flex-wrap: wrap; }
+  .homepage .sos:has(.sos-primary) .sos-info { flex: 1 1 calc(100% - 60px); }
+  .homepage .sos:has(.sos-primary) .sos-acts { flex: 1 1 100%; flex-direction: row; }
+  .homepage .sos-acts > :not(.btn) { flex: 1 1 auto; justify-content: center; min-height: 44px; padding-inline: 12px; font-size: var(--text-sm); }
+}

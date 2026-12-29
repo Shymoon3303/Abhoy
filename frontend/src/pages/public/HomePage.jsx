@@ -189,10 +189,7 @@ export default function HomePage() {
 
       {/* Emergency Banner */}
 
-      <EmergencyBanner
-        language={language}
-        demoMode={true}
-      />
+      <EmergencyBanner language={language} />
 
       <SosPanel isBangla={isBangla} />
 
